@@ -1,0 +1,15 @@
+{
+  "name": "Chloe Growth Hub｜駱清嵐成長檔案",
+  "short_name": "Chloe 成長",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f4",
+  "theme_color": "#1f5c4a",
+  "icons": [
+    {
+      "src": "./assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

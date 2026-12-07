@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f5c4a"/>
+      <stop offset="55%" stop-color="#2d7a63"/>
+      <stop offset="100%" stop-color="#439b7e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb07c"/>
+      <stop offset="100%" stop-color="#f08249"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded badge with ~10% outer margin -->
+  <rect x="12" y="12" width="104" height="104" rx="26" fill="url(#bg)"/>
+  <!-- Subtle grid baseline -->
+  <path d="M30 88 H98" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Upward growth curve -->
+  <path d="M32 82 C44 80, 52 67, 64 62 C76 57, 84 44, 94 38" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Official anchor diamond -->
+  <rect x="59" y="57" width="10" height="10" rx="2" transform="rotate(45 64 62)" fill="#ffffff" stroke="#1f5c4a" stroke-width="2"/>
+  <!-- Highlight dot at latest growth point -->
+  <circle cx="94" cy="38" r="6.5" fill="url(#accent)" stroke="#ffffff" stroke-width="2.5"/>
+  <!-- Small sprout leaf near top-left -->
+  <path d="M40 48 C34 39, 39 30, 49 32 C50 42, 46 47, 40 48 Z" fill="#a8ebd0"/>
+  <path d="M40 48 C45 42, 53 40, 58 45 C52 51, 45 52, 40 48 Z" fill="#dff9ee"/>
+</svg>

@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chloe Growth Hub｜駱清嵐成長檔案</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1f5c4a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chloe 成長" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --surface-soft: #f0f4ef;
+      --surface-warm: #fdf7f2;
+      --border: #e2e8e1;
+      --text: #1f2d27;
+      --text-muted: #5a6d64;
+      --primary: #2d7a63;
+      --primary-dark: #1f5c4a;
+      --primary-light: #e5f3ee;
+      --accent: #d97742;
+      --accent-light: #fef1e9;
+      --danger: #c83e3e;
+      --danger-light: #fdecec;
+      --info: #2d6a9f;
+      --info-light: #eaf3fb;
+      --shadow-sm: 0 2px 8px rgba(25, 48, 38, 0.05);
+      --shadow-md: 0 8px 24px rgba(25, 48, 38, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(135deg, #1f5c4a 0%, #2d7a63 60%, #3d9176 100%);
+      color: #fff;
+      padding: 22px 26px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 800;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.875rem;
+      opacity: 0.9;
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .btn-export {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .btn-export:hover { background: #f2faf7; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-soft:hover { background: #e3ece2; }
+
+    .sync-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--accent-light);
+      border: 1px solid #f4cfb8;
+      color: #8a4319;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    .sync-banner.visible { display: flex; flex-wrap: wrap; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-highlight {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      font-size: 0.78rem;
+      color: var(--primary-dark);
+      line-height: 1.45;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-amber { background: var(--accent-light); color: #a94f1e; }
+    .badge-blue { background: var(--info-light); color: var(--info); }
+    .badge-red { background: var(--danger-light); color: var(--danger); }
+    .badge-gray { background: #ecefee; color: #5a6660; }
+
+    .countdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .countdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      padding: 5px 8px;
+      background: var(--surface-soft);
+      border-radius: 8px;
+      gap: 8px;
+    }
+    .countdown-item strong { color: var(--primary-dark); white-space: nowrap; }
+
+    /* Main Sections */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Chart Card */
+    .chart-card { margin-bottom: 20px; }
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .chart-wrap {
+      position: relative;
+      height: 370px;
+      width: 100%;
+    }
+    .chart-note {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Tools 2-col layout */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .input, .select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fcfdfc;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(45, 122, 99, 0.12);
+      background: #fff;
+    }
+
+    /* Calculator Output */
+    .calc-results {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .calc-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .calc-box .label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .calc-box .val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 2px;
+    }
+    .calc-box .hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .meter-wrap {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #f9faf8;
+      border: 1px solid var(--border);
+    }
+    .meter-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: #e3eae5;
+      overflow: hidden;
+      margin: 8px 0 6px;
+      position: relative;
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #43a385, #2d7a63);
+      transition: width 0.25s ease;
+    }
+    .alert-strip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .alert-warn {
+      background: var(--accent-light);
+      color: #8c3f14;
+      border: 1px solid #f4d3bd;
+    }
+    .alert-danger {
+      background: var(--danger-light);
+      color: #932525;
+      border: 1px solid #f3c6c6;
+    }
+    .alert-ok {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfe3d5;
+    }
+
+    /* Preview Box in Form */
+    .live-preview {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    /* Checklist */
+    .checklist-card { margin-bottom: 20px; }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fcfdfc;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .check-item:hover { border-color: #b7cfc3; background: #fff; }
+    .check-item.done {
+      background: #f4f9f6;
+      border-color: #cde3d8;
+    }
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-title {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .check-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Reference & Table */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 440px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      z-index: 2;
+    }
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #eef2ed;
+      vertical-align: top;
+    }
+    tbody tr:hover { background: #f9fbf9; }
+    tbody tr.anchor-row { background: #f1f9f5; }
+    tbody tr.legacy-row { opacity: 0.65; }
+
+    .ref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ref-block {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      font-size: 0.81rem;
+    }
+    .ref-block h4 {
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+    .ref-block.redflag {
+      background: var(--danger-light);
+      border: 1px solid #f4c8c8;
+    }
+    .ref-block.redflag h4 { color: var(--danger); }
+    .ref-block ul {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #1f2d27;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1080px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .tools-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .checklist { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .form-grid, .calc-results { grid-template-columns: 1fr; }
+      .topbar { padding: 18px; }
+      .chart-wrap { height: 300px; }
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    @media (max-width: 768px) {
+      .input, .select { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="avatar">嵐</div>
+        <div>
+          <h1>Chloe Growth Hub｜駱清嵐成長檔案</h1>
+          <div class="brand-sub">
+            <span>DOB: 2026-08-26（香港中文大學醫院・女嬰）</span>
+            <span class="pill-light" id="dataSourcePill">基準檔案已載入</span>
+            <span class="pill-light" id="lastUpdatedPill">更新：2026-12-06</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-glass" id="btnSyncNow" title="重新由雲端載入最新紀錄">🔄 同步最新</button>
+        <button class="btn btn-glass" id="btnFamilyPin" title="設定或重設家庭寫入密碼">🔒 設定密碼</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
+        <button class="btn btn-glass" id="btnImportJson" title="讀取本地更新後嘅 data/chloe_records.json">📂 匯入 JSON</button>
+        <button class="btn btn-export" id="btnExportJson" title="匯出最新 chloe_records.json 覆蓋本地檔案">💾 匯出最新 chloe_records.json</button>
+        <button class="btn btn-glass" id="btnResetLocal" title="清除瀏覽器暫存並還原為檔案內置基準數據">↺ 還原基準</button>
+      </div>
+    </header>
+
+    <!-- LocalStorage Unsaved Banner -->
+    <div class="sync-banner" id="syncBanner">
+      <span>📝 目前顯示緊瀏覽器 <code>localStorage</code> 暫存嘅最新修改／新增紀錄。記得按「匯出最新 chloe_records.json」覆蓋本地 <code>data/chloe_records.json</code> 永久保存！</span>
+      <button class="btn btn-primary" style="padding:6px 12px;font-size:0.8rem" onclick="exportJsonFile()">立即匯出覆蓋</button>
+    </div>
+
+    <!-- Top KPI Cards -->
+    <section class="kpi-grid">
+      <div class="card kpi-card">
+        <div>
+          <div class="kpi-label">
+            <span>今日實歲與日齡</span>
+            <span class="badge badge-green" id="kpiTodayDate">—</span>
+          </div>
+          <div class="kpi-value" id="kpiAgeMain">—</div>
+          <div class="kpi-sub" id="kpiAgeDetail">—</div>
+        </div>
+        <div class="kpi-highlight" id="kpiFeb20Box">
+          📅 <strong>2027-02-20 節點</strong>：計算中…
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div>
+          <div class="kpi-label">
+            <span>最新推算淨重 &amp; WHO 百分位</span>
+            <span class="badge badge-green" id="kpiWhoBadge">—</span>
+          </div>
+          <div class="kpi-value" id="kpiWeightMain">—</div>
+          <div class="kpi-sub" id="kpiWeightDetail">—</div>
+        </div>
+        <div class="kpi-highlight" id="kpiWeightRate">
+          📈 增重趨勢計算中…
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div>
+          <div class="kpi-label">
+            <span>最新身長（拉尺 vs 量床推算）</span>
+            <span class="badge badge-blue" id="kpiHeightDay">—</span>
+          </div>
+          <div class="kpi-value" id="kpiHeightMain">—</div>
+          <div class="kpi-sub" id="kpiHeightDetail">—</div>
+        </div>
+        <div class="kpi-highlight" id="kpiHeightGenetic">
+          🧬 遺傳靶身高 152.5 cm（世代潛力 158–160 cm）
+        </div>
+      </div>
+
+      <div class="card kpi-card">
+        <div>
+          <div class="kpi-label">
+            <span>關鍵日期倒數</span>
+            <span class="badge badge-amber">里程碑雷達</span>
+          </div>
+          <div class="countdown-list" id="kpiCountdowns"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Chart Card -->
+    <section class="card chart-card">
+      <div class="section-header">
+        <div class="section-title">
+          <span>📈</span>
+          <span id="chartTitleText">體重成長曲線：官方純裸重錨點 vs 推算淨重 vs 家用連衣 vs WHO 女嬰 P50</span>
+        </div>
+        <div class="chart-controls">
+          <div class="tabs" id="chartMetricTabs">
+            <button class="tab-btn active" data-metric="weight">體重曲線 (kg)</button>
+            <button class="tab-btn" data-metric="height">身長紀錄 (cm)</button>
+          </div>
+          <div class="tabs" id="chartRangeTabs">
+            <button class="tab-btn active" data-range="current">目前紀錄</button>
+            <button class="tab-btn" data-range="6m">展望 6M</button>
+            <button class="tab-btn" data-range="12m">展望 1 歲</button>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-muted);cursor:pointer;">
+            <input type="checkbox" id="toggleWhoBand" checked style="accent-color:var(--primary);" />
+            顯示 WHO P15–P85
+          </label>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="growthChart"></canvas>
+      </div>
+      <div class="chart-note">
+        <span>◆ <strong>深綠菱形</strong>：官方純裸重錨點（醫院 D1/D2/D6、健康院 A/B、新家用磅裸重 D52）</span>
+        <span>● <strong>實心綠線</strong>：推算淨重趨勢（扣除衣物＋尿片偏差）</span>
+        <span>○ <strong>橙色空心圓</strong>：家用連衣／實測毛重</span>
+        <span>✕ <strong>灰色標記</strong>：D47 舊家用磅（存正偏差僅參考）</span>
+      </div>
+    </section>
+
+    <!-- Practical Tools Grid -->
+    <section class="tools-grid">
+      <!-- Calculator -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">🍼 奶量與 HiPP 奶粉庫存計算機</div>
+          <span class="badge badge-green">依推算淨重計算</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="calcNetWeight">推算淨重（kg，自動代入最新）</label>
+            <input type="number" step="0.05" min="2" max="15" id="calcNetWeight" class="input" />
+          </div>
+          <div class="form-group">
+            <label for="calcDailyMilk">現時每日實際奶量（mL）</label>
+            <input type="number" step="10" min="100" max="1500" id="calcDailyMilk" class="input" />
+          </div>
+          <div class="form-group">
+            <label for="calcFeeds">每日餐數</label>
+            <input type="number" step="1" min="1" max="12" id="calcFeeds" class="input" value="6" />
+          </div>
+          <div class="form-group">
+            <label for="calcStockTins">現有 HiPP 1 號（800g）庫存（罐）</label>
+            <input type="number" step="0.5" min="0" max="20" id="calcStockTins" class="input" value="2" />
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-box">
+            <div class="label">建議每日奶量（120–150 mL/kg）</div>
+            <div class="val" id="resMilkRange">—</div>
+            <div class="hint" id="resMilkPerKg">—</div>
+          </div>
+          <div class="calc-box">
+            <div class="label">每餐平均奶量</div>
+            <div class="val" id="resPerFeed">—</div>
+            <div class="hint">現況參考：150 mL × 5 ＋ 100 mL × 1</div>
+          </div>
+          <div class="calc-box">
+            <div class="label">HiPP 800g 每罐預計消耗</div>
+            <div class="val" id="resDaysPerTin">—</div>
+            <div class="hint">以每罐 800g 約沖 5,800 mL 估算</div>
+          </div>
+          <div class="calc-box">
+            <div class="label">現有庫存預計可飲</div>
+            <div class="val" id="resStockDays">—</div>
+            <div class="hint" id="resRestockHint">安全庫存 1–2 罐（FIFO 先進先出）</div>
+          </div>
+        </div>
+
+        <div class="meter-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:600;">
+            <span>實際奶量 vs 淨重基準區間</span>
+            <span id="resMilkStatusLabel">—</span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="resMilkMeter" style="width:50%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.73rem;color:var(--text-muted);">
+            <span>100 mL/kg</span>
+            <span>120 mL/kg（下限）</span>
+            <span>150 mL/kg（上限）</span>
+            <span>170 mL/kg</span>
+          </div>
+        </div>
+
+        <div class="alert-strip alert-danger" id="stage2Alert">
+          🚫 <strong>轉 2 號奶粉底線</strong>：未滿 6 個月（<strong>2027-02-26</strong>）嚴禁轉 2 號奶粉！45°C 溫水先水後平匙沖調 HiPP 1 號。
+        </div>
+      </div>
+
+      <!-- Quick Add Record Form -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">✍️ 快速新增成長與日常紀錄</div>
+          <span class="badge badge-amber">即時暫存＋可匯出 JSON</span>
+        </div>
+        <form id="quickAddForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="addDate">紀錄日期（<span id="addDayAgeTag">D—</span>）</label>
+              <input type="date" id="addDate" class="input" required />
+            </div>
+            <div class="form-group">
+              <label for="addCondition">體重測量條件</label>
+              <select id="addCondition" class="select">
+                <option value="home_clothed_winter">家用秋冬連衣＋小背心（自動扣 300g）</option>
+                <option value="home_clothed">家用輕便連衣／尿片（自動扣 200g）</option>
+                <option value="home_naked">新家用磅純裸重（不扣減・裸重錨點）</option>
+                <option value="mchc_naked">健康院純裸重（不扣減・官方錨點）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="addWeight">實測體重（kg，選填）</label>
+              <input type="number" step="0.005" min="2" max="20" id="addWeight" class="input" placeholder="例如 6.35" />
+            </div>
+            <div class="form-group">
+              <label for="addHeight">實測身長（cm，選填）</label>
+              <input type="number" step="0.1" min="45" max="100" id="addHeight" class="input" placeholder="例如 61.5" />
+            </div>
+            <div class="form-group">
+              <label for="addHeightMethod">身長測量方式</label>
+              <select id="addHeightMethod" class="select">
+                <option value="home_tape">家用拉尺（自動扣 1.7 cm 推算量床）</option>
+                <option value="mchc_board">健康院標準量床（無偏差）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="addMilk">當日總奶量（mL，選填）</label>
+              <input type="number" step="10" min="0" max="1500" id="addMilk" class="input" placeholder="例如 850" />
+            </div>
+            <div class="form-group full">
+              <label for="addStool">便便／消化狀況（選填）</label>
+              <input type="text" id="addStool" class="input" placeholder="例如：攢肚第 3 日排軟糊便、飛機抱排氣順暢" />
+            </div>
+            <div class="form-group full">
+              <label for="addNotes">備註（衣著、打針、睡眠、新動作等）</label>
+              <input type="text" id="addNotes" class="input" placeholder="例如：沖涼前無衫磅重／4 個月大檢" />
+            </div>
+          </div>
+
+          <div class="live-preview" id="addLivePreview">
+            <span>💡 輸入體重或身長後，系統會自動套用校準規則並預覽推算淨重與量床身長。</span>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:14px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">＋ 寫入紀錄並更新圖表</button>
+            <button type="button" class="btn btn-soft" onclick="exportJsonFile()">匯出 JSON</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Vaccines & Milestones Checklist -->
+    <section class="card checklist-card">
+      <div class="section-header">
+        <div class="section-title">💉 疫苗接種與發育里程碑時間表（可勾選已完成）</div>
+        <div class="tabs" id="checklistFilterTabs">
+          <button class="tab-btn active" data-filter="all">全部</button>
+          <button class="tab-btn" data-filter="vaccine">疫苗接種</button>
+          <button class="tab-btn" data-filter="milestone">大檢與發育</button>
+          <button class="tab-btn" data-filter="pending">待完成</button>
+          <button class="tab-btn" data-filter="completed">已完成</button>
+        </div>
+      </div>
+      <div class="progress-row">
+        <span id="checklistProgressText">進度計算中…</span>
+        <div class="progress-track"><div class="progress-fill" id="checklistProgressBar" style="width:0%"></div></div>
+      </div>
+      <div class="checklist" id="checklistContainer"></div>
+    </section>
+
+    <!-- Bottom History Table & Clinical Quick Reference -->
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">📋 歷史體格測量明細（D1 至今）</div>
+          <div class="tabs" id="tableFilterTabs">
+            <button class="tab-btn active" data-tfilter="all">全部紀錄</button>
+            <button class="tab-btn" data-tfilter="anchor">僅官方錨點</button>
+            <button class="tab-btn" data-tfilter="height">含身長紀錄</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>日期 (日齡)</th>
+                <th>實測體重</th>
+                <th>推算淨重</th>
+                <th>身長 (量床推算)</th>
+                <th>測量條件與備註</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">🛡️ 兒科護理與安全速查卡</div>
+        </div>
+        <div class="ref-list">
+          <div class="ref-block">
+            <h4>🧬 遺傳身高與慣用手</h4>
+            <ul>
+              <li>父 171 cm（左撇子）＋母 147 cm（右撇子）</li>
+              <li>女嬰靶身高 <strong>152.5 cm</strong>（核心 147.5–157.5 cm；世代潛力 <strong>158–160 cm</strong>）</li>
+              <li>左撇子機率 17–20%，右撇子 80–83%；<strong>1 歲前鼓勵雙手均衡抓握</strong></li>
+            </ul>
+          </div>
+          <div class="ref-block">
+            <h4>🩳 尿片與體態（M → L 碼）</h4>
+            <ul>
+              <li>現穿 <strong>M 碼（6–11 kg）</strong>；大腿豐滿厚肉（「米芝蓮大髀」），<strong>WLZ 正常無過肥</strong></li>
+              <li>部分 3–6M 褲偏緊需跳碼穿寬鬆款；預計 <strong>7.5–8.5 kg（5–7M）</strong>轉 L 碼</li>
+              <li>見大髀勒痕、腰貼貼最外或漏尿即提早升碼</li>
+            </ul>
+          </div>
+          <div class="ref-block">
+            <h4>🧸 居家與玩具安全紅線</h4>
+            <ul>
+              <li><strong>彈彈椅</strong>：只放平地、每次限 <strong>15–20 分鐘</strong>、絕不當睡床</li>
+              <li><strong>Tummy Time 道具</strong>：小鴨爬樓梯優於磁吸軌道車，保持<strong>距手 35–40 cm 遠觀</strong>＋全程監護</li>
+              <li><strong>防 SIDS</strong>：仰睡並徹底清空床面；現階段維持 <strong>45° 半躺扶坐</strong>（未適合 90° 垂直坐）</li>
+            </ul>
+          </div>
+          <div class="ref-block redflag">
+            <h4>🚨 攢肚 vs 求醫紅旗警號</h4>
+            <ul>
+              <li>生理性攢肚特徵：軟便、排氣順、肚仔軟、奶量精神正常</li>
+              <li><strong>立即求醫</strong>：發燒 ≥38°C、噴射或黃綠色嘔吐、血便／灰白便、重尿片 &lt;5–6 片/日、腹脹硬痛或異常嗜睡</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. EMBEDDED BASELINE DATA (Synced with data/chloe_records.json)
+    // =========================================================================
+    /* CHLOE_DATA_START */
+    const EMBEDDED_CHLOE_DATA = {
+      "meta": {
+        "schema_version": "1.0.0",
+        "project": "Chloe Growth Hub（駱清嵐成長檔案）",
+        "created_at": "2026-12-06",
+        "last_updated": "2026-12-06",
+        "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
+      },
+      "profile": {
+        "name_zh": "駱清嵐",
+        "name_en": "Chloe Lok",
+        "sex": "female",
+        "sex_zh": "女嬰",
+        "birth_date": "2026-08-26",
+        "birth_hospital": "香港中文大學醫院",
+        "birth_weight_kg": 3.12,
+        "parents": {
+          "father": { "height_cm": 171, "handedness": "left", "handedness_zh": "左撇子" },
+          "mother": { "height_cm": 147, "handedness": "right", "handedness_zh": "右撇子" }
+        },
+        "genetic_height_projection": {
+          "formula": "(父身高 + 母身高 - 13) / 2",
+          "mid_parental_target_cm": 152.5,
+          "core_range_cm": [147.5, 157.5],
+          "secular_trend_potential_cm": [158.0, 160.0],
+          "notes": "女嬰遺傳靶身高 152.5 cm（核心區間 147.5–157.5 cm）；計入現代營養、睡眠與運動之世代追高潛力可望達 158–160 cm。"
+        },
+        "handedness_projection": {
+          "left_probability_pct": [17, 20],
+          "right_probability_pct": [80, 83],
+          "guidance": "1 歲前鼓勵雙手均衡抓握，不強行糾正或過早定型慣用手。"
+        },
+        "calibration_rules": {
+          "winter_clothes_diaper_deduction_g": { "min": 250, "max": 350, "default": 300, "notes": "秋冬衣物（長袖夾衣＋小背心）＋尿片預扣 250–350 g（推算中位數扣 300 g）。" },
+          "light_clothes_diaper_deduction_g": { "min": 150, "max": 250, "default": 200, "notes": "輕便連衣／尿片預扣約 150–250 g。" },
+          "home_tape_height_bias_cm": 1.7,
+          "home_tape_bias_notes": "依據 D63 家用拉尺 57.0 cm 對比 D64 健康院量床 55.3 cm，確定家用拉尺存在約 +1.7 cm 正偏差。",
+          "milk_target_ml_per_kg": { "min": 120, "max": 150, "basis": "estimated_net_weight_kg" }
+        },
+        "diaper_and_clothing": {
+          "current_diaper_size": "M",
+          "current_diaper_weight_range_kg": [6, 11],
+          "next_diaper_size": "L",
+          "expected_upgrade_weight_kg": [7.5, 8.5],
+          "expected_upgrade_age_months": [5, 7],
+          "body_build_notes": "大腿豐滿厚肉（「米芝蓮大髀」），WLZ（身長別體重）處於正常區間無過肥；部分 3–6M 褲偏緊需跳碼穿寬鬆款。"
+        },
+        "safety_guidelines": {
+          "bouncer": { "model": "Bright Starts Playful Paradise 彈彈椅", "rules": "只放平地使用，每次限坐 15–20 分鐘，絕不當睡床使用，必須扣好安全帶。" },
+          "tummy_time_props": { "preferred": "小鴨爬樓梯（動態視覺吸引，優於磁吸軌道車）", "rules": "僅限距手 35–40 cm 遠觀並全程大人監護，防止誤觸、夾手或細小零件風險。" },
+          "sleep_safety": "夜間仰睡並完全清空床面（無枕頭、毛公仔、鬆散被鋪、床圍）以防 SIDS。"
+        }
+      },
+      "measurements": [
+        { "date": "2026-08-26", "day_age": 1, "raw_weight_kg": 3.12, "estimated_net_weight_kg": 3.12, "net_weight_range_kg": [3.12, 3.12], "weight_condition": "hospital_naked", "weight_condition_zh": "醫院純裸重", "is_official_anchor": true, "anchor_label": "出生純裸重（香港中文大學醫院）", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "出生；接種卡介苗、乙肝第 1 劑" },
+        { "date": "2026-08-27", "day_age": 2, "raw_weight_kg": 3.0, "estimated_net_weight_kg": 3.0, "net_weight_range_kg": [3.0, 3.0], "weight_condition": "hospital_naked", "weight_condition_zh": "醫院純裸重", "is_official_anchor": true, "anchor_label": "生理性體重下降最低點", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "生理性體重下降 (-3.8%)" },
+        { "date": "2026-08-31", "day_age": 6, "raw_weight_kg": 3.13, "estimated_net_weight_kg": 3.13, "net_weight_range_kg": [3.13, 3.13], "weight_condition": "hospital_naked", "weight_condition_zh": "醫院純裸重", "is_official_anchor": true, "anchor_label": "出院純裸重", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "出院日，回升超越出生體重" },
+        { "date": "2026-09-01", "day_age": 7, "raw_weight_kg": 3.14, "estimated_net_weight_kg": 3.14, "net_weight_range_kg": [3.14, 3.14], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "入住月子中心" },
+        { "date": "2026-09-05", "day_age": 11, "raw_weight_kg": 3.3, "estimated_net_weight_kg": 3.3, "net_weight_range_kg": [3.3, 3.3], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "奶量升至 70–80 mL/餐" },
+        { "date": "2026-09-10", "day_age": 16, "raw_weight_kg": 3.47, "estimated_net_weight_kg": 3.47, "net_weight_range_kg": [3.47, 3.47], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "首次游水" },
+        { "date": "2026-09-11", "day_age": 17, "raw_weight_kg": 3.51, "estimated_net_weight_kg": 3.51, "net_weight_range_kg": [3.51, 3.51], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": 51.0, "calibrated_height_cm": 51.0, "height_method": "postpartum_center", "exclude_from_trend": false, "notes": "月子中心身長量度 51.0 cm" },
+        { "date": "2026-09-17", "day_age": 23, "raw_weight_kg": 3.81, "estimated_net_weight_kg": 3.81, "net_weight_range_kg": [3.81, 3.81], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
+        { "date": "2026-09-22", "day_age": 28, "raw_weight_kg": 4.0, "estimated_net_weight_kg": 4.0, "net_weight_range_kg": [4.0, 4.0], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "首達 4.00 kg" },
+        { "date": "2026-09-26", "day_age": 32, "raw_weight_kg": 4.16, "estimated_net_weight_kg": 4.16, "net_weight_range_kg": [4.16, 4.16], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "滿月" },
+        { "date": "2026-09-30", "day_age": 36, "raw_weight_kg": 4.33, "estimated_net_weight_kg": 4.33, "net_weight_range_kg": [4.33, 4.33], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "返港居住" },
+        { "date": "2026-10-01", "day_age": 37, "raw_weight_kg": 4.4, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_uncalibrated", "weight_condition_zh": "返港家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "奶量升至 100 mL/餐" },
+        { "date": "2026-10-03", "day_age": 39, "raw_weight_kg": 4.5, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_uncalibrated", "weight_condition_zh": "返港家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
+        { "date": "2026-10-06", "day_age": 42, "raw_weight_kg": 4.6, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_uncalibrated", "weight_condition_zh": "返港家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
+        { "date": "2026-10-11", "day_age": 47, "raw_weight_kg": 4.8, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_scale_legacy", "weight_condition_zh": "舊家用磅（偏粗存正偏差，僅參考）", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": true, "notes": "舊家用磅，偏粗存正偏差，僅參考（不納入淨重趨勢計算）" },
+        { "date": "2026-10-12", "day_age": 48, "raw_weight_kg": 4.582, "estimated_net_weight_kg": 4.582, "net_weight_range_kg": [4.582, 4.582], "weight_condition": "mchc_naked", "weight_condition_zh": "健康院純裸重", "is_official_anchor": true, "anchor_label": "官方基準點 A（母嬰健康院純裸重）", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "健康院純裸重 - 官方基準點 A" },
+        { "date": "2026-10-15", "day_age": 51, "raw_weight_kg": 4.7, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "新家用磅／家用測量", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": 56.0, "calibrated_height_cm": 54.3, "height_method": "home_tape", "exclude_from_trend": false, "notes": "新家用磅/家用測量；家用拉尺 56.0 cm（推算量床約 54.3 cm）" },
+        { "date": "2026-10-16", "day_age": 52, "raw_weight_kg": 4.6, "estimated_net_weight_kg": 4.6, "net_weight_range_kg": [4.6, 4.6], "weight_condition": "home_naked", "weight_condition_zh": "新家用磅純裸重", "is_official_anchor": true, "anchor_label": "新家用磅純裸重驗證點（吻合健康院磅）", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "新家用磅純裸重，吻合健康院磅" },
+        { "date": "2026-10-18", "day_age": 54, "raw_weight_kg": 4.8, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣／片", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "4.75–4.85 kg 連衣/片" },
+        { "date": "2026-10-19", "day_age": 55, "raw_weight_kg": 5.0, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "連衣" },
+        { "date": "2026-10-20", "day_age": 56, "raw_weight_kg": 4.98, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "4.95–5.00 kg 連衣" },
+        { "date": "2026-10-23", "day_age": 59, "raw_weight_kg": 5.05, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
+        { "date": "2026-10-24", "day_age": 60, "raw_weight_kg": 5.2, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
+        { "date": "2026-10-26", "day_age": 62, "raw_weight_kg": 5.2, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄（排便後）", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "早 5.30 -> 晚排便後 5.20；接種六合一第 1 劑、口服輪狀病毒第 1 劑" },
+        { "date": "2026-10-27", "day_age": 63, "raw_weight_kg": 5.35, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": 57.0, "calibrated_height_cm": 55.3, "height_method": "home_tape", "exclude_from_trend": false, "notes": "連衣 5.35 kg；家用拉尺 57.0 cm（與翌日健康院量床 55.3 cm 對比確立 +1.7 cm 偏差）" },
+        { "date": "2026-10-28", "day_age": 64, "raw_weight_kg": 5.19, "estimated_net_weight_kg": 5.19, "net_weight_range_kg": [5.19, 5.19], "weight_condition": "mchc_naked", "weight_condition_zh": "健康院純裸重", "is_official_anchor": true, "anchor_label": "官方基準點 B（母嬰健康院純裸重＋量床）", "raw_height_cm": 55.3, "calibrated_height_cm": 55.3, "height_method": "mchc_board", "exclude_from_trend": false, "notes": "健康院純裸重 - 官方基準點 B；健康院量床 55.3 cm；補種肺炎球菌第 1 劑；確定拉尺較量床偏高約 1.7 cm" },
+        { "date": "2026-10-30", "day_age": 66, "raw_weight_kg": 5.25, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
+        { "date": "2026-11-02", "day_age": 69, "raw_weight_kg": 5.45, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
+        { "date": "2026-11-06", "day_age": 73, "raw_weight_kg": 5.45, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "開始逐步轉用 HiPP 喜寶雙益 1 號" },
+        { "date": "2026-11-07", "day_age": 74, "raw_weight_kg": 5.5, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
+        { "date": "2026-11-11", "day_age": 78, "raw_weight_kg": 5.65, "estimated_net_weight_kg": 5.45, "net_weight_range_kg": [5.4, 5.5], "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣／片", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "連衣/片；排出前端偏硬宿便後軟化" },
+        { "date": "2026-11-16", "day_age": 83, "raw_weight_kg": 5.85, "estimated_net_weight_kg": 5.65, "net_weight_range_kg": [5.6, 5.7], "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣／片", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "連衣/片，推算淨重 5.60–5.70 kg" },
+        { "date": "2026-11-28", "day_age": 95, "raw_weight_kg": 6.2, "estimated_net_weight_kg": 5.9, "net_weight_range_kg": [5.85, 5.95], "weight_condition": "home_clothed_winter", "weight_condition_zh": "家用連衣＋小背心", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "衣+小背心，推算淨重 5.85–5.95 kg" },
+        { "date": "2026-11-29", "day_age": 96, "raw_weight_kg": 6.3, "estimated_net_weight_kg": 6.0, "net_weight_range_kg": [5.95, 6.05], "weight_condition": "home_clothed_winter", "weight_condition_zh": "家用連衣＋小背心", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "衣+小背心，推算淨重 5.95–6.05 kg；正式踏入 6 kg 區間" },
+        { "date": "2026-11-30", "day_age": 97, "raw_weight_kg": null, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": null, "weight_condition_zh": null, "is_official_anchor": false, "anchor_label": null, "raw_height_cm": 61.0, "calibrated_height_cm": 59.3, "height_method": "home_tape", "exclude_from_trend": false, "notes": "最新身長紀錄（家用拉尺 61.0 cm；扣除 +1.7 cm 偏差後推算量床約 59.3 cm）" }
+      ],
+      "nutrition": {
+        "current_formula": {
+          "brand": "HiPP 喜寶雙益有機嬰兒配方奶粉 1 號",
+          "stage": 1,
+          "tin_weight_g": 800,
+          "started_transition_date": "2026-11-06",
+          "water_temp_c": 45,
+          "mixing_method": "45°C 溫水先水後平匙沖調（保護益生菌活性）",
+          "approx_ml_per_tin": 5800,
+          "powder_g_per_100ml": 13.5,
+          "estimated_days_per_tin_at_850ml": [6.5, 7.0],
+          "safe_stock_tins": [1, 2],
+          "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
+        },
+        "daily_intake": {
+          "latest_total_ml": 850,
+          "schedule_description": "150 mL × 5 餐 ＋ 100 mL × 1 餐",
+          "feeds_per_day": 6,
+          "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
+          "reference_at_6kg_net_ml": [720, 900]
+        },
+        "stage_2_rule": {
+          "earliest_allowed_date": "2027-02-26",
+          "strict_prohibition": "未滿 6 個月（2027-02-26）嚴禁轉 2 號奶粉",
+          "post_6m_options": "滿 6 個月後可依加固進度選擇續飲 1 號到 1 歲或轉 2 號"
+        },
+        "digestion_status": {
+          "current_phase": "生理性「攢肚」（2026 年 11 月底開始）",
+          "gas_relief": "飛機抱排氣順暢",
+          "spit_up": "掃風偶有少量無壓力溢奶（屬正常生理現象）",
+          "stool_history_note": "D78（2026-11-11）排出前端偏硬宿便後軟化"
+        }
+      },
+      "vaccines": [
+        { "id": "vac-bcg", "name": "卡介苗（BCG）", "dose": "第 1 劑", "provider": "香港中文大學醫院", "target_date": "2026-08-26", "completed_date": "2026-08-26", "status": "completed", "notes": "出生當日接種" },
+        { "id": "vac-hepb-1", "name": "乙型肝炎疫苗", "dose": "第 1 劑", "provider": "香港中文大學醫院", "target_date": "2026-08-26", "completed_date": "2026-08-26", "status": "completed", "notes": "出生當日接種" },
+        { "id": "vac-6in1-1", "name": "六合一混合疫苗", "dose": "第 1 劑", "provider": "私家診所／母嬰健康院", "target_date": "2026-10-26", "completed_date": "2026-10-26", "status": "completed", "notes": "D62 接種（滿 2 個月）" },
+        { "id": "vac-rota-1", "name": "口服輪狀病毒疫苗", "dose": "第 1 劑", "provider": "私家診所", "target_date": "2026-10-26", "completed_date": "2026-10-26", "status": "completed", "notes": "D62 口服" },
+        { "id": "vac-pcv-1", "name": "肺炎球菌疫苗（PCV）", "dose": "第 1 劑", "provider": "母嬰健康院", "target_date": "2026-10-28", "completed_date": "2026-10-28", "status": "completed", "notes": "D64 補種，當日同步建立健康院基準點 B" },
+        { "id": "vac-combo-2", "name": "六合一／五合一混合疫苗", "dose": "第 2 劑", "provider": "母嬰健康院／私家診所", "target_date": "2026-12-26", "completed_date": null, "status": "pending", "notes": "4 個月大檢同步接種" },
+        { "id": "vac-pcv-2", "name": "肺炎球菌疫苗（PCV）", "dose": "第 2 劑", "provider": "母嬰健康院", "target_date": "2026-12-26", "completed_date": null, "status": "pending", "notes": "4 個月大檢同步接種" },
+        { "id": "vac-rota-2", "name": "口服輪狀病毒疫苗", "dose": "第 2 劑", "provider": "私家診所", "target_date": "2026-12-26", "completed_date": null, "status": "pending", "notes": "4 個月前後於私家診所預約口服" },
+        { "id": "vac-6in1-3", "name": "六合一混合疫苗", "dose": "第 3 劑", "provider": "母嬰健康院／私家診所", "target_date": "2027-02-26", "completed_date": null, "status": "pending", "notes": "滿 6 個月接種" },
+        { "id": "vac-flu-consult", "name": "季節性流感疫苗（諮詢與安排）", "dose": "首次評估（滿 6 個月起可接種）", "provider": "私家診所／兒科醫生", "target_date": "2027-02-26", "completed_date": null, "status": "pending", "notes": "滿 6 個月大檢時向醫生諮詢接種時機（首次接種一般需相隔 4 週打 2 劑）" },
+        { "id": "vac-mmr-1", "name": "麻疹、流行性腮腺炎及德國麻疹混合疫苗（MMR）", "dose": "第 1 劑", "provider": "母嬰健康院", "target_date": "2027-08-26", "completed_date": null, "status": "pending", "notes": "滿 1 歲大檢接種" },
+        { "id": "vac-varicella-1", "name": "水痘疫苗", "dose": "第 1 劑", "provider": "母嬰健康院", "target_date": "2027-08-26", "completed_date": null, "status": "pending", "notes": "滿 1 歲大檢接種" },
+        { "id": "vac-pcv-booster", "name": "肺炎球菌疫苗（PCV）", "dose": "加強劑", "provider": "母嬰健康院", "target_date": "2027-08-26", "completed_date": null, "status": "pending", "notes": "滿 1 歲大檢接種" }
+      ],
+      "milestones": [
+        { "id": "ms-d98-vocal", "title": "語音探索進階期：與爸爸對嗌逾 10 分鐘＋發展「震音」", "category": "語言與社交", "target_date": "2026-12-01", "completed_date": "2026-12-01", "status": "completed", "notes": "D98–99 達成；震音為日後雙唇音（ba/ma）熱身" },
+        { "id": "ms-d98-posture", "title": "核心訓練期：維持 45° 半躺扶坐＋Tummy Time／飛機抱", "category": "大動作", "target_date": "2026-12-01", "completed_date": "2026-12-01", "status": "completed", "notes": "D98–99 進行中；現階段未適合 90° 垂直坐" },
+        { "id": "ms-d100-weight", "title": "百日沖涼前無衫純裸重校準（D100）", "category": "體格校準", "target_date": "2026-12-03", "completed_date": null, "status": "pending", "notes": "2026-12-03/04 百日前後用新家用磅做一次純裸重錨點校準" },
+        { "id": "ms-4m-checkup", "title": "4 個月母嬰健康院大檢（官方純裸重＋量床身長）", "category": "大檢", "target_date": "2026-12-26", "completed_date": null, "status": "pending", "notes": "建立官方基準點 C，同步接種第 2 劑六合一/五合一及肺炎球菌疫苗，私家診所安排口服輪狀第 2 劑" },
+        { "id": "ms-diaper-l", "title": "尿片評估由 M 碼升 L 碼（預計 7.5–8.5 kg／5–7M）", "category": "護理與日用品", "target_date": "2027-02-01", "completed_date": null, "status": "pending", "notes": "留意大腿勒痕、漏尿或腰貼貼近外側即提早升碼" },
+        { "id": "ms-20270220", "title": "2027-02-20 歲數節點（5 個月零 25 日，差 6 日滿 6 個月）", "category": "關鍵日期", "target_date": "2027-02-20", "completed_date": null, "status": "pending", "notes": "開始準備加固餐具、檢視坐穩與吞嚥預備訊號（但未滿 6 個月仍嚴禁轉 2 號奶粉）" },
+        { "id": "ms-6m-solids", "title": "滿 6 個月：加固啟動＋評估續飲 1 號或轉 2 號奶粉", "category": "飲食與加固", "target_date": "2027-02-26", "completed_date": null, "status": "pending", "notes": "滿 6M 解除轉 2 號禁令；以高鐵米糊／菜蓉開始加固，同步六合一第 3 劑及諮詢流感疫苗" },
+        { "id": "ms-7-8m-motor-speech", "title": "7–8 個月：無意識疊音 ba-ba / ma-ma、學獨立坐穩及爬行", "category": "動作與語言", "target_date": "2027-03-26", "completed_date": null, "status": "pending", "notes": "2027-03 至 04 月重點觀察獨坐穩定度、匍匐／四點爬行及雙手交替抓握" },
+        { "id": "ms-12m-birthday", "title": "滿 1 歲大檢：有意識叫爸爸媽媽、可轉全脂奶", "category": "滿歲里程碑", "target_date": "2027-08-26", "completed_date": null, "status": "pending", "notes": "接種 MMR 第 1 劑、水痘第 1 劑、肺炎球菌加強劑；由配方奶逐步過渡至全脂鮮奶與固體正餐為主" }
+      ],
+      "daily_logs": [
+        { "date": "2026-08-26", "day_age": 1, "milk_ml": null, "stool": "胎便階段", "category": "出生", "notes": "於香港中文大學醫院出生，純裸重 3.12 kg；接種卡介苗及乙肝第 1 劑。" },
+        { "date": "2026-08-27", "day_age": 2, "milk_ml": null, "stool": "正常", "category": "體重", "notes": "生理性體重下降至 3.00 kg（-3.8%，屬健康範圍內）。" },
+        { "date": "2026-08-31", "day_age": 6, "milk_ml": null, "stool": "正常", "category": "出院", "notes": "出院日純裸重 3.13 kg，順利回升並超越出生體重。" },
+        { "date": "2026-09-01", "day_age": 7, "milk_ml": null, "stool": "正常", "category": "生活", "notes": "入住月子中心，體重 3.14 kg。" },
+        { "date": "2026-09-05", "day_age": 11, "milk_ml": null, "stool": "正常", "category": "餵養", "notes": "奶量升至 70–80 mL/餐。" },
+        { "date": "2026-09-10", "day_age": 16, "milk_ml": null, "stool": "正常", "category": "活動", "notes": "首次游水體驗。" },
+        { "date": "2026-09-26", "day_age": 32, "milk_ml": null, "stool": "正常", "category": "里程碑", "notes": "滿月！體重達 4.16 kg（較出生增重 +1.04 kg）。" },
+        { "date": "2026-09-30", "day_age": 36, "milk_ml": null, "stool": "正常", "category": "生活", "notes": "離開月子中心返港居住，體重 4.33 kg。" },
+        { "date": "2026-10-01", "day_age": 37, "milk_ml": null, "stool": "正常", "category": "餵養", "notes": "奶量升至 100 mL/餐。" },
+        { "date": "2026-10-28", "day_age": 64, "milk_ml": null, "stool": "正常", "category": "校準與疫苗", "notes": "健康院官方基準點 B（純裸重 5.19 kg、量床 55.3 cm），補種肺炎球菌第 1 劑；確定家用拉尺偏高約 1.7 cm。" },
+        { "date": "2026-11-06", "day_age": 73, "milk_ml": null, "stool": "觀察中", "category": "轉奶", "notes": "開始逐步轉用 HiPP 喜寶雙益有機 1 號奶粉（800g）。" },
+        { "date": "2026-11-11", "day_age": 78, "milk_ml": null, "stool": "前端偏硬宿便後軟化", "category": "消化", "notes": "排出前端偏硬宿便後大便隨即軟化。" },
+        { "date": "2026-11-29", "day_age": 96, "milk_ml": 850, "stool": "生理性攢肚（排氣順暢）", "category": "體重與消化", "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。" },
+        { "date": "2026-12-01", "day_age": 98, "milk_ml": 850, "stool": "攢肚期正常", "category": "發育", "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。" }
+      ]
+    };
+    /* CHLOE_DATA_END */
+
+    // =========================================================================
+    // 2. WHO 2006 GIRLS REFERENCE STANDARDS (0–12 MONTHS, LMS PARAMETERS)
+    // =========================================================================
+    const WHO_GIRLS_WEIGHT_LMS = [
+      { day: 0,      L:  0.3809, M: 3.2322, S: 0.14171 },
+      { day: 30.44,  L:  0.1714, M: 4.1873, S: 0.13724 },
+      { day: 60.88,  L:  0.0962, M: 5.1282, S: 0.13000 },
+      { day: 91.31,  L:  0.0402, M: 5.8458, S: 0.12619 },
+      { day: 121.75, L: -0.0050, M: 6.4237, S: 0.12402 },
+      { day: 152.19, L: -0.0430, M: 6.8985, S: 0.12274 },
+      { day: 182.63, L: -0.0756, M: 7.2970, S: 0.12204 },
+      { day: 213.06, L: -0.1039, M: 7.6422, S: 0.12178 },
+      { day: 243.50, L: -0.1286, M: 7.9487, S: 0.12181 },
+      { day: 273.94, L: -0.1507, M: 8.2254, S: 0.12199 },
+      { day: 304.38, L: -0.1705, M: 8.4800, S: 0.12223 },
+      { day: 334.81, L: -0.1881, M: 8.7192, S: 0.12247 },
+      { day: 365.25, L: -0.2040, M: 8.9481, S: 0.12268 }
+    ];
+
+    const WHO_GIRLS_LENGTH_P50 = [
+      { day: 0, p50: 49.1 }, { day: 30.44, p50: 53.7 }, { day: 60.88, p50: 57.1 },
+      { day: 91.31, p50: 59.8 }, { day: 121.75, p50: 62.1 }, { day: 152.19, p50: 64.0 },
+      { day: 182.63, p50: 65.7 }, { day: 213.06, p50: 67.3 }, { day: 243.50, p50: 68.7 },
+      { day: 273.94, p50: 70.1 }, { day: 304.38, p50: 71.5 }, { day: 334.81, p50: 72.8 },
+      { day: 365.25, p50: 74.0 }
+    ];
+
+    function interpolateLMS(ageDays) {
+      const clamped = Math.max(0, Math.min(365.25, ageDays));
+      for (let i = 0; i < WHO_GIRLS_WEIGHT_LMS.length - 1; i++) {
+        const a = WHO_GIRLS_WEIGHT_LMS[i];
+        const b = WHO_GIRLS_WEIGHT_LMS[i + 1];
+        if (clamped >= a.day && clamped <= b.day) {
+          const t = (clamped - a.day) / (b.day - a.day);
+          return {
+            L: a.L + (b.L - a.L) * t,
+            M: a.M + (b.M - a.M) * t,
+            S: a.S + (b.S - a.S) * t
+          };
+        }
+      }
+      return WHO_GIRLS_WEIGHT_LMS[WHO_GIRLS_WEIGHT_LMS.length - 1];
+    }
+
+    function weightAtZ(ageDays, z) {
+      const { L, M, S } = interpolateLMS(ageDays);
+      if (Math.abs(L) < 1e-6) return M * Math.exp(S * z);
+      return M * Math.pow(1 + L * S * z, 1 / L);
+    }
+
+    function erf(x) {
+      const sign = x >= 0 ? 1 : -1;
+      const ax = Math.abs(x);
+      const t = 1 / (1 + 0.3275911 * ax);
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+      return sign * y;
+    }
+
+    function calcWhoWeightPercentile(ageDays, weightKg) {
+      const { L, M, S } = interpolateLMS(ageDays);
+      const z = Math.abs(L) < 1e-6
+        ? Math.log(weightKg / M) / S
+        : (Math.pow(weightKg / M, L) - 1) / (L * S);
+      const pct = 0.5 * (1 + erf(z / Math.SQRT2)) * 100;
+      return { z, pct: Math.max(0.1, Math.min(99.9, pct)), p50: M };
+    }
+
+    // =========================================================================
+    // 3. DATE & AGE UTILITIES (D1 = 2026-08-26)
+    // =========================================================================
+    const STORAGE_KEY = 'chloe_growth_hub_records_v1';
+
+    function parseYMD(ymd) {
+      const [y, m, d] = ymd.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatYMD(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function diffDays(startYMD, endYMD) {
+      const a = parseYMD(startYMD);
+      const b = parseYMD(endYMD);
+      return Math.round((b - a) / 86400000);
+    }
+
+    function calcDayAge(birthYMD, targetYMD) {
+      return diffDays(birthYMD, targetYMD) + 1;
+    }
+
+    function calcCalendarAge(birthYMD, targetYMD) {
+      const b = parseYMD(birthYMD);
+      const t = parseYMD(targetYMD);
+      let months = (t.getFullYear() - b.getFullYear()) * 12 + (t.getMonth() - b.getMonth());
+      let days = t.getDate() - b.getDate();
+      if (days < 0) {
+        months -= 1;
+        const prevMonthEnd = new Date(t.getFullYear(), t.getMonth(), 0);
+        days += prevMonthEnd.getDate();
+      }
+      const totalDays = diffDays(birthYMD, targetYMD);
+      const weeks = Math.floor(totalDays / 7);
+      const remDays = totalDays % 7;
+      return { months, days, totalDays, dayAge: totalDays + 1, weeks, remDays };
+    }
+
+    // =========================================================================
+    // 4. STATE MANAGEMENT (Cloudflare Pages API + localStorage fallback)
+    // =========================================================================
+    const PIN_KEY = 'chloe_family_pin_v1';
+    let state = null;
+    let isDirtyLocal = false;
+    let cloudMode = false;
+    let remoteSha = null;
+    let growthChart = null;
+    let currentChartMetric = 'weight';
+    let currentChartRange = 'current';
+    let currentChecklistFilter = 'all';
+    let currentTableFilter = 'all';
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function updatePinButtonUI() {
+      const btn = document.getElementById('btnFamilyPin');
+      if (!btn) return;
+      const hasPin = Boolean((localStorage.getItem(PIN_KEY) || '').trim());
+      btn.textContent = hasPin ? '🔓 已解鎖寫入' : '🔒 設定密碼';
+    }
+
+    function promptFamilyPin(customMsg) {
+      const input = prompt(
+        customMsg || '請輸入家庭寫入密碼（只需輸入一次，呢部手機／iPad 會自動記住）：'
+      );
+      if (input === null) return null;
+      const trimmed = input.trim();
+      if (!trimmed) return null;
+      localStorage.setItem(PIN_KEY, trimmed);
+      updatePinButtonUI();
+      return trimmed;
+    }
+
+    async function initData() {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        try {
+          const apiResp = await fetch(`./api/records?t=${Date.now()}`, { cache: 'no-store' });
+          if (apiResp.ok) {
+            const payload = await apiResp.json();
+            if (payload?.records?.profile && Array.isArray(payload?.records?.measurements)) {
+              state = payload.records;
+              remoteSha = payload.sha || null;
+              cloudMode = true;
+              isDirtyLocal = false;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              updateDataSourceUI('☁️ 雲端已同步（全家共用）');
+              updatePinButtonUI();
+              return;
+            }
+          }
+        } catch (_) {}
+
+        try {
+          const resp = await fetch(`./data/chloe_records.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (resp.ok) {
+            state = await resp.json();
+            cloudMode = false;
+            remoteSha = null;
+            isDirtyLocal = false;
+            updateDataSourceUI('已連線讀取 data/chloe_records.json');
+            updatePinButtonUI();
+            return;
+          }
+        } catch (_) {}
+      }
+
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+          cloudMode = false;
+          isDirtyLocal = true;
+          updateDataSourceUI('離線暫存（localStorage）');
+          updatePinButtonUI();
+          return;
+        } catch (_) {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      }
+
+      state = deepClone(EMBEDDED_CHLOE_DATA);
+      cloudMode = false;
+      isDirtyLocal = false;
+      updateDataSourceUI('離線內置基準檔案（file:// 就緒）');
+      updatePinButtonUI();
+    }
+
+    async function persistState(reason = 'web update') {
+      state.meta = state.meta || {};
+      state.meta.last_updated = formatYMD(new Date());
+
+      if (!cloudMode) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        isDirtyLocal = true;
+        updateDataSourceUI('已更新並暫存（localStorage）');
+        return { ok: true, mode: 'local' };
+      }
+
+      let pin = (localStorage.getItem(PIN_KEY) || '').trim();
+      if (!pin) {
+        pin = promptFamilyPin();
+        if (!pin) {
+          showToast('已取消寫入（未輸入家庭密碼）');
+          return { ok: false, reason: 'cancelled' };
+        }
+      }
+
+      try {
+        const res = await fetch('./api/records', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Family-Pin': pin,
+          },
+          body: JSON.stringify({
+            records: state,
+            sha: remoteSha,
+            message: reason,
+          }),
+        });
+
+        const payload = await res.json().catch(() => ({}));
+
+        if (res.status === 401) {
+          localStorage.removeItem(PIN_KEY);
+          updatePinButtonUI();
+          showToast('🔒 家庭密碼錯誤，請重新輸入後再試');
+          await initData();
+          return { ok: false, reason: 'auth' };
+        }
+
+        if (res.status === 409) {
+          showToast('🔄 屋企人啱啱更新咗紀錄，已自動載入最新版，請再試一次');
+          await initData();
+          return { ok: false, reason: 'conflict' };
+        }
+
+        if (!res.ok) {
+          showToast(`⚠️ 雲端寫入失敗：${payload.error || 'HTTP ' + res.status}`);
+          await initData();
+          return { ok: false, reason: 'error' };
+        }
+
+        remoteSha = payload.sha || remoteSha;
+        isDirtyLocal = false;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateDataSourceUI('☁️ 雲端已同步（全家共用）');
+        return { ok: true, mode: 'cloud' };
+      } catch (err) {
+        showToast('⚠️ 網絡連線失敗，請檢查網絡後再試');
+        await initData();
+        return { ok: false, reason: 'network' };
+      }
+    }
+
+    function updateDataSourceUI(label) {
+      document.getElementById('dataSourcePill').textContent = label;
+      document.getElementById('lastUpdatedPill').textContent = `更新：${state?.meta?.last_updated || '—'}`;
+      document.getElementById('syncBanner').classList.toggle('visible', !cloudMode && isDirtyLocal);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+    }
+
+    async function exportJsonFile() {
+      const jsonStr = JSON.stringify(state, null, 2);
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: 'chloe_records.json',
+            types: [{ description: 'JSON Data', accept: { 'application/json': ['.json'] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          showToast('✅ 已成功匯出 chloe_records.json！');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'chloe_records.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('💾 已下載 chloe_records.json');
+    }
+
+    function handleImportJson(file) {
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const backup = deepClone(state);
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.profile || !Array.isArray(parsed.measurements)) {
+            throw new Error('JSON 缺少必要欄位（profile / measurements）');
+          }
+          state = parsed;
+          const result = await persistState('import json');
+          if (!result.ok) {
+            if (result.reason === 'cancelled') state = backup;
+            syncCalculatorInputsFromState();
+            renderAll();
+            return;
+          }
+          syncCalculatorInputsFromState();
+          renderAll();
+          showToast(result.mode === 'cloud'
+            ? '☁️ 已匯入並同步最新 JSON 到雲端！'
+            : '📂 已成功匯入最新 chloe_records.json！');
+        } catch (err) {
+          state = backup;
+          alert('匯入失敗：' + err.message);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    // =========================================================================
+    // 5. RENDER KPI CARDS
+    // =========================================================================
+    function getLatestNetWeightRecord() {
+      const list = state.measurements.filter(m => m.estimated_net_weight_kg != null && !m.exclude_from_trend);
+      return list[list.length - 1] || null;
+    }
+
+    function getLatestHeightRecord() {
+      const list = state.measurements.filter(m => m.raw_height_cm != null);
+      return list[list.length - 1] || null;
+    }
+
+    function renderKPIs() {
+      const dob = state.profile.birth_date;
+      const todayYMD = formatYMD(new Date());
+      const age = calcCalendarAge(dob, todayYMD);
+
+      document.getElementById('kpiTodayDate').textContent = todayYMD;
+      document.getElementById('kpiAgeMain').textContent = `${age.months} 個月零 ${age.days} 日`;
+      document.getElementById('kpiAgeDetail').textContent = `出生第 D${age.dayAge} 日｜滿 ${age.weeks} 週零 ${age.remDays} 日`;
+
+      // 2027-02-20 special check
+      const feb20 = calcCalendarAge(dob, '2027-02-20');
+      const daysTo6mFromFeb20 = diffDays('2027-02-20', '2027-02-26');
+      document.getElementById('kpiFeb20Box').innerHTML =
+        `📅 <strong>2027-02-20 歲數</strong>：${feb20.months} 個月零 ${feb20.days} 日（D${feb20.dayAge}，差 <strong>${daysTo6mFromFeb20} 日</strong>滿 6 個月）`;
+
+      // Latest Weight & WHO Percentile
+      const latestW = getLatestNetWeightRecord();
+      if (latestW) {
+        const who = calcWhoWeightPercentile(latestW.day_age - 1, latestW.estimated_net_weight_kg);
+        const rangeText = (latestW.net_weight_range_kg && latestW.net_weight_range_kg[0] !== latestW.net_weight_range_kg[1])
+          ? `${latestW.net_weight_range_kg[0].toFixed(2)}–${latestW.net_weight_range_kg[1].toFixed(2)} kg`
+          : `${latestW.estimated_net_weight_kg.toFixed(2)} kg`;
+        document.getElementById('kpiWeightMain').textContent = rangeText;
+        document.getElementById('kpiWhoBadge').textContent = `WHO ≈ P${Math.round(who.pct)}`;
+        document.getElementById('kpiWeightDetail').textContent =
+          `D${latestW.day_age}（${latestW.date}）實測 ${latestW.raw_weight_kg.toFixed(2)} kg（${latestW.weight_condition_zh || latestW.weight_condition}）`;
+
+        const anchorB = state.measurements.find(m => m.date === '2026-10-28');
+        if (anchorB && latestW.day_age > anchorB.day_age) {
+          const daysSpan = latestW.day_age - anchorB.day_age;
+          const gainG = Math.round((latestW.estimated_net_weight_kg - anchorB.estimated_net_weight_kg) * 1000);
+          const rate = (gainG / daysSpan).toFixed(1);
+          document.getElementById('kpiWeightRate').innerHTML =
+            `📈 較基準點 B（D64 5.19 kg）+${gainG}g｜日均 <strong>+${rate} g/日</strong>（WHO P50 為 ${who.p50.toFixed(2)} kg）`;
+        } else {
+          document.getElementById('kpiWeightRate').innerHTML =
+            `📈 同日齡 WHO 女嬰 P50 參考：<strong>${who.p50.toFixed(2)} kg</strong>`;
+        }
+      }
+
+      // Latest Height
+      const latestH = getLatestHeightRecord();
+      if (latestH) {
+        document.getElementById('kpiHeightDay').textContent = `D${latestH.day_age}・${latestH.date}`;
+        const calH = latestH.calibrated_height_cm != null ? latestH.calibrated_height_cm : latestH.raw_height_cm;
+        if (latestH.height_method === 'home_tape') {
+          document.getElementById('kpiHeightMain').textContent = `${latestH.raw_height_cm.toFixed(1)} cm`;
+          document.getElementById('kpiHeightDetail').textContent =
+            `家用拉尺實測｜扣除 +1.7 cm 偏差 → 量床推算約 ${calH.toFixed(1)} cm`;
+        } else {
+          document.getElementById('kpiHeightMain').textContent = `${latestH.raw_height_cm.toFixed(1)} cm`;
+          document.getElementById('kpiHeightDetail').textContent = `健康院量床／標準量度（無拉尺正偏差）`;
+        }
+      }
+
+      // Countdowns
+      const targets = [
+        { label: '4 個月大檢', date: '2026-12-26' },
+        { label: '5M25D 節點', date: '2027-02-20' },
+        { label: '滿 6M 加固啟動', date: '2027-02-26' },
+        { label: '滿 1 歲大檢', date: '2027-08-26' }
+      ];
+      const container = document.getElementById('kpiCountdowns');
+      container.innerHTML = targets.map(t => {
+        const d = diffDays(todayYMD, t.date);
+        let badgeTxt = d > 0 ? `仲有 ${d} 日` : (d === 0 ? '就係今日！' : `已過 ${Math.abs(d)} 日`);
+        return `<div class="countdown-item"><span>${t.label} <span style="color:var(--text-muted);font-size:0.74rem">(${t.date})</span></span><strong>${badgeTxt}</strong></div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE CHART.JS
+    // =========================================================================
+    function renderChart() {
+      const canvas = document.getElementById('growthChart');
+      if (typeof Chart === 'undefined') {
+        canvas.parentElement.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-muted);">⚠️ 無法載入 Chart.js CDN（請確認網絡連線後重新整理頁面）。其餘計算機、清單與數據紀錄功能仍可完全離線使用。</div>';
+        return;
+      }
+
+      if (growthChart) growthChart.destroy();
+
+      const maxMeasuredDay = Math.max(...state.measurements.map(m => m.day_age), 100);
+      let maxDay = currentChartRange === 'current' ? Math.max(maxMeasuredDay + 14, 115)
+                 : currentChartRange === '6m' ? 186 : 366;
+
+      const showBand = document.getElementById('toggleWhoBand').checked;
+
+      if (currentChartMetric === 'weight') {
+        document.getElementById('chartTitleText').textContent =
+          '體重成長曲線：官方純裸重錨點 vs 推算淨重 vs 家用連衣 vs WHO 女嬰 P50';
+
+        // Generate smooth WHO curves
+        const whoP50 = [], whoP15 = [], whoP85 = [];
+        for (let d = 1; d <= maxDay; d += 3) {
+          const ageD = d - 1;
+          whoP50.push({ x: d, y: Number(weightAtZ(ageD, 0).toFixed(3)) });
+          whoP15.push({ x: d, y: Number(weightAtZ(ageD, -1.0364).toFixed(3)) });
+          whoP85.push({ x: d, y: Number(weightAtZ(ageD, 1.0364).toFixed(3)) });
+        }
+
+        const officialAnchors = state.measurements
+          .filter(m => m.raw_weight_kg != null && m.is_official_anchor)
+          .map(m => ({ x: m.day_age, y: m.estimated_net_weight_kg, rec: m }));
+
+        const netTrend = state.measurements
+          .filter(m => m.estimated_net_weight_kg != null && !m.exclude_from_trend)
+          .map(m => ({ x: m.day_age, y: m.estimated_net_weight_kg, rec: m }));
+
+        const homeClothed = state.measurements
+          .filter(m => m.raw_weight_kg != null && !m.is_official_anchor && !m.exclude_from_trend && m.weight_condition !== 'postpartum_center')
+          .map(m => ({ x: m.day_age, y: m.raw_weight_kg, rec: m }));
+
+        const legacyPoints = state.measurements
+          .filter(m => m.raw_weight_kg != null && m.exclude_from_trend)
+          .map(m => ({ x: m.day_age, y: m.raw_weight_kg, rec: m }));
+
+        const datasets = [];
+
+        if (showBand) {
+          datasets.push({
+            label: 'WHO P85 參考線',
+            data: whoP85,
+            borderColor: 'rgba(100, 128, 118, 0.25)',
+            borderWidth: 1,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            fill: false,
+            tension: 0.35
+          });
+          datasets.push({
+            label: 'WHO P15–P85 正常參考帶',
+            data: whoP15,
+            borderColor: 'rgba(100, 128, 118, 0.25)',
+            backgroundColor: 'rgba(45, 122, 99, 0.065)',
+            borderWidth: 1,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            fill: '-1',
+            tension: 0.35
+          });
+        }
+
+        datasets.push({
+          label: 'WHO 女嬰第 50 百分位 (P50)',
+          data: whoP50,
+          borderColor: '#64748b',
+          borderWidth: 2,
+          borderDash: [7, 5],
+          pointRadius: 0,
+          fill: false,
+          tension: 0.35
+        });
+
+        datasets.push({
+          label: '推算淨重趨勢線 (kg)',
+          data: netTrend,
+          borderColor: '#2d7a63',
+          backgroundColor: '#2d7a63',
+          borderWidth: 2.8,
+          pointRadius: 3.5,
+          pointHoverRadius: 6,
+          fill: false,
+          tension: 0.25
+        });
+
+        datasets.push({
+          label: '家用連衣／實測毛重 (kg)',
+          data: homeClothed,
+          borderColor: '#d97742',
+          backgroundColor: '#ffffff',
+          borderWidth: 2,
+          pointRadius: 4.5,
+          pointHoverRadius: 6.5,
+          showLine: false
+        });
+
+        datasets.push({
+          label: '官方純裸重錨點 (醫院/健康院/裸重驗證)',
+          data: officialAnchors,
+          borderColor: '#ffffff',
+          backgroundColor: '#14533f',
+          borderWidth: 2,
+          pointStyle: 'rectRot',
+          pointRadius: 7.5,
+          pointHoverRadius: 9.5,
+          showLine: false
+        });
+
+        if (legacyPoints.length) {
+          datasets.push({
+            label: '舊家用磅（偏粗僅參考）',
+            data: legacyPoints,
+            borderColor: '#94a3b8',
+            backgroundColor: '#94a3b8',
+            pointStyle: 'crossRot',
+            borderWidth: 2.2,
+            pointRadius: 6.5,
+            showLine: false
+          });
+        }
+
+        growthChart = new Chart(canvas, {
+          type: 'line',
+          data: { datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'nearest', intersect: false },
+            scales: {
+              x: {
+                type: 'linear',
+                min: 1,
+                max: maxDay,
+                title: { display: true, text: '出生日齡（D1 = 2026-08-26）', font: { weight: '600' } },
+                ticks: { callback: v => `D${v}` },
+                grid: { color: '#eef2ed' }
+              },
+              y: {
+                min: 2.5,
+                title: { display: true, text: '體重（kg）', font: { weight: '600' } },
+                grid: { color: '#eef2ed' }
+              }
+            },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { usePointStyle: true, padding: 14, font: { size: 12 } }
+              },
+              tooltip: {
+                backgroundColor: 'rgba(26, 41, 35, 0.94)',
+                padding: 12,
+                callbacks: {
+                  title: (items) => {
+                    const raw = items[0]?.raw;
+                    if (raw && raw.rec) return `${raw.rec.date}（D${raw.rec.day_age}）`;
+                    return `出生第 D${Math.round(items[0].parsed.x)} 日`;
+                  },
+                  label: (ctx) => {
+                    const r = ctx.raw.rec;
+                    if (!r) return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} kg`;
+                    const lines = [`${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3).replace(/0$/, '')} kg`];
+                    if (r.weight_condition_zh) lines.push(`條件：${r.weight_condition_zh}`);
+                    if (r.net_weight_range_kg && r.net_weight_range_kg[0] !== r.net_weight_range_kg[1]) {
+                      lines.push(`推算淨重區間：${r.net_weight_range_kg[0].toFixed(2)}–${r.net_weight_range_kg[1].toFixed(2)} kg`);
+                    }
+                    if (r.notes) lines.push(`備註：${r.notes}`);
+                    return lines;
+                  }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById('chartTitleText').textContent =
+          '身長成長紀錄：家用拉尺實測 vs 扣除 +1.7 cm 量床推算 vs WHO 女嬰 P50';
+
+        const whoLen = WHO_GIRLS_LENGTH_P50
+          .filter(p => p.day + 1 <= maxDay + 31)
+          .map(p => ({ x: Math.round(p.day + 1), y: p.p50 }));
+
+        const rawHeights = state.measurements
+          .filter(m => m.raw_height_cm != null)
+          .map(m => ({ x: m.day_age, y: m.raw_height_cm, rec: m }));
+
+        const calHeights = state.measurements
+          .filter(m => m.calibrated_height_cm != null)
+          .map(m => ({ x: m.day_age, y: m.calibrated_height_cm, rec: m }));
+
+        growthChart = new Chart(canvas, {
+          type: 'line',
+          data: {
+            datasets: [
+              {
+                label: 'WHO 女嬰身長 P50 (cm)',
+                data: whoLen,
+                borderColor: '#64748b',
+                borderDash: [7, 5],
+                borderWidth: 2,
+                pointRadius: 0,
+                tension: 0.3
+              },
+              {
+                label: '量床／扣除 +1.7 cm 推算身長 (cm)',
+                data: calHeights,
+                borderColor: '#2d7a63',
+                backgroundColor: '#2d7a63',
+                borderWidth: 2.8,
+                pointRadius: 6,
+                tension: 0.2
+              },
+              {
+                label: '家用拉尺實測身長 (cm)',
+                data: rawHeights.filter(p => p.rec.height_method === 'home_tape'),
+                borderColor: '#d97742',
+                backgroundColor: '#ffffff',
+                borderWidth: 2.2,
+                pointRadius: 6,
+                showLine: false
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                type: 'linear',
+                min: 1,
+                max: maxDay,
+                title: { display: true, text: '出生日齡（D1 = 2026-08-26）', font: { weight: '600' } },
+                ticks: { callback: v => `D${v}` },
+                grid: { color: '#eef2ed' }
+              },
+              y: {
+                min: 48,
+                title: { display: true, text: '身長（cm）', font: { weight: '600' } },
+                grid: { color: '#eef2ed' }
+              }
+            },
+            plugins: {
+              legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14 } },
+              tooltip: {
+                backgroundColor: 'rgba(26, 41, 35, 0.94)',
+                padding: 12,
+                callbacks: {
+                  title: (items) => {
+                    const r = items[0]?.raw?.rec;
+                    return r ? `${r.date}（D${r.day_age}）` : `D${Math.round(items[0].parsed.x)}`;
+                  },
+                  label: (ctx) => {
+                    const r = ctx.raw.rec;
+                    if (!r) return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} cm`;
+                    return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} cm${r.notes ? ' — ' + r.notes : ''}`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7. MILK & FORMULA INVENTORY CALCULATOR
+    // =========================================================================
+    function syncCalculatorInputsFromState() {
+      const latestW = getLatestNetWeightRecord();
+      document.getElementById('calcNetWeight').value = latestW ? latestW.estimated_net_weight_kg.toFixed(2) : '6.00';
+      document.getElementById('calcDailyMilk').value = state.nutrition?.daily_intake?.latest_total_ml || 850;
+      document.getElementById('calcFeeds').value = state.nutrition?.daily_intake?.feeds_per_day || 6;
+    }
+
+    function updateCalculator() {
+      const netW = parseFloat(document.getElementById('calcNetWeight').value) || 6.0;
+      const dailyMl = parseFloat(document.getElementById('calcDailyMilk').value) || 850;
+      const feeds = Math.max(1, parseInt(document.getElementById('calcFeeds').value, 10) || 6);
+      const stockTins = Math.max(0, parseFloat(document.getElementById('calcStockTins').value) || 0);
+
+      const minMl = Math.round(netW * 120);
+      const maxMl = Math.round(netW * 150);
+      const mlPerKg = dailyMl / netW;
+      const perFeed = Math.round(dailyMl / feeds);
+
+      const approxMlPerTin = state.nutrition?.current_formula?.approx_ml_per_tin || 5800;
+      const daysPerTin = approxMlPerTin / dailyMl;
+      const totalStockDays = daysPerTin * stockTins;
+
+      document.getElementById('resMilkRange').textContent = `${minMl} – ${maxMl} mL/日`;
+      document.getElementById('resMilkPerKg').textContent = `目前約 ${mlPerKg.toFixed(1)} mL/kg/日`;
+      document.getElementById('resPerFeed').textContent = `約 ${perFeed} mL/餐`;
+      document.getElementById('resDaysPerTin').textContent = `約 ${daysPerTin.toFixed(1)} 日/罐`;
+      document.getElementById('resStockDays').textContent = `約 ${totalStockDays.toFixed(1)} 日`;
+
+      const restockEl = document.getElementById('resRestockHint');
+      if (stockTins < 1) {
+        restockEl.innerHTML = `<span style="color:var(--danger);font-weight:700;">⚠️ 低於 1 罐安全庫存，建議盡快補貨！</span>`;
+      } else if (stockTins <= 2) {
+        restockEl.textContent = '✅ 符合 1–2 罐理想安全庫存（FIFO 先進先出）';
+      } else {
+        restockEl.textContent = '📦 庫存充足，留意食用期限並嚴守 FIFO';
+      }
+
+      // Meter position (100 to 170 mL/kg)
+      const pct = Math.max(4, Math.min(100, ((mlPerKg - 100) / 70) * 100));
+      const meter = document.getElementById('resMilkMeter');
+      meter.style.width = `${pct}%`;
+
+      const statusEl = document.getElementById('resMilkStatusLabel');
+      if (mlPerKg < 120) {
+        statusEl.textContent = '略低於 120 mL/kg（留意尿片量與精神）';
+        statusEl.style.color = '#a94f1e';
+        meter.style.background = '#d97742';
+      } else if (mlPerKg <= 150) {
+        statusEl.textContent = '✅ 處於 120–150 mL/kg 黃金區間';
+        statusEl.style.color = 'var(--primary-dark)';
+        meter.style.background = 'linear-gradient(90deg, #43a385, #2d7a63)';
+      } else {
+        statusEl.textContent = '略高於 150 mL/kg（如無過量吐奶可順應食慾）';
+        statusEl.style.color = 'var(--info)';
+        meter.style.background = '#2d6a9f';
+      }
+
+      const todayYMD = formatYMD(new Date());
+      const daysTo6m = diffDays(todayYMD, '2027-02-26');
+      const stage2El = document.getElementById('stage2Alert');
+      if (daysTo6m > 0) {
+        stage2El.className = 'alert-strip alert-danger';
+        stage2El.innerHTML = `🚫 <strong>轉 2 號奶粉底線</strong>：距離滿 6 個月（2027-02-26）仲有 <strong>${daysTo6m} 日</strong>，未滿 6 個月<strong>嚴禁轉 2 號</strong>！維持 45°C 溫水先水後平匙沖調 HiPP 1 號。`;
+      } else {
+        stage2El.className = 'alert-strip alert-ok';
+        stage2El.innerHTML = `✅ 已滿 6 個月！可依加固進度自由選擇<strong>續飲 HiPP 1 號至 1 歲</strong>或平穩過渡轉用 2 號奶粉。`;
+      }
+    }
+
+    // =========================================================================
+    // 8. VACCINES & MILESTONES INTERACTIVE CHECKLIST
+    // =========================================================================
+    function renderChecklist() {
+      const combined = [
+        ...state.vaccines.map(v => ({
+          type: 'vaccine',
+          id: v.id,
+          title: `${v.name}（${v.dose}）`,
+          tag: v.provider,
+          target_date: v.target_date,
+          completed_date: v.completed_date,
+          status: v.status,
+          notes: v.notes
+        })),
+        ...state.milestones.map(m => ({
+          type: 'milestone',
+          id: m.id,
+          title: m.title,
+          tag: m.category,
+          target_date: m.target_date,
+          completed_date: m.completed_date,
+          status: m.status,
+          notes: m.notes
+        }))
+      ].sort((a, b) => (a.target_date || '').localeCompare(b.target_date || ''));
+
+      const doneCount = combined.filter(i => i.status === 'completed').length;
+      const pct = combined.length ? Math.round((doneCount / combined.length) * 100) : 0;
+      document.getElementById('checklistProgressText').textContent = `已完成 ${doneCount} / ${combined.length} 項（${pct}%）`;
+      document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+
+      const filtered = combined.filter(item => {
+        if (currentChecklistFilter === 'vaccine') return item.type === 'vaccine';
+        if (currentChecklistFilter === 'milestone') return item.type === 'milestone';
+        if (currentChecklistFilter === 'pending') return item.status !== 'completed';
+        if (currentChecklistFilter === 'completed') return item.status === 'completed';
+        return true;
+      });
+
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = filtered.map(item => {
+        const isDone = item.status === 'completed';
+        const typeBadge = item.type === 'vaccine'
+          ? '<span class="badge badge-blue">疫苗</span>'
+          : '<span class="badge badge-amber">發育/大檢</span>';
+        const dateLabel = isDone && item.completed_date
+          ? `完成：${item.completed_date}`
+          : `目標：${item.target_date}`;
+        return `
+          <label class="check-item ${isDone ? 'done' : ''}">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleChecklistItem('${item.type}', '${item.id}', this.checked, this)" />
+            <div style="flex:1">
+              <div class="check-title">${item.title}</div>
+              <div class="check-meta">
+                ${typeBadge}
+                <span class="badge badge-gray">${item.tag}</span>
+                <span>${dateLabel}</span>
+              </div>
+              ${item.notes ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">${item.notes}</div>` : ''}
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    async function toggleChecklistItem(type, id, checked, checkboxEl) {
+      const list = type === 'vaccine' ? state.vaccines : state.milestones;
+      const target = list.find(i => i.id === id);
+      if (!target) return;
+      const prevStatus = target.status;
+      const prevDate = target.completed_date;
+
+      if (checkboxEl) checkboxEl.disabled = true;
+      target.status = checked ? 'completed' : 'pending';
+      target.completed_date = checked ? formatYMD(new Date()) : null;
+
+      try {
+        const result = await persistState(`toggle ${type} ${id}`);
+        if (!result.ok) {
+          if (result.reason === 'cancelled') {
+            target.status = prevStatus;
+            target.completed_date = prevDate;
+          }
+          renderChecklist();
+          return;
+        }
+        renderChecklist();
+        showToast(
+          result.mode === 'cloud'
+            ? (checked ? '☁️ 已標記完成並同步全家裝置' : '☁️ 已改回待完成並同步雲端')
+            : (checked ? '✅ 已標記完成（本地暫存）' : '↩️ 已改回待完成狀態')
+        );
+      } finally {
+        if (checkboxEl) checkboxEl.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // 9. QUICK ADD RECORD FORM
+    // =========================================================================
+    function computeCalibratedPreview(rawWeight, condition, rawHeight, heightMethod) {
+      let netW = null, rangeW = null, condZh = '';
+      if (!isNaN(rawWeight) && rawWeight > 0) {
+        if (condition === 'home_clothed_winter') {
+          netW = Number((rawWeight - 0.30).toFixed(3));
+          rangeW = [Number((rawWeight - 0.35).toFixed(2)), Number((rawWeight - 0.25).toFixed(2))];
+          condZh = '家用連衣＋小背心';
+        } else if (condition === 'home_clothed') {
+          netW = Number((rawWeight - 0.20).toFixed(3));
+          rangeW = [Number((rawWeight - 0.25).toFixed(2)), Number((rawWeight - 0.15).toFixed(2))];
+          condZh = '家用連衣／片';
+        } else if (condition === 'home_naked') {
+          netW = Number(rawWeight.toFixed(3));
+          rangeW = [netW, netW];
+          condZh = '新家用磅純裸重';
+        } else {
+          netW = Number(rawWeight.toFixed(3));
+          rangeW = [netW, netW];
+          condZh = '健康院純裸重';
+        }
+      }
+
+      let calH = null;
+      if (!isNaN(rawHeight) && rawHeight > 0) {
+        calH = heightMethod === 'home_tape'
+          ? Number((rawHeight - 1.7).toFixed(1))
+          : Number(rawHeight.toFixed(1));
+      }
+      return { netW, rangeW, condZh, calH };
+    }
+
+    function updateAddFormPreview() {
+      const dateVal = document.getElementById('addDate').value;
+      if (dateVal) {
+        const dAge = calcDayAge(state.profile.birth_date, dateVal);
+        document.getElementById('addDayAgeTag').textContent = `D${dAge}`;
+      }
+      const rawW = parseFloat(document.getElementById('addWeight').value);
+      const cond = document.getElementById('addCondition').value;
+      const rawH = parseFloat(document.getElementById('addHeight').value);
+      const hMethod = document.getElementById('addHeightMethod').value;
+
+      const { netW, rangeW, calH } = computeCalibratedPreview(rawW, cond, rawH, hMethod);
+      const parts = [];
+      if (netW != null) {
+        const rangeStr = rangeW[0] !== rangeW[1] ? `（區間 ${rangeW[0].toFixed(2)}–${rangeW[1].toFixed(2)} kg）` : '（純裸重錨點）';
+        const milkLo = Math.round(netW * 120), milkHi = Math.round(netW * 150);
+        parts.push(`⚖️ 推算淨重：<strong>${netW.toFixed(2)} kg</strong> ${rangeStr} → 建議奶量 <strong>${milkLo}–${milkHi} mL/日</strong>`);
+      }
+      if (calH != null) {
+        parts.push(`📏 身長：實測 ${rawH.toFixed(1)} cm → <strong>量床推算 ${calH.toFixed(1)} cm</strong>`);
+      }
+      document.getElementById('addLivePreview').innerHTML = parts.length
+        ? parts.map(p => `<span>${p}</span>`).join('')
+        : '<span>💡 輸入體重或身長後，系統會自動套用校準規則並預覽推算淨重與量床身長。</span>';
+    }
+
+    async function handleQuickAddSubmit(e) {
+      e.preventDefault();
+      const date = document.getElementById('addDate').value;
+      if (!date) return;
+
+      const rawW = parseFloat(document.getElementById('addWeight').value);
+      const cond = document.getElementById('addCondition').value;
+      const rawH = parseFloat(document.getElementById('addHeight').value);
+      const hMethod = document.getElementById('addHeightMethod').value;
+      const milk = parseFloat(document.getElementById('addMilk').value);
+      const stool = document.getElementById('addStool').value.trim();
+      const notes = document.getElementById('addNotes').value.trim();
+
+      const hasWeight = !isNaN(rawW) && rawW > 0;
+      const hasHeight = !isNaN(rawH) && rawH > 0;
+      const hasMilk = !isNaN(milk) && milk > 0;
+
+      if (!hasWeight && !hasHeight && !hasMilk && !stool && !notes) {
+        showToast('請至少填寫一項體重、身長、奶量或備註');
+        return;
+      }
+
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '同步中…';
+      }
+
+      const backup = deepClone(state);
+      const dayAge = calcDayAge(state.profile.birth_date, date);
+      const { netW, rangeW, condZh, calH } = computeCalibratedPreview(rawW, cond, rawH, hMethod);
+
+      try {
+        if (hasWeight || hasHeight) {
+          const isAnchor = hasWeight && (cond === 'mchc_naked' || cond === 'home_naked');
+          state.measurements.push({
+            date,
+            day_age: dayAge,
+            raw_weight_kg: hasWeight ? rawW : null,
+            estimated_net_weight_kg: hasWeight ? netW : null,
+            net_weight_range_kg: hasWeight ? rangeW : null,
+            weight_condition: hasWeight ? cond : null,
+            weight_condition_zh: hasWeight ? condZh : null,
+            is_official_anchor: isAnchor,
+            anchor_label: isAnchor ? `${condZh}（D${dayAge}）` : null,
+            raw_height_cm: hasHeight ? rawH : null,
+            calibrated_height_cm: hasHeight ? calH : null,
+            height_method: hasHeight ? hMethod : null,
+            exclude_from_trend: false,
+            notes: [notes, stool ? `便便：${stool}` : '', hasMilk ? `奶量：${milk} mL` : ''].filter(Boolean).join('；')
+          });
+          state.measurements.sort((a, b) => a.date.localeCompare(b.date) || a.day_age - b.day_age);
+        }
+
+        if (hasMilk || stool || notes) {
+          state.daily_logs.push({
+            date,
+            day_age: dayAge,
+            milk_ml: hasMilk ? milk : null,
+            stool: stool || '正常',
+            category: hasWeight || hasHeight ? '體格與日常' : '日常紀錄',
+            notes: notes || (hasMilk ? `當日總奶量 ${milk} mL` : stool)
+          });
+          state.daily_logs.sort((a, b) => a.date.localeCompare(b.date));
+        }
+
+        if (hasMilk && state.nutrition?.daily_intake) {
+          state.nutrition.daily_intake.latest_total_ml = milk;
+        }
+
+        const result = await persistState(`log D${dayAge} ${date}`);
+        if (!result.ok) {
+          if (result.reason === 'cancelled') state = backup;
+          syncCalculatorInputsFromState();
+          renderAll();
+          return;
+        }
+
+        syncCalculatorInputsFromState();
+        renderAll();
+
+        document.getElementById('addWeight').value = '';
+        document.getElementById('addHeight').value = '';
+        document.getElementById('addMilk').value = '';
+        document.getElementById('addStool').value = '';
+        document.getElementById('addNotes').value = '';
+        updateAddFormPreview();
+        showToast(
+          result.mode === 'cloud'
+            ? `☁️ 已寫入 D${dayAge}（${date}）並即時同步到全家裝置！`
+            : `✅ 已新增 D${dayAge}（${date}）紀錄！記得匯出 JSON 覆蓋本地檔。`
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 10. HISTORY TABLE
+    // =========================================================================
+    function renderHistoryTable() {
+      const rows = [...state.measurements].reverse().filter(m => {
+        if (currentTableFilter === 'anchor') return m.is_official_anchor;
+        if (currentTableFilter === 'height') return m.raw_height_cm != null;
+        return true;
+      });
+
+      const tbody = document.getElementById('historyTableBody');
+      tbody.innerHTML = rows.map(m => {
+        const rowClass = m.is_official_anchor ? 'anchor-row' : (m.exclude_from_trend ? 'legacy-row' : '');
+        const rawW = m.raw_weight_kg != null ? `<strong>${m.raw_weight_kg.toFixed(3).replace(/0$/, '')}</strong> kg` : '—';
+        let netW = '—';
+        if (m.estimated_net_weight_kg != null) {
+          if (m.net_weight_range_kg && m.net_weight_range_kg[0] !== m.net_weight_range_kg[1]) {
+            netW = `<strong>${m.net_weight_range_kg[0].toFixed(2)}–${m.net_weight_range_kg[1].toFixed(2)}</strong> kg`;
+          } else {
+            netW = `<strong>${m.estimated_net_weight_kg.toFixed(3).replace(/0$/, '')}</strong> kg`;
+          }
+        }
+        let hStr = '—';
+        if (m.raw_height_cm != null) {
+          hStr = m.height_method === 'home_tape'
+            ? `${m.raw_height_cm.toFixed(1)} cm <span class="badge badge-amber">量床 ≈ ${m.calibrated_height_cm.toFixed(1)}</span>`
+            : `<strong>${m.raw_height_cm.toFixed(1)} cm</strong> <span class="badge badge-green">標準</span>`;
+        }
+        const condBadge = m.is_official_anchor
+          ? `<span class="badge badge-green">★ ${m.weight_condition_zh}</span>`
+          : (m.exclude_from_trend
+            ? `<span class="badge badge-gray">${m.weight_condition_zh}</span>`
+            : (m.weight_condition_zh ? `<span class="badge badge-amber">${m.weight_condition_zh}</span>` : ''));
+
+        return `
+          <tr class="${rowClass}">
+            <td style="white-space:nowrap"><strong>${m.date}</strong> <span style="color:var(--text-muted)">(D${m.day_age})</span></td>
+            <td style="white-space:nowrap">${rawW}</td>
+            <td style="white-space:nowrap">${netW}</td>
+            <td style="white-space:nowrap">${hStr}</td>
+            <td>${condBadge} ${m.notes ? `<span style="margin-left:4px">${m.notes}</span>` : ''}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. WIRE EVENTS & BOOTSTRAP
+    // =========================================================================
+    function renderAll() {
+      renderKPIs();
+      renderChart();
+      updateCalculator();
+      renderChecklist();
+      renderHistoryTable();
+    }
+
+    function bindEvents() {
+      document.getElementById('btnSyncNow').addEventListener('click', async () => {
+        const btn = document.getElementById('btnSyncNow');
+        btn.disabled = true;
+        btn.textContent = '🔄 同步中…';
+        try {
+          await initData();
+          syncCalculatorInputsFromState();
+          renderAll();
+          showToast('🔄 已更新至最新數據');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🔄 同步最新';
+        }
+      });
+
+      document.getElementById('btnFamilyPin').addEventListener('click', () => {
+        const existing = (localStorage.getItem(PIN_KEY) || '').trim();
+        if (existing) {
+          if (confirm('目前已記住家庭寫入密碼。按「確定」清除本機密碼，按「取消」改為重新輸入新密碼。')) {
+            localStorage.removeItem(PIN_KEY);
+            updatePinButtonUI();
+            showToast('🔒 已清除本機寫入密碼');
+            return;
+          }
+        }
+        const pin = promptFamilyPin('請輸入家庭寫入密碼（本機自動記住）：');
+        if (pin) showToast('🔓 已儲存家庭寫入密碼，現在可直接入數');
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', exportJsonFile);
+      document.getElementById('btnImportJson').addEventListener('click', () => {
+        document.getElementById('importFileInput').click();
+      });
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        if (e.target.files[0]) handleImportJson(e.target.files[0]);
+        e.target.value = '';
+      });
+      document.getElementById('btnResetLocal').addEventListener('click', async () => {
+        if (!confirm('確定清除瀏覽器暫存紀錄並還原為檔案基準數據？')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        await initData();
+        syncCalculatorInputsFromState();
+        renderAll();
+        showToast('↺ 已還原為基準數據');
+      });
+
+      // Chart Controls
+      document.querySelectorAll('#chartMetricTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#chartMetricTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentChartMetric = btn.dataset.metric;
+          renderChart();
+        });
+      });
+      document.querySelectorAll('#chartRangeTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#chartRangeTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentChartRange = btn.dataset.range;
+          renderChart();
+        });
+      });
+      document.getElementById('toggleWhoBand').addEventListener('change', renderChart);
+
+      // Calculator inputs
+      ['calcNetWeight', 'calcDailyMilk', 'calcFeeds', 'calcStockTins'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateCalculator);
+      });
+
+      // Quick Add form
+      document.getElementById('addDate').value = formatYMD(new Date());
+      ['addDate', 'addWeight', 'addCondition', 'addHeight', 'addHeightMethod'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateAddFormPreview);
+        document.getElementById(id).addEventListener('change', updateAddFormPreview);
+      });
+      document.getElementById('quickAddForm').addEventListener('submit', handleQuickAddSubmit);
+
+      // Checklist Filters
+      document.querySelectorAll('#checklistFilterTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#checklistFilterTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentChecklistFilter = btn.dataset.filter;
+          renderChecklist();
+        });
+      });
+
+      // Table Filters
+      document.querySelectorAll('#tableFilterTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#tableFilterTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentTableFilter = btn.dataset.tfilter;
+          renderHistoryTable();
+        });
+      });
+    }
+
+    (async function boot() {
+      await initData();
+      bindEvents();
+      syncCalculatorInputsFromState();
+      updateAddFormPreview();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
