@@ -661,7 +661,8 @@
           <div class="brand-sub">
             <span>DOB: 2026-08-26（香港中文大學醫院・女嬰）</span>
             <span class="pill-light" id="dataSourcePill">基準檔案已載入</span>
-            <span class="pill-light" id="lastUpdatedPill">更新：2026-12-06</span>
+            <span class="pill-light" id="lastUpdatedPill">更新：2026-12-08</span>
+            <span class="pill-light" id="digestionStatusPill" style="background:rgba(217,119,66,0.32);border:1px solid rgba(255,255,255,0.35);">消化：功能性便秘觀察中</span>
           </div>
         </div>
       </div>
@@ -708,6 +709,9 @@
         </div>
         <div class="kpi-highlight" id="kpiWeightRate">
           📈 增重趨勢計算中…
+        </div>
+        <div class="kpi-highlight" id="kpiYuegegeStats" style="background:#eef7f3;margin-top:4px;">
+          🏥 <strong>月格格黃金純裸重統計</strong>：29 日淨增 <strong>+1,140 g</strong>（<strong>40.7 g/日</strong>・28/28 日零跌磅正增長）
         </div>
       </div>
 
@@ -764,8 +768,8 @@
       </div>
       <div class="chart-note">
         <span>◆ <strong>深綠菱形</strong>：官方純裸重錨點（醫院 D1/D2/D6、健康院 A/B、新家用磅裸重 D52）</span>
-        <span>● <strong>實心綠線</strong>：推算淨重趨勢（扣除衣物＋尿片偏差）</span>
-        <span>○ <strong>橙色空心圓</strong>：家用連衣／實測毛重</span>
+        <span>● <strong>純裸重主實線</strong>：串連所有純裸重紀錄（醫院＋月格格 29 日＋健康院＋家用裸重）</span>
+        <span>○ <strong>橙色空心圓＋虛線</strong>：連衣／非純裸重實測（懸停顯示實測毛重與推算淨重）</span>
         <span>✕ <strong>灰色標記</strong>：D47 舊家用磅（存正偏差僅參考）</span>
       </div>
     </section>
@@ -977,10 +981,10 @@
             </ul>
           </div>
           <div class="ref-block redflag">
-            <h4>🚨 攢肚 vs 求醫紅旗警號</h4>
+            <h4>🚨 功能性便秘觀察中 vs 求醫紅旗警號</h4>
             <ul>
-              <li>生理性攢肚特徵：軟便、排氣順、肚仔軟、奶量精神正常</li>
-              <li><strong>立即求醫</strong>：發燒 ≥38°C、噴射或黃綠色嘔吐、血便／灰白便、重尿片 &lt;5–6 片/日、腹脹硬痛或異常嗜睡</li>
+              <li><strong>目前狀態</strong>：功能性便秘觀察中（D102 起量少偏硬）；核對 45°C 先水後平匙、切勿溝稀奶粉、兩餐間可酌補少量白開水、配合揉肚／踩單車；<strong>嚴禁</strong>開塞露／通便藥／開奶茶／七星茶／蜂蜜／棉花棒刺激肛門</li>
+              <li><strong>立即求醫</strong>：排便痛哭、羊屎硬便、血絲、5–7 日無改善、發燒 ≥38°C、噴射或黃綠色嘔吐、重尿片 &lt;5–6 片/日、腹脹硬實或異常嗜睡</li>
             </ul>
           </div>
         </div>
@@ -1000,7 +1004,7 @@
         "schema_version": "1.0.0",
         "project": "Chloe Growth Hub（駱清嵐成長檔案）",
         "created_at": "2026-12-06",
-        "last_updated": "2026-12-06",
+        "last_updated": "2026-12-08",
         "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
       },
       "profile": {
@@ -1012,78 +1016,1221 @@
         "birth_hospital": "香港中文大學醫院",
         "birth_weight_kg": 3.12,
         "parents": {
-          "father": { "height_cm": 171, "handedness": "left", "handedness_zh": "左撇子" },
-          "mother": { "height_cm": 147, "handedness": "right", "handedness_zh": "右撇子" }
+          "father": {
+            "height_cm": 171,
+            "handedness": "left",
+            "handedness_zh": "左撇子"
+          },
+          "mother": {
+            "height_cm": 147,
+            "handedness": "right",
+            "handedness_zh": "右撇子"
+          }
         },
         "genetic_height_projection": {
           "formula": "(父身高 + 母身高 - 13) / 2",
           "mid_parental_target_cm": 152.5,
-          "core_range_cm": [147.5, 157.5],
-          "secular_trend_potential_cm": [158.0, 160.0],
+          "core_range_cm": [
+            147.5,
+            157.5
+          ],
+          "secular_trend_potential_cm": [
+            158,
+            160
+          ],
           "notes": "女嬰遺傳靶身高 152.5 cm（核心區間 147.5–157.5 cm）；計入現代營養、睡眠與運動之世代追高潛力可望達 158–160 cm。"
         },
         "handedness_projection": {
-          "left_probability_pct": [17, 20],
-          "right_probability_pct": [80, 83],
+          "left_probability_pct": [
+            17,
+            20
+          ],
+          "right_probability_pct": [
+            80,
+            83
+          ],
           "guidance": "1 歲前鼓勵雙手均衡抓握，不強行糾正或過早定型慣用手。"
         },
         "calibration_rules": {
-          "winter_clothes_diaper_deduction_g": { "min": 250, "max": 350, "default": 300, "notes": "秋冬衣物（長袖夾衣＋小背心）＋尿片預扣 250–350 g（推算中位數扣 300 g）。" },
-          "light_clothes_diaper_deduction_g": { "min": 150, "max": 250, "default": 200, "notes": "輕便連衣／尿片預扣約 150–250 g。" },
+          "winter_clothes_diaper_deduction_g": {
+            "min": 250,
+            "max": 350,
+            "default": 300,
+            "notes": "秋冬衣物（長袖夾衣＋小背心）＋尿片預扣 250–350 g（推算中位數扣 300 g）。"
+          },
+          "light_clothes_diaper_deduction_g": {
+            "min": 150,
+            "max": 250,
+            "default": 200,
+            "notes": "輕便連衣／尿片預扣約 150–250 g。"
+          },
           "home_tape_height_bias_cm": 1.7,
           "home_tape_bias_notes": "依據 D63 家用拉尺 57.0 cm 對比 D64 健康院量床 55.3 cm，確定家用拉尺存在約 +1.7 cm 正偏差。",
-          "milk_target_ml_per_kg": { "min": 120, "max": 150, "basis": "estimated_net_weight_kg" }
+          "milk_target_ml_per_kg": {
+            "min": 120,
+            "max": 150,
+            "basis": "estimated_net_weight_kg"
+          }
         },
         "diaper_and_clothing": {
           "current_diaper_size": "M",
-          "current_diaper_weight_range_kg": [6, 11],
+          "current_diaper_weight_range_kg": [
+            6,
+            11
+          ],
           "next_diaper_size": "L",
-          "expected_upgrade_weight_kg": [7.5, 8.5],
-          "expected_upgrade_age_months": [5, 7],
+          "expected_upgrade_weight_kg": [
+            7.5,
+            8.5
+          ],
+          "expected_upgrade_age_months": [
+            5,
+            7
+          ],
           "body_build_notes": "大腿豐滿厚肉（「米芝蓮大髀」），WLZ（身長別體重）處於正常區間無過肥；部分 3–6M 褲偏緊需跳碼穿寬鬆款。"
         },
         "safety_guidelines": {
-          "bouncer": { "model": "Bright Starts Playful Paradise 彈彈椅", "rules": "只放平地使用，每次限坐 15–20 分鐘，絕不當睡床使用，必須扣好安全帶。" },
-          "tummy_time_props": { "preferred": "小鴨爬樓梯（動態視覺吸引，優於磁吸軌道車）", "rules": "僅限距手 35–40 cm 遠觀並全程大人監護，防止誤觸、夾手或細小零件風險。" },
+          "bouncer": {
+            "model": "Bright Starts Playful Paradise 彈彈椅",
+            "rules": "只放平地使用，每次限坐 15–20 分鐘，絕不當睡床使用，必須扣好安全帶。"
+          },
+          "tummy_time_props": {
+            "preferred": "小鴨爬樓梯（動態視覺吸引，優於磁吸軌道車）",
+            "rules": "僅限距手 35–40 cm 遠觀並全程大人監護，防止誤觸、夾手或細小零件風險。"
+          },
           "sleep_safety": "夜間仰睡並完全清空床面（無枕頭、毛公仔、鬆散被鋪、床圍）以防 SIDS。"
         }
       },
       "measurements": [
-        { "date": "2026-08-26", "day_age": 1, "raw_weight_kg": 3.12, "estimated_net_weight_kg": 3.12, "net_weight_range_kg": [3.12, 3.12], "weight_condition": "hospital_naked", "weight_condition_zh": "醫院純裸重", "is_official_anchor": true, "anchor_label": "出生純裸重（香港中文大學醫院）", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "出生；接種卡介苗、乙肝第 1 劑" },
-        { "date": "2026-08-27", "day_age": 2, "raw_weight_kg": 3.0, "estimated_net_weight_kg": 3.0, "net_weight_range_kg": [3.0, 3.0], "weight_condition": "hospital_naked", "weight_condition_zh": "醫院純裸重", "is_official_anchor": true, "anchor_label": "生理性體重下降最低點", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "生理性體重下降 (-3.8%)" },
-        { "date": "2026-08-31", "day_age": 6, "raw_weight_kg": 3.13, "estimated_net_weight_kg": 3.13, "net_weight_range_kg": [3.13, 3.13], "weight_condition": "hospital_naked", "weight_condition_zh": "醫院純裸重", "is_official_anchor": true, "anchor_label": "出院純裸重", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "出院日，回升超越出生體重" },
-        { "date": "2026-09-01", "day_age": 7, "raw_weight_kg": 3.14, "estimated_net_weight_kg": 3.14, "net_weight_range_kg": [3.14, 3.14], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "入住月子中心" },
-        { "date": "2026-09-05", "day_age": 11, "raw_weight_kg": 3.3, "estimated_net_weight_kg": 3.3, "net_weight_range_kg": [3.3, 3.3], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "奶量升至 70–80 mL/餐" },
-        { "date": "2026-09-10", "day_age": 16, "raw_weight_kg": 3.47, "estimated_net_weight_kg": 3.47, "net_weight_range_kg": [3.47, 3.47], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "首次游水" },
-        { "date": "2026-09-11", "day_age": 17, "raw_weight_kg": 3.51, "estimated_net_weight_kg": 3.51, "net_weight_range_kg": [3.51, 3.51], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": 51.0, "calibrated_height_cm": 51.0, "height_method": "postpartum_center", "exclude_from_trend": false, "notes": "月子中心身長量度 51.0 cm" },
-        { "date": "2026-09-17", "day_age": 23, "raw_weight_kg": 3.81, "estimated_net_weight_kg": 3.81, "net_weight_range_kg": [3.81, 3.81], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
-        { "date": "2026-09-22", "day_age": 28, "raw_weight_kg": 4.0, "estimated_net_weight_kg": 4.0, "net_weight_range_kg": [4.0, 4.0], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "首達 4.00 kg" },
-        { "date": "2026-09-26", "day_age": 32, "raw_weight_kg": 4.16, "estimated_net_weight_kg": 4.16, "net_weight_range_kg": [4.16, 4.16], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "滿月" },
-        { "date": "2026-09-30", "day_age": 36, "raw_weight_kg": 4.33, "estimated_net_weight_kg": 4.33, "net_weight_range_kg": [4.33, 4.33], "weight_condition": "postpartum_center", "weight_condition_zh": "月子中心量度", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "返港居住" },
-        { "date": "2026-10-01", "day_age": 37, "raw_weight_kg": 4.4, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_uncalibrated", "weight_condition_zh": "返港家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "奶量升至 100 mL/餐" },
-        { "date": "2026-10-03", "day_age": 39, "raw_weight_kg": 4.5, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_uncalibrated", "weight_condition_zh": "返港家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
-        { "date": "2026-10-06", "day_age": 42, "raw_weight_kg": 4.6, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_uncalibrated", "weight_condition_zh": "返港家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
-        { "date": "2026-10-11", "day_age": 47, "raw_weight_kg": 4.8, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_scale_legacy", "weight_condition_zh": "舊家用磅（偏粗存正偏差，僅參考）", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": true, "notes": "舊家用磅，偏粗存正偏差，僅參考（不納入淨重趨勢計算）" },
-        { "date": "2026-10-12", "day_age": 48, "raw_weight_kg": 4.582, "estimated_net_weight_kg": 4.582, "net_weight_range_kg": [4.582, 4.582], "weight_condition": "mchc_naked", "weight_condition_zh": "健康院純裸重", "is_official_anchor": true, "anchor_label": "官方基準點 A（母嬰健康院純裸重）", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "健康院純裸重 - 官方基準點 A" },
-        { "date": "2026-10-15", "day_age": 51, "raw_weight_kg": 4.7, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "新家用磅／家用測量", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": 56.0, "calibrated_height_cm": 54.3, "height_method": "home_tape", "exclude_from_trend": false, "notes": "新家用磅/家用測量；家用拉尺 56.0 cm（推算量床約 54.3 cm）" },
-        { "date": "2026-10-16", "day_age": 52, "raw_weight_kg": 4.6, "estimated_net_weight_kg": 4.6, "net_weight_range_kg": [4.6, 4.6], "weight_condition": "home_naked", "weight_condition_zh": "新家用磅純裸重", "is_official_anchor": true, "anchor_label": "新家用磅純裸重驗證點（吻合健康院磅）", "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "新家用磅純裸重，吻合健康院磅" },
-        { "date": "2026-10-18", "day_age": 54, "raw_weight_kg": 4.8, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣／片", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "4.75–4.85 kg 連衣/片" },
-        { "date": "2026-10-19", "day_age": 55, "raw_weight_kg": 5.0, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "連衣" },
-        { "date": "2026-10-20", "day_age": 56, "raw_weight_kg": 4.98, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "4.95–5.00 kg 連衣" },
-        { "date": "2026-10-23", "day_age": 59, "raw_weight_kg": 5.05, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
-        { "date": "2026-10-24", "day_age": 60, "raw_weight_kg": 5.2, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
-        { "date": "2026-10-26", "day_age": 62, "raw_weight_kg": 5.2, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄（排便後）", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "早 5.30 -> 晚排便後 5.20；接種六合一第 1 劑、口服輪狀病毒第 1 劑" },
-        { "date": "2026-10-27", "day_age": 63, "raw_weight_kg": 5.35, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": 57.0, "calibrated_height_cm": 55.3, "height_method": "home_tape", "exclude_from_trend": false, "notes": "連衣 5.35 kg；家用拉尺 57.0 cm（與翌日健康院量床 55.3 cm 對比確立 +1.7 cm 偏差）" },
-        { "date": "2026-10-28", "day_age": 64, "raw_weight_kg": 5.19, "estimated_net_weight_kg": 5.19, "net_weight_range_kg": [5.19, 5.19], "weight_condition": "mchc_naked", "weight_condition_zh": "健康院純裸重", "is_official_anchor": true, "anchor_label": "官方基準點 B（母嬰健康院純裸重＋量床）", "raw_height_cm": 55.3, "calibrated_height_cm": 55.3, "height_method": "mchc_board", "exclude_from_trend": false, "notes": "健康院純裸重 - 官方基準點 B；健康院量床 55.3 cm；補種肺炎球菌第 1 劑；確定拉尺較量床偏高約 1.7 cm" },
-        { "date": "2026-10-30", "day_age": 66, "raw_weight_kg": 5.25, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
-        { "date": "2026-11-02", "day_age": 69, "raw_weight_kg": 5.45, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
-        { "date": "2026-11-06", "day_age": 73, "raw_weight_kg": 5.45, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "開始逐步轉用 HiPP 喜寶雙益 1 號" },
-        { "date": "2026-11-07", "day_age": 74, "raw_weight_kg": 5.5, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": "home_clothed", "weight_condition_zh": "家用紀錄", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "" },
-        { "date": "2026-11-11", "day_age": 78, "raw_weight_kg": 5.65, "estimated_net_weight_kg": 5.45, "net_weight_range_kg": [5.4, 5.5], "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣／片", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "連衣/片；排出前端偏硬宿便後軟化" },
-        { "date": "2026-11-16", "day_age": 83, "raw_weight_kg": 5.85, "estimated_net_weight_kg": 5.65, "net_weight_range_kg": [5.6, 5.7], "weight_condition": "home_clothed", "weight_condition_zh": "家用連衣／片", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "連衣/片，推算淨重 5.60–5.70 kg" },
-        { "date": "2026-11-28", "day_age": 95, "raw_weight_kg": 6.2, "estimated_net_weight_kg": 5.9, "net_weight_range_kg": [5.85, 5.95], "weight_condition": "home_clothed_winter", "weight_condition_zh": "家用連衣＋小背心", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "衣+小背心，推算淨重 5.85–5.95 kg" },
-        { "date": "2026-11-29", "day_age": 96, "raw_weight_kg": 6.3, "estimated_net_weight_kg": 6.0, "net_weight_range_kg": [5.95, 6.05], "weight_condition": "home_clothed_winter", "weight_condition_zh": "家用連衣＋小背心", "is_official_anchor": false, "anchor_label": null, "raw_height_cm": null, "calibrated_height_cm": null, "height_method": null, "exclude_from_trend": false, "notes": "衣+小背心，推算淨重 5.95–6.05 kg；正式踏入 6 kg 區間" },
-        { "date": "2026-11-30", "day_age": 97, "raw_weight_kg": null, "estimated_net_weight_kg": null, "net_weight_range_kg": null, "weight_condition": null, "weight_condition_zh": null, "is_official_anchor": false, "anchor_label": null, "raw_height_cm": 61.0, "calibrated_height_cm": 59.3, "height_method": "home_tape", "exclude_from_trend": false, "notes": "最新身長紀錄（家用拉尺 61.0 cm；扣除 +1.7 cm 偏差後推算量床約 59.3 cm）" }
+        {
+          "date": "2026-08-26",
+          "day_age": 1,
+          "raw_weight_kg": 3.12,
+          "estimated_net_weight_kg": 3.12,
+          "net_weight_range_kg": [
+            3.12,
+            3.12
+          ],
+          "weight_condition": "hospital_naked",
+          "weight_condition_zh": "醫院純裸重",
+          "is_official_anchor": true,
+          "anchor_label": "出生純裸重（香港中文大學醫院）",
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "出生；接種卡介苗、乙肝第 1 劑",
+          "is_naked": true
+        },
+        {
+          "date": "2026-08-27",
+          "day_age": 2,
+          "raw_weight_kg": 3,
+          "estimated_net_weight_kg": 3,
+          "net_weight_range_kg": [
+            3,
+            3
+          ],
+          "weight_condition": "hospital_naked",
+          "weight_condition_zh": "醫院純裸重",
+          "is_official_anchor": true,
+          "anchor_label": "生理性體重下降最低點",
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "生理性體重下降 (-3.8%)",
+          "is_naked": true
+        },
+        {
+          "date": "2026-08-31",
+          "day_age": 6,
+          "raw_weight_kg": 3.13,
+          "estimated_net_weight_kg": 3.13,
+          "net_weight_range_kg": [
+            3.13,
+            3.13
+          ],
+          "weight_condition": "hospital_naked",
+          "weight_condition_zh": "醫院純裸重",
+          "is_official_anchor": true,
+          "anchor_label": "出院純裸重",
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "出院日，回升超越出生體重",
+          "is_naked": true
+        },
+        {
+          "date": "2026-09-01",
+          "day_age": 7,
+          "raw_weight_kg": 3.14,
+          "estimated_net_weight_kg": 3.14,
+          "net_weight_range_kg": [
+            3.14,
+            3.14
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "入住月格格月子中心",
+          "is_naked": true
+        },
+        {
+          "date": "2026-09-02",
+          "day_age": 8,
+          "raw_weight_kg": 3.18,
+          "estimated_net_weight_kg": 3.18,
+          "net_weight_range_kg": [
+            3.18,
+            3.18
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-03",
+          "day_age": 9,
+          "raw_weight_kg": 3.22,
+          "estimated_net_weight_kg": 3.22,
+          "net_weight_range_kg": [
+            3.22,
+            3.22
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-04",
+          "day_age": 10,
+          "raw_weight_kg": 3.25,
+          "estimated_net_weight_kg": 3.25,
+          "net_weight_range_kg": [
+            3.25,
+            3.25
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-05",
+          "day_age": 11,
+          "raw_weight_kg": 3.3,
+          "estimated_net_weight_kg": 3.3,
+          "net_weight_range_kg": [
+            3.3,
+            3.3
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "奶量調升至每餐 70–80 mL",
+          "is_naked": true
+        },
+        {
+          "date": "2026-09-06",
+          "day_age": 12,
+          "raw_weight_kg": 3.33,
+          "estimated_net_weight_kg": 3.33,
+          "net_weight_range_kg": [
+            3.33,
+            3.33
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-07",
+          "day_age": 13,
+          "raw_weight_kg": 3.38,
+          "estimated_net_weight_kg": 3.38,
+          "net_weight_range_kg": [
+            3.38,
+            3.38
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-08",
+          "day_age": 14,
+          "raw_weight_kg": 3.4,
+          "estimated_net_weight_kg": 3.4,
+          "net_weight_range_kg": [
+            3.4,
+            3.4
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "滿 2 週"
+        },
+        {
+          "date": "2026-09-09",
+          "day_age": 15,
+          "raw_weight_kg": 3.42,
+          "estimated_net_weight_kg": 3.42,
+          "net_weight_range_kg": [
+            3.42,
+            3.42
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-10",
+          "day_age": 16,
+          "raw_weight_kg": 3.47,
+          "estimated_net_weight_kg": 3.47,
+          "net_weight_range_kg": [
+            3.47,
+            3.47
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "首次游水體驗",
+          "is_naked": true
+        },
+        {
+          "date": "2026-09-11",
+          "day_age": 17,
+          "raw_weight_kg": 3.51,
+          "estimated_net_weight_kg": 3.51,
+          "net_weight_range_kg": [
+            3.51,
+            3.51
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": 51,
+          "calibrated_height_cm": 51,
+          "height_method": "postpartum_center",
+          "exclude_from_trend": false,
+          "notes": "突破 3.5 kg",
+          "is_naked": true
+        },
+        {
+          "date": "2026-09-12",
+          "day_age": 18,
+          "raw_weight_kg": 3.56,
+          "estimated_net_weight_kg": 3.56,
+          "net_weight_range_kg": [
+            3.56,
+            3.56
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-13",
+          "day_age": 19,
+          "raw_weight_kg": 3.62,
+          "estimated_net_weight_kg": 3.62,
+          "net_weight_range_kg": [
+            3.62,
+            3.62
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-14",
+          "day_age": 20,
+          "raw_weight_kg": 3.67,
+          "estimated_net_weight_kg": 3.67,
+          "net_weight_range_kg": [
+            3.67,
+            3.67
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-15",
+          "day_age": 21,
+          "raw_weight_kg": 3.7,
+          "estimated_net_weight_kg": 3.7,
+          "net_weight_range_kg": [
+            3.7,
+            3.7
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "滿 3 週"
+        },
+        {
+          "date": "2026-09-16",
+          "day_age": 22,
+          "raw_weight_kg": 3.75,
+          "estimated_net_weight_kg": 3.75,
+          "net_weight_range_kg": [
+            3.75,
+            3.75
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-17",
+          "day_age": 23,
+          "raw_weight_kg": 3.81,
+          "estimated_net_weight_kg": 3.81,
+          "net_weight_range_kg": [
+            3.81,
+            3.81
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "",
+          "is_naked": true
+        },
+        {
+          "date": "2026-09-18",
+          "day_age": 24,
+          "raw_weight_kg": 3.86,
+          "estimated_net_weight_kg": 3.86,
+          "net_weight_range_kg": [
+            3.86,
+            3.86
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-19",
+          "day_age": 25,
+          "raw_weight_kg": 3.91,
+          "estimated_net_weight_kg": 3.91,
+          "net_weight_range_kg": [
+            3.91,
+            3.91
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-20",
+          "day_age": 26,
+          "raw_weight_kg": 3.94,
+          "estimated_net_weight_kg": 3.94,
+          "net_weight_range_kg": [
+            3.94,
+            3.94
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-21",
+          "day_age": 27,
+          "raw_weight_kg": 3.95,
+          "estimated_net_weight_kg": 3.95,
+          "net_weight_range_kg": [
+            3.95,
+            3.95
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-22",
+          "day_age": 28,
+          "raw_weight_kg": 4,
+          "estimated_net_weight_kg": 4,
+          "net_weight_range_kg": [
+            4,
+            4
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "滿 4 週；首度達 4.0 kg",
+          "is_naked": true
+        },
+        {
+          "date": "2026-09-23",
+          "day_age": 29,
+          "raw_weight_kg": 4.02,
+          "estimated_net_weight_kg": 4.02,
+          "net_weight_range_kg": [
+            4.02,
+            4.02
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-24",
+          "day_age": 30,
+          "raw_weight_kg": 4.06,
+          "estimated_net_weight_kg": 4.06,
+          "net_weight_range_kg": [
+            4.06,
+            4.06
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-25",
+          "day_age": 31,
+          "raw_weight_kg": 4.11,
+          "estimated_net_weight_kg": 4.11,
+          "net_weight_range_kg": [
+            4.11,
+            4.11
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-26",
+          "day_age": 32,
+          "raw_weight_kg": 4.16,
+          "estimated_net_weight_kg": 4.16,
+          "net_weight_range_kg": [
+            4.16,
+            4.16
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "滿月（出生後 31 天）",
+          "is_naked": true
+        },
+        {
+          "date": "2026-09-27",
+          "day_age": 33,
+          "raw_weight_kg": 4.21,
+          "estimated_net_weight_kg": 4.21,
+          "net_weight_range_kg": [
+            4.21,
+            4.21
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-28",
+          "day_age": 34,
+          "raw_weight_kg": 4.22,
+          "estimated_net_weight_kg": 4.22,
+          "net_weight_range_kg": [
+            4.22,
+            4.22
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-09-29",
+          "day_age": 35,
+          "raw_weight_kg": 4.28,
+          "estimated_net_weight_kg": 4.28,
+          "net_weight_range_kg": [
+            4.28,
+            4.28
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月格格月子中心（純裸重）",
+          "is_naked": true,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "月格格最後一日純裸重紀錄"
+        },
+        {
+          "date": "2026-09-30",
+          "day_age": 36,
+          "raw_weight_kg": 4.33,
+          "estimated_net_weight_kg": 4.33,
+          "net_weight_range_kg": [
+            4.33,
+            4.33
+          ],
+          "weight_condition": "postpartum_center",
+          "weight_condition_zh": "月子中心量度",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "返港居住",
+          "is_naked": true
+        },
+        {
+          "date": "2026-10-01",
+          "day_age": 37,
+          "raw_weight_kg": 4.4,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_uncalibrated",
+          "weight_condition_zh": "返港家用紀錄",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "奶量升至 100 mL/餐",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-03",
+          "day_age": 39,
+          "raw_weight_kg": 4.5,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_uncalibrated",
+          "weight_condition_zh": "返港家用紀錄",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-06",
+          "day_age": 42,
+          "raw_weight_kg": 4.6,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_uncalibrated",
+          "weight_condition_zh": "返港家用紀錄",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-11",
+          "day_age": 47,
+          "raw_weight_kg": 4.8,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_scale_legacy",
+          "weight_condition_zh": "舊家用磅（偏粗存正偏差，僅參考）",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": true,
+          "notes": "舊家用磅，偏粗存正偏差，僅參考（不納入淨重趨勢計算）",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-12",
+          "day_age": 48,
+          "raw_weight_kg": 4.582,
+          "estimated_net_weight_kg": 4.582,
+          "net_weight_range_kg": [
+            4.582,
+            4.582
+          ],
+          "weight_condition": "mchc_naked",
+          "weight_condition_zh": "健康院純裸重",
+          "is_official_anchor": true,
+          "anchor_label": "官方基準點 A（母嬰健康院純裸重）",
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "健康院純裸重 - 官方基準點 A",
+          "is_naked": true
+        },
+        {
+          "date": "2026-10-15",
+          "day_age": 51,
+          "raw_weight_kg": 4.7,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "新家用磅／家用測量",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": 56,
+          "calibrated_height_cm": 54.3,
+          "height_method": "home_tape",
+          "exclude_from_trend": false,
+          "notes": "新家用磅/家用測量；家用拉尺 56.0 cm（推算量床約 54.3 cm）",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-16",
+          "day_age": 52,
+          "raw_weight_kg": 4.6,
+          "estimated_net_weight_kg": 4.6,
+          "net_weight_range_kg": [
+            4.6,
+            4.6
+          ],
+          "weight_condition": "home_naked",
+          "weight_condition_zh": "新家用磅純裸重",
+          "is_official_anchor": true,
+          "anchor_label": "新家用磅純裸重驗證點（吻合健康院磅）",
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "新家用磅純裸重，吻合健康院磅",
+          "is_naked": true
+        },
+        {
+          "date": "2026-10-18",
+          "day_age": 54,
+          "raw_weight_kg": 4.8,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用連衣／片",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "4.75–4.85 kg 連衣/片",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-19",
+          "day_age": 55,
+          "raw_weight_kg": 5,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用連衣",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "連衣",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-20",
+          "day_age": 56,
+          "raw_weight_kg": 4.98,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用連衣",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "4.95–5.00 kg 連衣",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-23",
+          "day_age": 59,
+          "raw_weight_kg": 5.05,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用紀錄",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-24",
+          "day_age": 60,
+          "raw_weight_kg": 5.2,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用紀錄",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-26",
+          "day_age": 62,
+          "raw_weight_kg": 5.2,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用紀錄（排便後）",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "早 5.30 -> 晚排便後 5.20；接種六合一第 1 劑、口服輪狀病毒第 1 劑",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-27",
+          "day_age": 63,
+          "raw_weight_kg": 5.35,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用連衣",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": 57,
+          "calibrated_height_cm": 55.3,
+          "height_method": "home_tape",
+          "exclude_from_trend": false,
+          "notes": "連衣 5.35 kg；家用拉尺 57.0 cm（與翌日健康院量床 55.3 cm 對比確立 +1.7 cm 偏差）",
+          "is_naked": false
+        },
+        {
+          "date": "2026-10-28",
+          "day_age": 64,
+          "raw_weight_kg": 5.19,
+          "estimated_net_weight_kg": 5.19,
+          "net_weight_range_kg": [
+            5.19,
+            5.19
+          ],
+          "weight_condition": "mchc_naked",
+          "weight_condition_zh": "健康院純裸重",
+          "is_official_anchor": true,
+          "anchor_label": "官方基準點 B（母嬰健康院純裸重＋量床）",
+          "raw_height_cm": 55.3,
+          "calibrated_height_cm": 55.3,
+          "height_method": "mchc_board",
+          "exclude_from_trend": false,
+          "notes": "健康院純裸重 - 官方基準點 B；健康院量床 55.3 cm；補種肺炎球菌第 1 劑；確定拉尺較量床偏高約 1.7 cm",
+          "is_naked": true
+        },
+        {
+          "date": "2026-10-30",
+          "day_age": 66,
+          "raw_weight_kg": 5.25,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用紀錄",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "",
+          "is_naked": false
+        },
+        {
+          "date": "2026-11-02",
+          "day_age": 69,
+          "raw_weight_kg": 5.45,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用紀錄",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "",
+          "is_naked": false
+        },
+        {
+          "date": "2026-11-06",
+          "day_age": 73,
+          "raw_weight_kg": 5.45,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用紀錄",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "開始逐步轉用 HiPP 喜寶雙益 1 號",
+          "is_naked": false
+        },
+        {
+          "date": "2026-11-07",
+          "day_age": 74,
+          "raw_weight_kg": 5.5,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用紀錄",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "",
+          "is_naked": false
+        },
+        {
+          "date": "2026-11-11",
+          "day_age": 78,
+          "raw_weight_kg": 5.65,
+          "estimated_net_weight_kg": 5.45,
+          "net_weight_range_kg": [
+            5.4,
+            5.5
+          ],
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用連衣／片",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "連衣/片；排出前端偏硬宿便後軟化",
+          "is_naked": false
+        },
+        {
+          "date": "2026-11-16",
+          "day_age": 83,
+          "raw_weight_kg": 5.85,
+          "estimated_net_weight_kg": 5.65,
+          "net_weight_range_kg": [
+            5.6,
+            5.7
+          ],
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "家用連衣／片",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "連衣/片，推算淨重 5.60–5.70 kg",
+          "is_naked": false
+        },
+        {
+          "date": "2026-11-28",
+          "day_age": 95,
+          "raw_weight_kg": 6.2,
+          "estimated_net_weight_kg": 5.9,
+          "net_weight_range_kg": [
+            5.85,
+            5.95
+          ],
+          "weight_condition": "home_clothed_winter",
+          "weight_condition_zh": "家用連衣＋小背心",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "衣+小背心，推算淨重 5.85–5.95 kg",
+          "is_naked": false
+        },
+        {
+          "date": "2026-11-29",
+          "day_age": 96,
+          "raw_weight_kg": 6.3,
+          "estimated_net_weight_kg": 6,
+          "net_weight_range_kg": [
+            5.95,
+            6.05
+          ],
+          "weight_condition": "home_clothed_winter",
+          "weight_condition_zh": "家用連衣＋小背心",
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "衣+小背心，推算淨重 5.95–6.05 kg；正式踏入 6 kg 區間",
+          "is_naked": false
+        },
+        {
+          "date": "2026-11-30",
+          "day_age": 97,
+          "raw_weight_kg": null,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": null,
+          "weight_condition_zh": null,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": 61,
+          "calibrated_height_cm": 59.3,
+          "height_method": "home_tape",
+          "exclude_from_trend": false,
+          "notes": "最新身長紀錄（家用拉尺 61.0 cm；扣除 +1.7 cm 偏差後推算量床約 59.3 cm）",
+          "is_naked": null
+        },
+        {
+          "date": "2026-12-05",
+          "day_age": 102,
+          "raw_weight_kg": 6.25,
+          "estimated_net_weight_kg": 6.05,
+          "net_weight_range_kg": [
+            6,
+            6.1
+          ],
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "新家用磅（連衣，無背心）",
+          "is_naked": false,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "大便量少、數日一次且質地偏硬；臨床評估由「攢肚」修正為「輕度功能性便秘傾向」，啟動居家排查（核對 HiPP 1 號 45°C 先水後平匙沖調、每日奶量及濕尿片數、順時針揉肚及踩單車輔助）"
+        },
+        {
+          "date": "2026-12-08",
+          "day_age": 105,
+          "raw_weight_kg": 6.2,
+          "estimated_net_weight_kg": 6,
+          "net_weight_range_kg": [
+            5.95,
+            6.05
+          ],
+          "weight_condition": "home_clothed",
+          "weight_condition_zh": "新家用磅（有衫褲，無背心）",
+          "is_naked": false,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "較 12/05 低 50 g 屬單次稱重正常物理波動；同衣著對比 11/16（5.85 kg）22 日淨增 +350 g（15.9 g/日）；長期對比 10/28 官方純裸重（5.19 kg）41 日推算淨增約 +810 g（19.8 g/日）；待本週補錄一次傍晚沖涼前純裸重作新基準，並持續追蹤排便軟硬度與每日奶量"
+        }
       ],
       "nutrition": {
         "current_formula": {
@@ -1095,8 +2242,14 @@
           "mixing_method": "45°C 溫水先水後平匙沖調（保護益生菌活性）",
           "approx_ml_per_tin": 5800,
           "powder_g_per_100ml": 13.5,
-          "estimated_days_per_tin_at_850ml": [6.5, 7.0],
-          "safe_stock_tins": [1, 2],
+          "estimated_days_per_tin_at_850ml": [
+            6.5,
+            7
+          ],
+          "safe_stock_tins": [
+            1,
+            2
+          ],
           "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
         },
         "daily_intake": {
@@ -1104,7 +2257,11 @@
           "schedule_description": "150 mL × 5 餐 ＋ 100 mL × 1 餐",
           "feeds_per_day": 6,
           "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
-          "reference_at_6kg_net_ml": [720, 900]
+          "reference_at_6kg_net_ml": [
+            720,
+            900
+          ],
+          "wet_diaper_minimum_per_day": "5–6 片/日"
         },
         "stage_2_rule": {
           "earliest_allowed_date": "2027-02-26",
@@ -1112,54 +2269,404 @@
           "post_6m_options": "滿 6 個月後可依加固進度選擇續飲 1 號到 1 歲或轉 2 號"
         },
         "digestion_status": {
-          "current_phase": "生理性「攢肚」（2026 年 11 月底開始）",
+          "current_phase": "輕度功能性便秘傾向（排查沖奶水粉比例、水分及腹部按摩觀察中）",
           "gas_relief": "飛機抱排氣順暢",
           "spit_up": "掃風偶有少量無壓力溢奶（屬正常生理現象）",
-          "stool_history_note": "D78（2026-11-11）排出前端偏硬宿便後軟化"
+          "stool_history_note": "D78（2026-11-11）排出前端偏硬宿便後軟化；D102（2026-12-05）起大便量少、數日一次且質地偏硬，由「攢肚」修正為「輕度功能性便秘傾向」"
         }
       },
       "vaccines": [
-        { "id": "vac-bcg", "name": "卡介苗（BCG）", "dose": "第 1 劑", "provider": "香港中文大學醫院", "target_date": "2026-08-26", "completed_date": "2026-08-26", "status": "completed", "notes": "出生當日接種" },
-        { "id": "vac-hepb-1", "name": "乙型肝炎疫苗", "dose": "第 1 劑", "provider": "香港中文大學醫院", "target_date": "2026-08-26", "completed_date": "2026-08-26", "status": "completed", "notes": "出生當日接種" },
-        { "id": "vac-6in1-1", "name": "六合一混合疫苗", "dose": "第 1 劑", "provider": "私家診所／母嬰健康院", "target_date": "2026-10-26", "completed_date": "2026-10-26", "status": "completed", "notes": "D62 接種（滿 2 個月）" },
-        { "id": "vac-rota-1", "name": "口服輪狀病毒疫苗", "dose": "第 1 劑", "provider": "私家診所", "target_date": "2026-10-26", "completed_date": "2026-10-26", "status": "completed", "notes": "D62 口服" },
-        { "id": "vac-pcv-1", "name": "肺炎球菌疫苗（PCV）", "dose": "第 1 劑", "provider": "母嬰健康院", "target_date": "2026-10-28", "completed_date": "2026-10-28", "status": "completed", "notes": "D64 補種，當日同步建立健康院基準點 B" },
-        { "id": "vac-combo-2", "name": "六合一／五合一混合疫苗", "dose": "第 2 劑", "provider": "母嬰健康院／私家診所", "target_date": "2026-12-26", "completed_date": null, "status": "pending", "notes": "4 個月大檢同步接種" },
-        { "id": "vac-pcv-2", "name": "肺炎球菌疫苗（PCV）", "dose": "第 2 劑", "provider": "母嬰健康院", "target_date": "2026-12-26", "completed_date": null, "status": "pending", "notes": "4 個月大檢同步接種" },
-        { "id": "vac-rota-2", "name": "口服輪狀病毒疫苗", "dose": "第 2 劑", "provider": "私家診所", "target_date": "2026-12-26", "completed_date": null, "status": "pending", "notes": "4 個月前後於私家診所預約口服" },
-        { "id": "vac-6in1-3", "name": "六合一混合疫苗", "dose": "第 3 劑", "provider": "母嬰健康院／私家診所", "target_date": "2027-02-26", "completed_date": null, "status": "pending", "notes": "滿 6 個月接種" },
-        { "id": "vac-flu-consult", "name": "季節性流感疫苗（諮詢與安排）", "dose": "首次評估（滿 6 個月起可接種）", "provider": "私家診所／兒科醫生", "target_date": "2027-02-26", "completed_date": null, "status": "pending", "notes": "滿 6 個月大檢時向醫生諮詢接種時機（首次接種一般需相隔 4 週打 2 劑）" },
-        { "id": "vac-mmr-1", "name": "麻疹、流行性腮腺炎及德國麻疹混合疫苗（MMR）", "dose": "第 1 劑", "provider": "母嬰健康院", "target_date": "2027-08-26", "completed_date": null, "status": "pending", "notes": "滿 1 歲大檢接種" },
-        { "id": "vac-varicella-1", "name": "水痘疫苗", "dose": "第 1 劑", "provider": "母嬰健康院", "target_date": "2027-08-26", "completed_date": null, "status": "pending", "notes": "滿 1 歲大檢接種" },
-        { "id": "vac-pcv-booster", "name": "肺炎球菌疫苗（PCV）", "dose": "加強劑", "provider": "母嬰健康院", "target_date": "2027-08-26", "completed_date": null, "status": "pending", "notes": "滿 1 歲大檢接種" }
+        {
+          "id": "vac-bcg",
+          "name": "卡介苗（BCG）",
+          "dose": "第 1 劑",
+          "provider": "香港中文大學醫院",
+          "target_date": "2026-08-26",
+          "completed_date": "2026-08-26",
+          "status": "completed",
+          "notes": "出生當日接種"
+        },
+        {
+          "id": "vac-hepb-1",
+          "name": "乙型肝炎疫苗",
+          "dose": "第 1 劑",
+          "provider": "香港中文大學醫院",
+          "target_date": "2026-08-26",
+          "completed_date": "2026-08-26",
+          "status": "completed",
+          "notes": "出生當日接種"
+        },
+        {
+          "id": "vac-6in1-1",
+          "name": "六合一混合疫苗",
+          "dose": "第 1 劑",
+          "provider": "私家診所／母嬰健康院",
+          "target_date": "2026-10-26",
+          "completed_date": "2026-10-26",
+          "status": "completed",
+          "notes": "D62 接種（滿 2 個月）"
+        },
+        {
+          "id": "vac-rota-1",
+          "name": "口服輪狀病毒疫苗",
+          "dose": "第 1 劑",
+          "provider": "私家診所",
+          "target_date": "2026-10-26",
+          "completed_date": "2026-10-26",
+          "status": "completed",
+          "notes": "D62 口服"
+        },
+        {
+          "id": "vac-pcv-1",
+          "name": "肺炎球菌疫苗（PCV）",
+          "dose": "第 1 劑",
+          "provider": "母嬰健康院",
+          "target_date": "2026-10-28",
+          "completed_date": "2026-10-28",
+          "status": "completed",
+          "notes": "D64 補種，當日同步建立健康院基準點 B"
+        },
+        {
+          "id": "vac-combo-2",
+          "name": "六合一／五合一混合疫苗",
+          "dose": "第 2 劑",
+          "provider": "母嬰健康院／私家診所",
+          "target_date": "2026-12-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "4 個月大檢同步接種"
+        },
+        {
+          "id": "vac-pcv-2",
+          "name": "肺炎球菌疫苗（PCV）",
+          "dose": "第 2 劑",
+          "provider": "母嬰健康院",
+          "target_date": "2026-12-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "4 個月大檢同步接種"
+        },
+        {
+          "id": "vac-rota-2",
+          "name": "口服輪狀病毒疫苗",
+          "dose": "第 2 劑",
+          "provider": "私家診所",
+          "target_date": "2026-12-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "4 個月前後於私家診所預約口服"
+        },
+        {
+          "id": "vac-6in1-3",
+          "name": "六合一混合疫苗",
+          "dose": "第 3 劑",
+          "provider": "母嬰健康院／私家診所",
+          "target_date": "2027-02-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "滿 6 個月接種"
+        },
+        {
+          "id": "vac-flu-consult",
+          "name": "季節性流感疫苗（諮詢與安排）",
+          "dose": "首次評估（滿 6 個月起可接種）",
+          "provider": "私家診所／兒科醫生",
+          "target_date": "2027-02-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "滿 6 個月大檢時向醫生諮詢接種時機（首次接種一般需相隔 4 週打 2 劑）"
+        },
+        {
+          "id": "vac-mmr-1",
+          "name": "麻疹、流行性腮腺炎及德國麻疹混合疫苗（MMR）",
+          "dose": "第 1 劑",
+          "provider": "母嬰健康院",
+          "target_date": "2027-08-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "滿 1 歲大檢接種"
+        },
+        {
+          "id": "vac-varicella-1",
+          "name": "水痘疫苗",
+          "dose": "第 1 劑",
+          "provider": "母嬰健康院",
+          "target_date": "2027-08-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "滿 1 歲大檢接種"
+        },
+        {
+          "id": "vac-pcv-booster",
+          "name": "肺炎球菌疫苗（PCV）",
+          "dose": "加強劑",
+          "provider": "母嬰健康院",
+          "target_date": "2027-08-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "滿 1 歲大檢接種"
+        }
       ],
       "milestones": [
-        { "id": "ms-d98-vocal", "title": "語音探索進階期：與爸爸對嗌逾 10 分鐘＋發展「震音」", "category": "語言與社交", "target_date": "2026-12-01", "completed_date": "2026-12-01", "status": "completed", "notes": "D98–99 達成；震音為日後雙唇音（ba/ma）熱身" },
-        { "id": "ms-d98-posture", "title": "核心訓練期：維持 45° 半躺扶坐＋Tummy Time／飛機抱", "category": "大動作", "target_date": "2026-12-01", "completed_date": "2026-12-01", "status": "completed", "notes": "D98–99 進行中；現階段未適合 90° 垂直坐" },
-        { "id": "ms-d100-weight", "title": "百日沖涼前無衫純裸重校準（D100）", "category": "體格校準", "target_date": "2026-12-03", "completed_date": null, "status": "pending", "notes": "2026-12-03/04 百日前後用新家用磅做一次純裸重錨點校準" },
-        { "id": "ms-4m-checkup", "title": "4 個月母嬰健康院大檢（官方純裸重＋量床身長）", "category": "大檢", "target_date": "2026-12-26", "completed_date": null, "status": "pending", "notes": "建立官方基準點 C，同步接種第 2 劑六合一/五合一及肺炎球菌疫苗，私家診所安排口服輪狀第 2 劑" },
-        { "id": "ms-diaper-l", "title": "尿片評估由 M 碼升 L 碼（預計 7.5–8.5 kg／5–7M）", "category": "護理與日用品", "target_date": "2027-02-01", "completed_date": null, "status": "pending", "notes": "留意大腿勒痕、漏尿或腰貼貼近外側即提早升碼" },
-        { "id": "ms-20270220", "title": "2027-02-20 歲數節點（5 個月零 25 日，差 6 日滿 6 個月）", "category": "關鍵日期", "target_date": "2027-02-20", "completed_date": null, "status": "pending", "notes": "開始準備加固餐具、檢視坐穩與吞嚥預備訊號（但未滿 6 個月仍嚴禁轉 2 號奶粉）" },
-        { "id": "ms-6m-solids", "title": "滿 6 個月：加固啟動＋評估續飲 1 號或轉 2 號奶粉", "category": "飲食與加固", "target_date": "2027-02-26", "completed_date": null, "status": "pending", "notes": "滿 6M 解除轉 2 號禁令；以高鐵米糊／菜蓉開始加固，同步六合一第 3 劑及諮詢流感疫苗" },
-        { "id": "ms-7-8m-motor-speech", "title": "7–8 個月：無意識疊音 ba-ba / ma-ma、學獨立坐穩及爬行", "category": "動作與語言", "target_date": "2027-03-26", "completed_date": null, "status": "pending", "notes": "2027-03 至 04 月重點觀察獨坐穩定度、匍匐／四點爬行及雙手交替抓握" },
-        { "id": "ms-12m-birthday", "title": "滿 1 歲大檢：有意識叫爸爸媽媽、可轉全脂奶", "category": "滿歲里程碑", "target_date": "2027-08-26", "completed_date": null, "status": "pending", "notes": "接種 MMR 第 1 劑、水痘第 1 劑、肺炎球菌加強劑；由配方奶逐步過渡至全脂鮮奶與固體正餐為主" }
+        {
+          "id": "ms-d98-vocal",
+          "title": "語音探索進階期：與爸爸對嗌逾 10 分鐘＋發展「震音」",
+          "category": "語言與社交",
+          "target_date": "2026-12-01",
+          "completed_date": "2026-12-01",
+          "status": "completed",
+          "notes": "D98–99 達成；震音為日後雙唇音（ba/ma）熱身"
+        },
+        {
+          "id": "ms-d98-posture",
+          "title": "核心訓練期：維持 45° 半躺扶坐＋Tummy Time／飛機抱",
+          "category": "大動作",
+          "target_date": "2026-12-01",
+          "completed_date": "2026-12-01",
+          "status": "completed",
+          "notes": "D98–99 進行中；現階段未適合 90° 垂直坐"
+        },
+        {
+          "id": "ms-d100-weight",
+          "title": "百日沖涼前無衫純裸重校準（D100）",
+          "category": "體格校準",
+          "target_date": "2026-12-03",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "2026-12-03/04 百日前後用新家用磅做一次純裸重錨點校準"
+        },
+        {
+          "id": "ms-d103-100day-banquet",
+          "title": "順利舉行百日宴（D103）",
+          "category": "家庭里程碑",
+          "target_date": "2026-12-06",
+          "completed_date": "2026-12-06",
+          "status": "completed",
+          "notes": "2026-12-06（D103）順利舉行百日宴"
+        },
+        {
+          "id": "ms-4m-checkup",
+          "title": "4 個月母嬰健康院大檢（官方純裸重＋量床身長）",
+          "category": "大檢",
+          "target_date": "2026-12-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "建立官方基準點 C，同步接種第 2 劑六合一/五合一及肺炎球菌疫苗，私家診所安排口服輪狀第 2 劑"
+        },
+        {
+          "id": "ms-diaper-l",
+          "title": "尿片評估由 M 碼升 L 碼（預計 7.5–8.5 kg／5–7M）",
+          "category": "護理與日用品",
+          "target_date": "2027-02-01",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "留意大腿勒痕、漏尿或腰貼貼近外側即提早升碼"
+        },
+        {
+          "id": "ms-20270220",
+          "title": "2027-02-20 歲數節點（5 個月零 25 日，差 6 日滿 6 個月）",
+          "category": "關鍵日期",
+          "target_date": "2027-02-20",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "開始準備加固餐具、檢視坐穩與吞嚥預備訊號（但未滿 6 個月仍嚴禁轉 2 號奶粉）"
+        },
+        {
+          "id": "ms-6m-solids",
+          "title": "滿 6 個月：加固啟動＋評估續飲 1 號或轉 2 號奶粉",
+          "category": "飲食與加固",
+          "target_date": "2027-02-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "滿 6M 解除轉 2 號禁令；以高鐵米糊／菜蓉開始加固，同步六合一第 3 劑及諮詢流感疫苗"
+        },
+        {
+          "id": "ms-7-8m-motor-speech",
+          "title": "7–8 個月：無意識疊音 ba-ba / ma-ma、學獨立坐穩及爬行",
+          "category": "動作與語言",
+          "target_date": "2027-03-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "2027-03 至 04 月重點觀察獨坐穩定度、匍匐／四點爬行及雙手交替抓握"
+        },
+        {
+          "id": "ms-12m-birthday",
+          "title": "滿 1 歲大檢：有意識叫爸爸媽媽、可轉全脂奶",
+          "category": "滿歲里程碑",
+          "target_date": "2027-08-26",
+          "completed_date": null,
+          "status": "pending",
+          "notes": "接種 MMR 第 1 劑、水痘第 1 劑、肺炎球菌加強劑；由配方奶逐步過渡至全脂鮮奶與固體正餐為主"
+        }
       ],
       "daily_logs": [
-        { "date": "2026-08-26", "day_age": 1, "milk_ml": null, "stool": "胎便階段", "category": "出生", "notes": "於香港中文大學醫院出生，純裸重 3.12 kg；接種卡介苗及乙肝第 1 劑。" },
-        { "date": "2026-08-27", "day_age": 2, "milk_ml": null, "stool": "正常", "category": "體重", "notes": "生理性體重下降至 3.00 kg（-3.8%，屬健康範圍內）。" },
-        { "date": "2026-08-31", "day_age": 6, "milk_ml": null, "stool": "正常", "category": "出院", "notes": "出院日純裸重 3.13 kg，順利回升並超越出生體重。" },
-        { "date": "2026-09-01", "day_age": 7, "milk_ml": null, "stool": "正常", "category": "生活", "notes": "入住月子中心，體重 3.14 kg。" },
-        { "date": "2026-09-05", "day_age": 11, "milk_ml": null, "stool": "正常", "category": "餵養", "notes": "奶量升至 70–80 mL/餐。" },
-        { "date": "2026-09-10", "day_age": 16, "milk_ml": null, "stool": "正常", "category": "活動", "notes": "首次游水體驗。" },
-        { "date": "2026-09-26", "day_age": 32, "milk_ml": null, "stool": "正常", "category": "里程碑", "notes": "滿月！體重達 4.16 kg（較出生增重 +1.04 kg）。" },
-        { "date": "2026-09-30", "day_age": 36, "milk_ml": null, "stool": "正常", "category": "生活", "notes": "離開月子中心返港居住，體重 4.33 kg。" },
-        { "date": "2026-10-01", "day_age": 37, "milk_ml": null, "stool": "正常", "category": "餵養", "notes": "奶量升至 100 mL/餐。" },
-        { "date": "2026-10-28", "day_age": 64, "milk_ml": null, "stool": "正常", "category": "校準與疫苗", "notes": "健康院官方基準點 B（純裸重 5.19 kg、量床 55.3 cm），補種肺炎球菌第 1 劑；確定家用拉尺偏高約 1.7 cm。" },
-        { "date": "2026-11-06", "day_age": 73, "milk_ml": null, "stool": "觀察中", "category": "轉奶", "notes": "開始逐步轉用 HiPP 喜寶雙益有機 1 號奶粉（800g）。" },
-        { "date": "2026-11-11", "day_age": 78, "milk_ml": null, "stool": "前端偏硬宿便後軟化", "category": "消化", "notes": "排出前端偏硬宿便後大便隨即軟化。" },
-        { "date": "2026-11-29", "day_age": 96, "milk_ml": 850, "stool": "生理性攢肚（排氣順暢）", "category": "體重與消化", "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。" },
-        { "date": "2026-12-01", "day_age": 98, "milk_ml": 850, "stool": "攢肚期正常", "category": "發育", "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。" }
-      ]
+        {
+          "date": "2026-08-26",
+          "day_age": 1,
+          "milk_ml": null,
+          "stool": "胎便階段",
+          "category": "出生",
+          "notes": "於香港中文大學醫院出生，純裸重 3.12 kg；接種卡介苗及乙肝第 1 劑。"
+        },
+        {
+          "date": "2026-08-27",
+          "day_age": 2,
+          "milk_ml": null,
+          "stool": "正常",
+          "category": "體重",
+          "notes": "生理性體重下降至 3.00 kg（-3.8%，屬健康範圍內）。"
+        },
+        {
+          "date": "2026-08-31",
+          "day_age": 6,
+          "milk_ml": null,
+          "stool": "正常",
+          "category": "出院",
+          "notes": "出院日純裸重 3.13 kg，順利回升並超越出生體重。"
+        },
+        {
+          "date": "2026-09-01",
+          "day_age": 7,
+          "milk_ml": null,
+          "stool": "正常",
+          "category": "生活",
+          "notes": "入住月子中心，體重 3.14 kg。"
+        },
+        {
+          "date": "2026-09-05",
+          "day_age": 11,
+          "milk_ml": null,
+          "stool": "正常",
+          "category": "餵養",
+          "notes": "奶量升至 70–80 mL/餐。"
+        },
+        {
+          "date": "2026-09-10",
+          "day_age": 16,
+          "milk_ml": null,
+          "stool": "正常",
+          "category": "活動",
+          "notes": "首次游水體驗。"
+        },
+        {
+          "date": "2026-09-26",
+          "day_age": 32,
+          "milk_ml": null,
+          "stool": "正常",
+          "category": "里程碑",
+          "notes": "滿月！體重達 4.16 kg（較出生增重 +1.04 kg）。"
+        },
+        {
+          "date": "2026-09-30",
+          "day_age": 36,
+          "milk_ml": null,
+          "stool": "正常",
+          "category": "生活",
+          "notes": "離開月子中心返港居住，體重 4.33 kg。"
+        },
+        {
+          "date": "2026-10-01",
+          "day_age": 37,
+          "milk_ml": null,
+          "stool": "正常",
+          "category": "餵養",
+          "notes": "奶量升至 100 mL/餐。"
+        },
+        {
+          "date": "2026-10-28",
+          "day_age": 64,
+          "milk_ml": null,
+          "stool": "正常",
+          "category": "校準與疫苗",
+          "notes": "健康院官方基準點 B（純裸重 5.19 kg、量床 55.3 cm），補種肺炎球菌第 1 劑；確定家用拉尺偏高約 1.7 cm。"
+        },
+        {
+          "date": "2026-11-06",
+          "day_age": 73,
+          "milk_ml": null,
+          "stool": "觀察中",
+          "category": "轉奶",
+          "notes": "開始逐步轉用 HiPP 喜寶雙益有機 1 號奶粉（800g）。"
+        },
+        {
+          "date": "2026-11-11",
+          "day_age": 78,
+          "milk_ml": null,
+          "stool": "前端偏硬宿便後軟化",
+          "category": "消化",
+          "notes": "排出前端偏硬宿便後大便隨即軟化。"
+        },
+        {
+          "date": "2026-11-29",
+          "day_age": 96,
+          "milk_ml": 850,
+          "stool": "生理性攢肚（排氣順暢）",
+          "category": "體重與消化",
+          "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。"
+        },
+        {
+          "date": "2026-12-01",
+          "day_age": 98,
+          "milk_ml": 850,
+          "stool": "攢肚期正常",
+          "category": "發育",
+          "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。"
+        },
+        {
+          "date": "2026-12-05",
+          "day_age": 102,
+          "milk_ml": 850,
+          "stool": "量少偏硬（輕度功能性便秘傾向）",
+          "category": "體重與消化",
+          "notes": "新家用磅連衣（無背心）6.25 kg，推算淨重 6.05 kg（6.00–6.10 kg）；因大便量少、數日一次且質地偏硬，評估由「攢肚」修正為「輕度功能性便秘傾向」，啟動居家排查。"
+        },
+        {
+          "date": "2026-12-06",
+          "day_age": 103,
+          "milk_ml": null,
+          "stool": "觀察中",
+          "category": "里程碑",
+          "notes": "順利舉行百日宴（D103）！"
+        },
+        {
+          "date": "2026-12-08",
+          "day_age": 105,
+          "milk_ml": 850,
+          "stool": "輕度功能性便秘傾向（觀察中）",
+          "category": "體重與消化",
+          "notes": "新家用磅（有衫褲無背心）6.20 kg，推算淨重 6.00 kg（5.95–6.05 kg）；較 12/05 低 50 g 屬單次波動；待本週補錄傍晚沖涼前純裸重基準。"
+        }
+      ],
+      "summary": {
+        "latest_assessment_date": "2026-12-08",
+        "latest_day_age": 105,
+        "latest_estimated_net_weight_kg": 6,
+        "latest_net_weight_range_kg": [
+          5.95,
+          6.05
+        ],
+        "daily_milk_target_ml": [
+          720,
+          900
+        ],
+        "wet_diaper_minimum_per_day": "5–6 片/日",
+        "digestion_status": "輕度功能性便秘傾向（排查沖奶水粉比例、水分及腹部按摩觀察中）",
+        "yuegege_29d_naked_stats": {
+          "start_date": "2026-09-01",
+          "end_date": "2026-09-29",
+          "days": 29,
+          "intervals": 28,
+          "start_kg": 3.14,
+          "end_kg": 4.28,
+          "net_gain_g": 1140,
+          "avg_gain_g_per_day": 40.7,
+          "positive_growth_intervals": 28,
+          "daily_gain_range_g": [
+            10,
+            60
+          ]
+        }
+      }
     };
     /* CHLOE_DATA_END */
 
@@ -1435,6 +2942,11 @@
     function updateDataSourceUI(label) {
       document.getElementById('dataSourcePill').textContent = label;
       document.getElementById('lastUpdatedPill').textContent = `更新：${state?.meta?.last_updated || '—'}`;
+      const digPill = document.getElementById('digestionStatusPill');
+      if (digPill) {
+        const phase = state?.nutrition?.digestion_status?.current_phase || '';
+        digPill.textContent = phase.includes('便秘') ? '消化：功能性便秘觀察中' : (phase ? `消化：${phase}` : '消化：正常');
+      }
       document.getElementById('syncBanner').classList.toggle('visible', !cloudMode && isDirtyLocal);
     }
 
@@ -1623,12 +3135,12 @@
           .filter(m => m.raw_weight_kg != null && m.is_official_anchor)
           .map(m => ({ x: m.day_age, y: m.estimated_net_weight_kg, rec: m }));
 
-        const netTrend = state.measurements
-          .filter(m => m.estimated_net_weight_kg != null && !m.exclude_from_trend)
-          .map(m => ({ x: m.day_age, y: m.estimated_net_weight_kg, rec: m }));
+        const nakedLine = state.measurements
+          .filter(m => m.raw_weight_kg != null && m.is_naked === true && !m.exclude_from_trend)
+          .map(m => ({ x: m.day_age, y: m.raw_weight_kg, rec: m }));
 
-        const homeClothed = state.measurements
-          .filter(m => m.raw_weight_kg != null && !m.is_official_anchor && !m.exclude_from_trend && m.weight_condition !== 'postpartum_center')
+        const clothedPoints = state.measurements
+          .filter(m => m.raw_weight_kg != null && m.is_naked === false && !m.exclude_from_trend)
           .map(m => ({ x: m.day_age, y: m.raw_weight_kg, rec: m }));
 
         const legacyPoints = state.measurements
@@ -1673,26 +3185,28 @@
         });
 
         datasets.push({
-          label: '推算淨重趨勢線 (kg)',
-          data: netTrend,
+          label: '純裸重主實線 (kg)',
+          data: nakedLine,
           borderColor: '#2d7a63',
           backgroundColor: '#2d7a63',
           borderWidth: 2.8,
-          pointRadius: 3.5,
+          pointRadius: 3.2,
           pointHoverRadius: 6,
           fill: false,
-          tension: 0.25
+          tension: 0.22
         });
 
         datasets.push({
-          label: '家用連衣／實測毛重 (kg)',
-          data: homeClothed,
+          label: '連衣實測／推算點 (kg)',
+          data: clothedPoints,
           borderColor: '#d97742',
           backgroundColor: '#ffffff',
           borderWidth: 2,
+          borderDash: [5, 4],
           pointRadius: 4.5,
           pointHoverRadius: 6.5,
-          showLine: false
+          fill: false,
+          tension: 0.2
         });
 
         datasets.push({
@@ -1759,10 +3273,14 @@
                   label: (ctx) => {
                     const r = ctx.raw.rec;
                     if (!r) return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} kg`;
-                    const lines = [`${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3).replace(/0$/, '')} kg`];
-                    if (r.weight_condition_zh) lines.push(`條件：${r.weight_condition_zh}`);
-                    if (r.net_weight_range_kg && r.net_weight_range_kg[0] !== r.net_weight_range_kg[1]) {
-                      lines.push(`推算淨重區間：${r.net_weight_range_kg[0].toFixed(2)}–${r.net_weight_range_kg[1].toFixed(2)} kg`);
+                    const lines = [`實測讀數：${r.raw_weight_kg.toFixed(3).replace(/0$/, '')} kg`];
+                    if (r.weight_condition_zh) lines.push(`衣著／條件：${r.weight_condition_zh}`);
+                    if (r.estimated_net_weight_kg != null) {
+                      if (r.net_weight_range_kg && r.net_weight_range_kg[0] !== r.net_weight_range_kg[1]) {
+                        lines.push(`推算淨重：${r.estimated_net_weight_kg.toFixed(2)} kg（區間 ${r.net_weight_range_kg[0].toFixed(2)}–${r.net_weight_range_kg[1].toFixed(2)} kg）`);
+                      } else {
+                        lines.push(`推算淨重：${r.estimated_net_weight_kg.toFixed(3).replace(/0$/, '')} kg`);
+                      }
                     }
                     if (r.notes) lines.push(`備註：${r.notes}`);
                     return lines;
@@ -2136,6 +3654,7 @@
             net_weight_range_kg: hasWeight ? rangeW : null,
             weight_condition: hasWeight ? cond : null,
             weight_condition_zh: hasWeight ? condZh : null,
+            is_naked: hasWeight ? isAnchor : null,
             is_official_anchor: isAnchor,
             anchor_label: isAnchor ? `${condZh}（D${dayAge}）` : null,
             raw_height_cm: hasHeight ? rawH : null,
