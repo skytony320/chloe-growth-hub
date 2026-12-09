@@ -156,10 +156,22 @@ function buildGeminiSummaryMarkdown(data) {
   lines.push('');
 
   lines.push(`## 4. 最近 8 筆日常與消化日誌（由新至舊）`);
+  const STOOL_TEXTURE_ZH = {
+    none: '無排便',
+    hard: '硬粒',
+    formed: '成形',
+    soft: '黃軟',
+    watery: '稀水',
+  };
   const recentLogs = [...logs].reverse().slice(0, 8);
   for (const l of recentLogs) {
     const milkTxt = l.milk_ml != null ? `奶量 ${l.milk_ml} mL｜` : '';
-    lines.push(`- **${l.date}（D${l.day_age}）** [${l.category || '日常'}]：${milkTxt}便便：${l.stool || '—'}｜${l.notes || ''}`);
+    const texZh = l.stool_texture ? STOOL_TEXTURE_ZH[l.stool_texture] || l.stool_texture : null;
+    const structuredTag =
+      l.stool_count != null || texZh
+        ? `[${l.stool_count != null ? `${l.stool_count} 次` : '—'}${texZh ? `・${texZh}` : ''}] `
+        : '';
+    lines.push(`- **${l.date}（D${l.day_age}）** [${l.category || '日常'}]：${milkTxt}便便：${structuredTag}${l.stool || '—'}｜${l.notes || ''}`);
   }
   lines.push('');
 

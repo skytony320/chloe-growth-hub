@@ -633,6 +633,99 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Stool Trend Card */
+    .stool-trend-card { margin-bottom: 20px; }
+    .stool-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stool-stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .stool-stat-badge strong { color: var(--text); font-weight: 700; }
+    .stool-stat-badge.good {
+      background: #e7f7ee;
+      border-color: #9ddbb9;
+      color: #1b6e42;
+    }
+    .stool-stat-badge.good strong { color: #125230; }
+    .stool-timeline {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stool-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px 4px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #f2f4f3;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      text-align: center;
+      min-width: 0;
+      font-family: inherit;
+    }
+    .stool-cell:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .stool-cell.active { box-shadow: 0 0 0 2px var(--primary-dark); }
+    .stool-cell-date { font-size: 0.72rem; font-weight: 600; opacity: 0.85; line-height: 1.2; }
+    .stool-cell-count { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+    .stool-cell-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .stool-soft   { background: #e7f7ee; border-color: #6cc495; color: #1b6e42; }
+    .stool-formed { background: #e6f4fb; border-color: #6eb5de; color: #1c5f8a; }
+    .stool-hard   { background: #fff0e6; border-color: #e58b52; color: #a84414; }
+    .stool-watery { background: #fef8e0; border-color: #e3c14b; color: #8a6808; }
+    .stool-none   { background: #f2f4f3; border-color: #dce1de; color: #7d8a83; }
+    .stool-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      align-items: center;
+    }
+    .stool-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .stool-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+    .stool-detail-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
     @media (max-width: 1080px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .tools-grid, .bottom-grid { grid-template-columns: 1fr; }
@@ -643,6 +736,11 @@
       .form-grid, .calc-results { grid-template-columns: 1fr; }
       .topbar { padding: 18px; }
       .chart-wrap { height: 300px; }
+      .stool-timeline { gap: 5px; }
+      .stool-cell { padding: 7px 2px; border-radius: 10px; }
+      .stool-cell-date { font-size: 0.64rem; }
+      .stool-cell-count { font-size: 0.9rem; }
+      .stool-cell-label { font-size: 0.62rem; }
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     @media (max-width: 768px) {
@@ -883,9 +981,23 @@
               <label for="addMilk">當日總奶量（mL，選填）</label>
               <input type="number" step="10" min="0" max="1500" id="addMilk" class="input" placeholder="例如 850" />
             </div>
+            <div class="form-group">
+              <label for="addStoolCount">排便次數（次）</label>
+              <input type="number" step="1" min="0" max="20" value="0" id="addStoolCount" class="input" />
+            </div>
+            <div class="form-group">
+              <label for="addStoolTexture">排便質地</label>
+              <select id="addStoolTexture" class="select">
+                <option value="none">無排便</option>
+                <option value="hard">硬粒／偏硬</option>
+                <option value="formed">成形</option>
+                <option value="soft">黃軟／軟便</option>
+                <option value="watery">稀水</option>
+              </select>
+            </div>
             <div class="form-group full">
-              <label for="addStool">便便／消化狀況（選填）</label>
-              <input type="text" id="addStool" class="input" placeholder="例如：攢肚第 3 日排軟糊便、飛機抱排氣順暢" />
+              <label for="addStool">便便／消化補充備註（選填）</label>
+              <input type="text" id="addStool" class="input" placeholder="例如：22:00 軟、量多；飛機抱排氣順暢" />
             </div>
             <div class="form-group full">
               <label for="addNotes">備註（衣著、打針、睡眠、新動作等）</label>
@@ -903,6 +1015,24 @@
           </div>
         </form>
       </div>
+    </section>
+
+    <!-- Stool Trend Tracker -->
+    <section class="card stool-trend-card" id="stoolTrendSection">
+      <div class="section-header">
+        <div class="section-title">💩 排便趨勢追蹤（近 21 日）</div>
+        <span class="badge badge-green" id="stoolTrendRangeBadge">載入中…</span>
+      </div>
+      <div class="stool-stats-row" id="stoolStatsRow"></div>
+      <div class="stool-timeline" id="stoolTimeline"></div>
+      <div class="stool-legend">
+        <span class="stool-legend-item"><span class="stool-dot" style="background:#e7f7ee;border-color:#6cc495;"></span>黃軟（正常順暢）</span>
+        <span class="stool-legend-item"><span class="stool-dot" style="background:#e6f4fb;border-color:#6eb5de;"></span>成形（良好）</span>
+        <span class="stool-legend-item"><span class="stool-dot" style="background:#fff0e6;border-color:#e58b52;"></span>硬粒（偏硬留意）</span>
+        <span class="stool-legend-item"><span class="stool-dot" style="background:#fef8e0;border-color:#e3c14b;"></span>稀水（偏稀留意）</span>
+        <span class="stool-legend-item"><span class="stool-dot" style="background:#f2f4f3;border-color:#dce1de;"></span>無排便</span>
+      </div>
+      <div class="stool-detail-bar" id="stoolDetailBar">點擊上方任一日期色塊，可查看當日詳細排便與奶量紀錄。</div>
     </section>
 
     <!-- Vaccines & Milestones Checklist -->
@@ -3621,15 +3751,20 @@
       const rawH = parseFloat(document.getElementById('addHeight').value);
       const hMethod = document.getElementById('addHeightMethod').value;
       const milk = parseFloat(document.getElementById('addMilk').value);
+      const stoolCountRaw = parseInt(document.getElementById('addStoolCount').value, 10);
+      const stoolCount = isNaN(stoolCountRaw) || stoolCountRaw < 0 ? 0 : stoolCountRaw;
+      let stoolTexture = document.getElementById('addStoolTexture').value || 'none';
+      if (stoolCount === 0) stoolTexture = 'none';
       const stool = document.getElementById('addStool').value.trim();
       const notes = document.getElementById('addNotes').value.trim();
 
       const hasWeight = !isNaN(rawW) && rawW > 0;
       const hasHeight = !isNaN(rawH) && rawH > 0;
       const hasMilk = !isNaN(milk) && milk > 0;
+      const hasStoolInput = stoolCount > 0 || stoolTexture !== 'none' || !!stool;
 
-      if (!hasWeight && !hasHeight && !hasMilk && !stool && !notes) {
-        showToast('請至少填寫一項體重、身長、奶量或備註');
+      if (!hasWeight && !hasHeight && !hasMilk && !hasStoolInput && !notes) {
+        showToast('請至少填寫一項體重、身長、奶量、排便或備註');
         return;
       }
 
@@ -3667,16 +3802,39 @@
           state.measurements.sort((a, b) => a.date.localeCompare(b.date) || a.day_age - b.day_age);
         }
 
-        if (hasMilk || stool || notes) {
-          state.daily_logs.push({
-            date,
-            day_age: dayAge,
-            milk_ml: hasMilk ? milk : null,
-            stool: stool || '正常',
-            category: hasWeight || hasHeight ? '體格與日常' : '日常紀錄',
-            notes: notes || (hasMilk ? `當日總奶量 ${milk} mL` : stool)
-          });
-          state.daily_logs.sort((a, b) => a.date.localeCompare(b.date));
+        if (hasMilk || hasStoolInput || notes) {
+          const texMeta = STOOL_TEXTURE_META[stoolTexture] || STOOL_TEXTURE_META.none;
+          const defaultStoolText = stoolCount > 0 ? `${stoolCount} 次（${texMeta.label}）` : '無';
+          const stoolText = stool || defaultStoolText;
+          const existingIdx = state.daily_logs.findIndex(l => l.date === date);
+          if (existingIdx !== -1) {
+            const existing = state.daily_logs[existingIdx];
+            if (hasMilk) existing.milk_ml = milk;
+            if (hasStoolInput || existing.stool_count == null) {
+              existing.stool_count = stoolCount;
+              existing.stool_texture = stoolTexture;
+              if (stool || existing.stool == null || existing.stool === '') {
+                existing.stool = stoolText;
+              } else if (hasStoolInput) {
+                existing.stool = stoolText;
+              }
+            }
+            if (notes) {
+              existing.notes = existing.notes ? `${existing.notes} ${notes}` : notes;
+            }
+          } else {
+            state.daily_logs.push({
+              date,
+              day_age: dayAge,
+              milk_ml: hasMilk ? milk : null,
+              stool: stoolText,
+              stool_count: stoolCount,
+              stool_texture: stoolTexture,
+              category: hasWeight || hasHeight ? '體重與消化' : (hasStoolInput ? '餵養與消化' : '日常紀錄'),
+              notes: notes || (hasMilk ? `當日總奶量 ${milk} mL` : stoolText)
+            });
+            state.daily_logs.sort((a, b) => a.date.localeCompare(b.date));
+          }
         }
 
         if (hasMilk && state.nutrition?.daily_intake) {
@@ -3697,6 +3855,8 @@
         document.getElementById('addWeight').value = '';
         document.getElementById('addHeight').value = '';
         document.getElementById('addMilk').value = '';
+        document.getElementById('addStoolCount').value = '0';
+        document.getElementById('addStoolTexture').value = 'none';
         document.getElementById('addStool').value = '';
         document.getElementById('addNotes').value = '';
         updateAddFormPreview();
@@ -3760,12 +3920,135 @@
     }
 
     // =========================================================================
+    // 10B. STOOL TREND VISUALIZATION
+    // =========================================================================
+    const STOOL_TEXTURE_META = {
+      soft:   { label: '黃軟', full: '黃軟／軟便', cls: 'stool-soft' },
+      formed: { label: '成形', full: '成形',       cls: 'stool-formed' },
+      hard:   { label: '硬粒', full: '硬粒／偏硬', cls: 'stool-hard' },
+      watery: { label: '稀水', full: '稀水',       cls: 'stool-watery' },
+      none:   { label: '無',   full: '無排便',     cls: 'stool-none' }
+    };
+
+    function renderStoolTrend() {
+      const timelineEl = document.getElementById('stoolTimeline');
+      const statsEl = document.getElementById('stoolStatsRow');
+      const detailEl = document.getElementById('stoolDetailBar');
+      const rangeBadgeEl = document.getElementById('stoolTrendRangeBadge');
+      if (!timelineEl || !statsEl || !detailEl) return;
+
+      const allLogs = Array.isArray(state.daily_logs) ? [...state.daily_logs].sort((a, b) => a.date.localeCompare(b.date)) : [];
+      const structured = allLogs.filter(l => l.stool_count != null || l.stool_texture != null);
+      const sourceLogs = structured.length ? structured : allLogs;
+      const windowLogs = sourceLogs.slice(-21);
+
+      timelineEl.innerHTML = '';
+      statsEl.innerHTML = '';
+
+      if (!windowLogs.length) {
+        if (rangeBadgeEl) rangeBadgeEl.textContent = '尚無數據';
+        detailEl.textContent = '暫未有結構化排便紀錄，請使用上方表單新增。';
+        return;
+      }
+
+      const first = windowLogs[0];
+      const last = windowLogs[windowLogs.length - 1];
+      if (rangeBadgeEl) {
+        rangeBadgeEl.textContent = `D${first.day_age}–D${last.day_age}（共 ${windowLogs.length} 日）`;
+      }
+
+      // Compute summary stats
+      const latestPoop = [...sourceLogs].reverse().find(l => (Number(l.stool_count) || 0) > 0) || null;
+      const last7 = windowLogs.slice(-7);
+      const last7Count = last7.reduce((acc, l) => acc + (Number(l.stool_count) || 0), 0);
+      let softStreak = 0;
+      for (let i = windowLogs.length - 1; i >= 0; i--) {
+        if (windowLogs[i].stool_texture === 'soft') softStreak++;
+        else break;
+      }
+
+      const statItems = [
+        {
+          label: '最近排便日',
+          value: latestPoop ? `${latestPoop.date.slice(5).replace('-', '/')}（D${latestPoop.day_age}）` : '暫無',
+          good: !!latestPoop && latestPoop.date === last.date
+        },
+        {
+          label: '近 7 日排便次數',
+          value: `${last7Count} 次`,
+          good: last7Count >= 4
+        },
+        {
+          label: '連續黃軟天數',
+          value: `${softStreak} 天`,
+          good: softStreak >= 2
+        }
+      ];
+
+      statItems.forEach(item => {
+        const badge = document.createElement('span');
+        badge.className = `stool-stat-badge${item.good ? ' good' : ''}`;
+        const lbl = document.createElement('span');
+        lbl.textContent = `${item.label}：`;
+        const val = document.createElement('strong');
+        val.textContent = item.value;
+        badge.append(lbl, val);
+        statsEl.appendChild(badge);
+      });
+
+      const showDetail = (log, cellBtn) => {
+        timelineEl.querySelectorAll('.stool-cell').forEach(el => el.classList.remove('active'));
+        if (cellBtn) cellBtn.classList.add('active');
+        const texKey = log.stool_texture || ((Number(log.stool_count) || 0) === 0 ? 'none' : 'soft');
+        const meta = STOOL_TEXTURE_META[texKey] || STOOL_TEXTURE_META.none;
+        const cnt = log.stool_count != null ? `${log.stool_count} 次` : '—';
+        const milkPart = log.milk_ml != null ? ` ｜ 奶量 ${log.milk_ml} mL` : '';
+        const stoolDesc = log.stool ? ` ｜ ${log.stool}` : '';
+        detailEl.textContent = `${log.date}（D${log.day_age}）｜ 排便：${cnt}（${meta.full}）${milkPart}${stoolDesc}`;
+      };
+
+      let lastBtn = null;
+      windowLogs.forEach(log => {
+        const count = log.stool_count != null ? Number(log.stool_count) : null;
+        const texKey = log.stool_texture || (count === 0 ? 'none' : 'none');
+        const meta = STOOL_TEXTURE_META[texKey] || STOOL_TEXTURE_META.none;
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = `stool-cell ${meta.cls}`;
+        cell.title = `${log.date}（D${log.day_age}）${count != null ? count + '次' : ''}・${meta.full}${log.stool ? '：' + log.stool : ''}`;
+
+        const dEl = document.createElement('span');
+        dEl.className = 'stool-cell-date';
+        dEl.textContent = log.date.slice(5).replace('-', '/');
+
+        const cEl = document.createElement('span');
+        cEl.className = 'stool-cell-count';
+        cEl.textContent = count == null ? '-' : (count === 0 ? '0' : String(count));
+
+        const lEl = document.createElement('span');
+        lEl.className = 'stool-cell-label';
+        lEl.textContent = meta.label;
+
+        cell.append(dEl, cEl, lEl);
+        cell.addEventListener('click', () => showDetail(log, cell));
+        timelineEl.appendChild(cell);
+        lastBtn = cell;
+      });
+
+      if (last && lastBtn) {
+        showDetail(last, lastBtn);
+      }
+    }
+
+    // =========================================================================
     // 11. WIRE EVENTS & BOOTSTRAP
     // =========================================================================
     function renderAll() {
       renderKPIs();
       renderChart();
       updateCalculator();
+      renderStoolTrend();
       renderChecklist();
       renderHistoryTable();
     }
@@ -3846,6 +4129,27 @@
       ['addDate', 'addWeight', 'addCondition', 'addHeight', 'addHeightMethod'].forEach(id => {
         document.getElementById(id).addEventListener('input', updateAddFormPreview);
         document.getElementById(id).addEventListener('change', updateAddFormPreview);
+      });
+      const syncStoolCountAndTexture = () => {
+        const countEl = document.getElementById('addStoolCount');
+        const texEl = document.getElementById('addStoolTexture');
+        const c = parseInt(countEl.value, 10);
+        if (isNaN(c) || c <= 0) {
+          texEl.value = 'none';
+        } else if (texEl.value === 'none') {
+          texEl.value = 'soft';
+        }
+      };
+      document.getElementById('addStoolCount').addEventListener('input', syncStoolCountAndTexture);
+      document.getElementById('addStoolCount').addEventListener('change', syncStoolCountAndTexture);
+      document.getElementById('addStoolTexture').addEventListener('change', () => {
+        const countEl = document.getElementById('addStoolCount');
+        const texEl = document.getElementById('addStoolTexture');
+        if (texEl.value === 'none') {
+          countEl.value = '0';
+        } else if ((parseInt(countEl.value, 10) || 0) <= 0) {
+          countEl.value = '1';
+        }
       });
       document.getElementById('quickAddForm').addEventListener('submit', handleQuickAddSubmit);
 

@@ -1549,6 +1549,8 @@
       "day_age": 1,
       "milk_ml": null,
       "stool": "胎便階段",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "出生",
       "notes": "於香港中文大學醫院出生，純裸重 3.12 kg；接種卡介苗及乙肝第 1 劑。"
     },
@@ -1557,6 +1559,8 @@
       "day_age": 2,
       "milk_ml": null,
       "stool": "正常",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "體重",
       "notes": "生理性體重下降至 3.00 kg（-3.8%，屬健康範圍內）。"
     },
@@ -1565,6 +1569,8 @@
       "day_age": 6,
       "milk_ml": null,
       "stool": "正常",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "出院",
       "notes": "出院日純裸重 3.13 kg，順利回升並超越出生體重。"
     },
@@ -1573,6 +1579,8 @@
       "day_age": 7,
       "milk_ml": null,
       "stool": "正常",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "生活",
       "notes": "入住月子中心，體重 3.14 kg。"
     },
@@ -1581,6 +1589,8 @@
       "day_age": 11,
       "milk_ml": null,
       "stool": "正常",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "餵養",
       "notes": "奶量升至 70–80 mL/餐。"
     },
@@ -1589,6 +1599,8 @@
       "day_age": 16,
       "milk_ml": null,
       "stool": "正常",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "活動",
       "notes": "首次游水體驗。"
     },
@@ -1597,6 +1609,8 @@
       "day_age": 32,
       "milk_ml": null,
       "stool": "正常",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "里程碑",
       "notes": "滿月！體重達 4.16 kg（較出生增重 +1.04 kg）。"
     },
@@ -1605,6 +1619,8 @@
       "day_age": 36,
       "milk_ml": null,
       "stool": "正常",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "生活",
       "notes": "離開月子中心返港居住，體重 4.33 kg。"
     },
@@ -1613,6 +1629,8 @@
       "day_age": 37,
       "milk_ml": null,
       "stool": "正常",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "餵養",
       "notes": "奶量升至 100 mL/餐。"
     },
@@ -1621,6 +1639,8 @@
       "day_age": 64,
       "milk_ml": null,
       "stool": "正常",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "校準與疫苗",
       "notes": "健康院官方基準點 B（純裸重 5.19 kg、量床 55.3 cm），補種肺炎球菌第 1 劑；確定家用拉尺偏高約 1.7 cm。"
     },
@@ -1629,6 +1649,8 @@
       "day_age": 73,
       "milk_ml": null,
       "stool": "觀察中",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "轉奶",
       "notes": "開始逐步轉用 HiPP 喜寶雙益有機 1 號奶粉（800g）。"
     },
@@ -1637,6 +1659,8 @@
       "day_age": 78,
       "milk_ml": null,
       "stool": "前端偏硬宿便後軟化",
+      "stool_count": null,
+      "stool_texture": null,
       "category": "消化",
       "notes": "排出前端偏硬宿便後大便隨即軟化。"
     },
@@ -1645,6 +1669,8 @@
       "day_age": 86,
       "milk_ml": 770,
       "stool": "5 次（早上一點硬便→中午一點→17:45 稀→19:30 一般→22:30 一點）",
+      "stool_count": 5,
+      "stool_texture": "soft",
       "category": "餵養與消化",
       "notes": "共 6 餐，小便 6 片；22:30 飲 150-30 mL。"
     },
@@ -1653,6 +1679,8 @@
       "day_age": 87,
       "milk_ml": 820,
       "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
       "category": "餵養",
       "notes": "共 6 餐，小便 6 片。"
     },
@@ -1661,6 +1689,8 @@
       "day_age": 88,
       "milk_ml": 690,
       "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
       "category": "餵養",
       "notes": "共 5 餐，小便 3 片（後兩餐漏填）；10:15 飲 150-30 mL；加益生菌 + 維 D 5 滴。"
     },
@@ -1669,6 +1699,8 @@
       "day_age": 89,
       "milk_ml": 850,
       "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
       "category": "餵養",
       "notes": "共 6 餐（含凌晨 01:15 夜奶 100 mL），小便 6 片；備註「乖」。"
     },
@@ -1677,6 +1709,8 @@
       "day_age": 90,
       "milk_ml": 730,
       "stool": "2 次（18:10 一小粒、22:20 一小粒）",
+      "stool_count": 2,
+      "stool_texture": "hard",
       "category": "餵養與消化",
       "notes": "共 5 餐，小便 4 片（+1 大）；加益生菌 + 維 D 5 滴。"
     },
@@ -1685,6 +1719,8 @@
       "day_age": 91,
       "milk_ml": 780,
       "stool": "2 次（05:40 一小粒硬便；12:10 一般量開頭硬後半軟）",
+      "stool_count": 2,
+      "stool_texture": "hard",
       "category": "餵養與消化",
       "notes": "共 6 餐，小便 3 片（部分漏填）；加 5 滴益生菌 + 維 D。"
     },
@@ -1693,6 +1729,8 @@
       "day_age": 92,
       "milk_ml": 830,
       "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
       "category": "餵養",
       "notes": "共 6 餐，小便 6 片。"
     },
@@ -1701,6 +1739,8 @@
       "day_age": 93,
       "milk_ml": 860,
       "stool": "1 次（23:00 一小粒大便）",
+      "stool_count": 1,
+      "stool_texture": "hard",
       "category": "餵養與消化",
       "notes": "共 6 餐，小便 6 片。"
     },
@@ -1709,6 +1749,8 @@
       "day_age": 94,
       "milk_ml": 870,
       "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
       "category": "餵養",
       "notes": "共 7 餐，小便 7 片；加 3 滴維生素、沖涼。"
     },
@@ -1717,6 +1759,8 @@
       "day_age": 95,
       "milk_ml": 740,
       "stool": "1 次（17:50 兩件小硬粒大便）",
+      "stool_count": 1,
+      "stool_texture": "hard",
       "category": "體重與消化",
       "notes": "共 5 餐，小便 4 片（+1 大）；體重 6.2 kg（連衣）；加 3 滴益生菌。"
     },
@@ -1725,6 +1769,8 @@
       "day_age": 96,
       "milk_ml": 720,
       "stool": "無（原記：生理性攢肚，排氣順暢）",
+      "stool_count": 0,
+      "stool_texture": "none",
       "category": "體重與消化",
       "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。紙本實測共 5 餐 720 mL，小便 5 片。"
     },
@@ -1733,6 +1779,8 @@
       "day_age": 97,
       "milk_ml": 780,
       "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
       "category": "餵養",
       "notes": "共 5 餐，小便 4 片（末餐漏填）；加 2 滴維生素 D、3 滴益生菌、沖涼。"
     },
@@ -1741,6 +1789,8 @@
       "day_age": 98,
       "milk_ml": 860,
       "stool": "2 次（11:20 一粒硬便；17:30 兩粒硬便）",
+      "stool_count": 2,
+      "stool_texture": "hard",
       "category": "發育與消化",
       "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。紙本實測共 6 餐 860 mL，小便 5 片（+1 大）；3 滴益生菌、沖涼。"
     },
@@ -1749,6 +1799,8 @@
       "day_age": 99,
       "milk_ml": 810,
       "stool": "1 次（21:00 一小小粒大便）",
+      "stool_count": 1,
+      "stool_texture": "hard",
       "category": "餵養與消化",
       "notes": "共 5 餐，小便 5 片；3 滴益生菌、沖涼。"
     },
@@ -1757,6 +1809,8 @@
       "day_age": 100,
       "milk_ml": 850,
       "stool": "1 次（12:00 約 3 cm 長大便）",
+      "stool_count": 1,
+      "stool_texture": "formed",
       "category": "餵養與消化",
       "notes": "共 6 餐，小便 5 片（+1 大）；3 滴益生菌。"
     },
@@ -1765,6 +1819,8 @@
       "day_age": 101,
       "milk_ml": 840,
       "stool": "1 次（18:30 約 4 cm 長軟便）",
+      "stool_count": 1,
+      "stool_texture": "soft",
       "category": "餵養與消化",
       "notes": "共 7 餐，小便 7 片；3 滴益生菌、沖涼。"
     },
@@ -1773,6 +1829,8 @@
       "day_age": 102,
       "milk_ml": 810,
       "stool": "無（輕度功能性便秘傾向）",
+      "stool_count": 0,
+      "stool_texture": "none",
       "category": "體重與消化",
       "notes": "新家用磅連衣（無背心）6.25 kg，推算淨重 6.05 kg（6.00–6.10 kg）；因大便量少、數日一次且質地偏硬，評估由「攢肚」修正為「輕度功能性便秘傾向」，啟動居家排查。紙本實測共 5 餐 810 mL，小便 5 片；3 滴益生菌、沖涼。"
     },
@@ -1781,6 +1839,8 @@
       "day_age": 103,
       "milk_ml": 780,
       "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
       "category": "里程碑",
       "notes": "順利舉行百日宴（D103）！紙本實測共 7 餐 780 mL，小便 7 片；益生菌、沖涼。"
     },
@@ -1789,6 +1849,8 @@
       "day_age": 104,
       "milk_ml": 660,
       "stool": "1 次（18:15 一小粒大便）",
+      "stool_count": 1,
+      "stool_texture": "hard",
       "category": "兒科評估",
       "notes": "D104 報告將排便由攢肚修正為輕至中度功能性便秘傾向；排查 45°C 先水後平匙比例、總奶量 725–910 mL 及重濕片 ≥5–6 片/日；嚴禁自行用開塞露、棉花棒刺激肛門或餵蜂蜜／果汁。紙本實測共 4 餐 660 mL，小便 4 片；百日宴翌日補眠餐距拉長。"
     },
@@ -1797,6 +1859,8 @@
       "day_age": 105,
       "milk_ml": 830,
       "stool": "3 次（07:00 大便→10:30 正常量多軟→21:30 多、黃、軟；明顯好轉）",
+      "stool_count": 3,
+      "stool_texture": "soft",
       "category": "體重與消化",
       "notes": "新家用磅（有衫褲無背心）6.20 kg，推算淨重 6.00 kg（5.95–6.05 kg）；較 12/05 低 50 g 屬單次波動；待本週補錄傍晚沖涼前純裸重基準。紙本實測共 6 餐 830 mL，小便 5 片（+1 大）。"
     },
@@ -1805,6 +1869,8 @@
       "day_age": 106,
       "milk_ml": 840,
       "stool": "1 次（22:00 軟、量多；持續好轉）",
+      "stool_count": 1,
+      "stool_texture": "soft",
       "category": "體重與消化",
       "notes": "共 6 餐（140+160+160+100+140+140 mL），小便 5 片（+1 大）；身長 62.0 cm（推算量床 60.3 cm）；3 滴益生菌、沖涼。"
     }
