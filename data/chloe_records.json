@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "project": "Chloe Growth Hub（駱清嵐成長檔案）",
     "created_at": "2026-12-06",
-    "last_updated": "2026-12-08",
+    "last_updated": "2026-12-09",
     "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
   },
   "profile": {
@@ -1252,13 +1252,13 @@
       "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
     },
     "daily_intake": {
-      "latest_total_ml": 850,
+      "latest_total_ml": 900,
       "schedule_description": "150 mL × 5 餐 ＋ 100 mL × 1 餐",
       "feeds_per_day": 6,
       "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
       "reference_at_6kg_net_ml": [
-        720,
-        900
+        725,
+        910
       ],
       "wet_diaper_minimum_per_day": "5–6 片/日"
     },
@@ -1268,10 +1268,10 @@
       "post_6m_options": "滿 6 個月後可依加固進度選擇續飲 1 號到 1 歲或轉 2 號"
     },
     "digestion_status": {
-      "current_phase": "輕度功能性便秘傾向（排查沖奶水粉比例、水分及腹部按摩觀察中）",
+      "current_phase": "嬰兒功能性便秘傾向（2026-12-07 D104 修正：由攢肚改為輕至中度便秘傾向）",
       "gas_relief": "飛機抱排氣順暢",
       "spit_up": "掃風偶有少量無壓力溢奶（屬正常生理現象）",
-      "stool_history_note": "D78（2026-11-11）排出前端偏硬宿便後軟化；D102（2026-12-05）起大便量少、數日一次且質地偏硬，由「攢肚」修正為「輕度功能性便秘傾向」"
+      "stool_history_note": "D78 曾排前端偏硬宿便；D102（12/05）觀察大便量少、數日一次且偏硬，須核查 45°C 先水後平匙、總奶量 725–910 mL 及重濕片 ≥5–6 片/日"
     }
   },
   "vaccines": [
@@ -1294,6 +1294,16 @@
       "completed_date": "2026-08-26",
       "status": "completed",
       "notes": "出生當日接種"
+    },
+    {
+      "id": "vac-hepb-2",
+      "name": "乙型肝炎疫苗",
+      "dose": "第 2 劑",
+      "provider": "大埔王少清母嬰健康院",
+      "target_date": "2026-10-12",
+      "completed_date": "2026-10-12",
+      "status": "completed",
+      "notes": "D48 接種（同步完成母嬰健康院新症登記及基準點 A）"
     },
     {
       "id": "vac-6in1-1",
@@ -1442,6 +1452,24 @@
       "completed_date": "2026-12-06",
       "status": "completed",
       "notes": "2026-12-06（D103）順利舉行百日宴"
+    },
+    {
+      "id": "ms-d103-100days",
+      "title": "順利舉行百日宴（D103）",
+      "category": "里程碑",
+      "target_date": "2026-12-06",
+      "completed_date": "2026-12-06",
+      "status": "completed",
+      "notes": "12/06 完成百日宴；未來 2–3 日維持規律作息補眠，留意上呼吸道狀況與食慾"
+    },
+    {
+      "id": "ms-d104-gi-track",
+      "title": "短期便秘追蹤期（D104–D111）：覆核沖奶比例、濕片數及補錄純裸重",
+      "category": "消化追蹤",
+      "target_date": "2026-12-14",
+      "completed_date": null,
+      "status": "pending",
+      "notes": "覆核 HiPP 1 號 45°C 先水後平匙、每日奶量 725–910 mL 及 ≥5–6 片重濕片；傍晚沖涼前補錄一次純裸重；5–7 日無改善或見痛哭／血絲即提早求醫"
     },
     {
       "id": "ms-4m-checkup",
@@ -1626,6 +1654,14 @@
       "stool": "觀察中",
       "category": "里程碑",
       "notes": "順利舉行百日宴（D103）！"
+    },
+    {
+      "date": "2026-12-07",
+      "day_age": 104,
+      "milk_ml": 900,
+      "stool": "功能性便秘傾向（啟動 7 日追蹤）",
+      "category": "兒科評估",
+      "notes": "D104 報告將排便由攢肚修正為輕至中度功能性便秘傾向；排查 45°C 先水後平匙比例、總奶量 725–910 mL 及重濕片 ≥5–6 片/日；嚴禁自行用開塞露、棉花棒刺激肛門或餵蜂蜜／果汁。"
     },
     {
       "date": "2026-12-08",
