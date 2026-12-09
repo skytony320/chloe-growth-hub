@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "project": "Chloe Growth Hub（駱清嵐成長檔案）",
     "created_at": "2026-12-06",
-    "last_updated": "2026-12-09",
+    "last_updated": "2026-12-10",
     "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
   },
   "profile": {
@@ -1484,8 +1484,8 @@
       "title": "短期便秘追蹤期（D104–D111）：覆核沖奶比例、濕片數及補錄純裸重",
       "category": "消化追蹤",
       "target_date": "2026-12-14",
-      "completed_date": null,
-      "status": "pending",
+      "completed_date": "2026-12-10",
+      "status": "completed",
       "notes": "覆核 HiPP 1 號 45°C 先水後平匙、每日奶量 725–910 mL 及 ≥5–6 片重濕片；傍晚沖涼前補錄一次純裸重；5–7 日無改善或見痛哭／血絲即提早求醫"
     },
     {
