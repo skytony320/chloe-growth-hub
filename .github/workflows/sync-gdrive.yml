@@ -1,0 +1,44 @@
+name: Sync Chloe Growth Hub to Google Drive
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/chloe_records.json'
+      - 'data/gdrive_sync_map.json'
+      - 'index.html'
+      - 'docs/pediatric_profile.md'
+      - 'docs/milestones_timeline.md'
+      - 'scripts/sync-gdrive.mjs'
+  workflow_dispatch:
+
+concurrency:
+  group: chloe-gdrive-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-to-gdrive:
+    name: Update Google Drive Mirror Files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate JSON and sync payloads
+        run: node scripts/sync-gdrive.mjs --dry-run
+
+      - name: Sync 5 files in-place to Google Drive
+        env:
+          GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
+        run: |
+          if [ -z "$GDRIVE_SA_KEY" ]; then
+            echo "::warning::GDRIVE_SA_KEY secret is not configured yet. Skipping Drive upload until setup is completed."
+            exit 0
+          fi
+          node scripts/sync-gdrive.mjs
