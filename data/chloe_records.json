@@ -1229,6 +1229,23 @@
       "height_method": null,
       "exclude_from_trend": false,
       "notes": "較 12/05 低 50 g 屬單次稱重正常物理波動；同衣著對比 11/16（5.85 kg）22 日淨增 +350 g（15.9 g/日）；長期對比 10/28 官方純裸重（5.19 kg）41 日推算淨增約 +810 g（19.8 g/日）；待本週補錄一次傍晚沖涼前純裸重作新基準，並持續追蹤排便軟硬度與每日奶量"
+    },
+    {
+      "date": "2026-12-09",
+      "day_age": 106,
+      "raw_weight_kg": null,
+      "estimated_net_weight_kg": null,
+      "net_weight_range_kg": null,
+      "weight_condition": null,
+      "weight_condition_zh": null,
+      "is_naked": null,
+      "is_official_anchor": false,
+      "anchor_label": null,
+      "raw_height_cm": 62,
+      "calibrated_height_cm": 60.3,
+      "height_method": "home_tape",
+      "exclude_from_trend": false,
+      "notes": ""
     }
   ],
   "nutrition": {
