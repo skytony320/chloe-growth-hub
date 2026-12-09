@@ -1,0 +1,34 @@
+{
+  "drive_folder": {
+    "path": "2026 BABY / 03_Pediatric_and_Growth / Chloe_Growth_Hub",
+    "id": "1C0bmzj_0yUVSC-yub60yjK-hjLvyes_O",
+    "parent_id": "15nyW1W1znRkkZyL_Gpc0SV9JgIPnlhg1"
+  },
+  "files": {
+    "gemini_summary_doc": {
+      "name": "Chloe_Latest_Status_For_Gemini",
+      "type": "application/vnd.google-apps.document",
+      "id": "1cdRykQhiTBgSEGoJTXO3fAyaAh4fKoq3BMrAT0yxXo8"
+    },
+    "chloe_records_json": {
+      "name": "chloe_records.json",
+      "type": "application/json",
+      "id": "1QT4YpM2vNTh6rHEyf_ALfNb0EQr2yu8r"
+    },
+    "index_html": {
+      "name": "index.html",
+      "type": "text/html",
+      "id": "1EMczBC2FQloDRUV2gz4gkF0cPnDE2k5X"
+    },
+    "pediatric_profile_md": {
+      "name": "pediatric_profile.md",
+      "type": "text/markdown",
+      "id": "1WtzVj9QBomwpbYbc1kCNMVtdyZQw_pUp"
+    },
+    "milestones_timeline_md": {
+      "name": "milestones_timeline.md",
+      "type": "text/markdown",
+      "id": "1Z_Mp9WAmLcHojZak8YTn3SUqb4dhjVwu"
+    }
+  }
+}

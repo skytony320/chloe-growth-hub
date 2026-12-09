@@ -75,7 +75,7 @@ export async function onRequestPost({ request, env }) {
   const repo = env.GITHUB_REPO || 'skytony320/chloe-growth-hub';
   const url = `https://api.github.com/repos/${repo}/contents/${FILE_PATH}`;
   const safeMsg = String(message || 'web update').replace(/[\r\n"]+/g, ' ').slice(0, 80);
-  const commitMsg = `chore(data): ${safeMsg} [skip ci]`;
+  const commitMsg = `chore(data): ${safeMsg}`;
   const content = utf8ToBase64(JSON.stringify(records, null, 2) + '\n');
 
   const putRes = await fetch(url, {
