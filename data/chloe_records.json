@@ -1269,7 +1269,7 @@
       "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
     },
     "daily_intake": {
-      "latest_total_ml": 840,
+      "latest_total_ml": 810,
       "schedule_description": "近 21 日實測日均 796 mL（12/09 為 840 mL，共 6 餐）",
       "feeds_per_day": 6,
       "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
@@ -1873,6 +1873,16 @@
       "stool_texture": "soft",
       "category": "體重與消化",
       "notes": "共 6 餐（140+160+160+100+140+140 mL），小便 5 片（+1 大）；身長 62.0 cm（推算量床 60.3 cm）；3 滴益生菌、沖涼。"
+    },
+    {
+      "date": "2026-12-10",
+      "day_age": 107,
+      "milk_ml": 810,
+      "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
+      "category": "日常紀錄",
+      "notes": "三滴益生菌、沖涼"
     }
   ],
   "summary": {
