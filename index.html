@@ -633,6 +633,146 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Daily Milk Intake Section */
+    .milk-chart-card { margin-bottom: 20px; }
+    .milk-solids-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      background: var(--info-light);
+      border: 1px solid #bfd9ee;
+      color: var(--info);
+      font-size: 0.78rem;
+      font-weight: 600;
+      width: fit-content;
+    }
+    .milk-solids-badge.visible { display: inline-flex; }
+    .milk-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .milk-kpi-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .milk-kpi-card.status-green {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .milk-kpi-card.status-yellow {
+      background: #fefce8;
+      border-color: #fef08a;
+    }
+    .milk-kpi-card.status-red {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+    .milk-kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .milk-kpi-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .milk-kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .milk-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .milk-status-pill.green {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    .milk-status-pill.yellow {
+      background: #fef9c3;
+      color: #a16207;
+      border: 1px solid #fde047;
+    }
+    .milk-status-pill.red {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .milk-status-pill.neutral {
+      background: #ecefee;
+      color: #5a6660;
+      border: 1px solid #d5dcd8;
+    }
+    .milk-chart-wrap {
+      position: relative;
+      height: 320px;
+      width: 100%;
+    }
+    .milk-legend {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .milk-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .milk-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .milk-swatch.band {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px dashed #16a34a;
+    }
+    .milk-footnote {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: #f9faf8;
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
     /* Stool Trend Card */
     .stool-trend-card { margin-bottom: 20px; }
     .stool-stats-row {
@@ -731,11 +871,16 @@
       .tools-grid, .bottom-grid { grid-template-columns: 1fr; }
       .checklist { grid-template-columns: 1fr; }
     }
+    @media (max-width: 768px) {
+      .milk-kpi-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 640px) {
       .kpi-grid { grid-template-columns: 1fr; }
       .form-grid, .calc-results { grid-template-columns: 1fr; }
       .topbar { padding: 18px; }
       .chart-wrap { height: 300px; }
+      .milk-chart-wrap { height: 270px; }
+      .milk-kpi-val { font-size: 1.25rem; }
       .stool-timeline { gap: 5px; }
       .stool-cell { padding: 7px 2px; border-radius: 10px; }
       .stool-cell-date { font-size: 0.64rem; }
@@ -869,6 +1014,72 @@
         <span>● <strong>純裸重主實線</strong>：串連所有純裸重紀錄（醫院＋月格格 29 日＋健康院＋家用裸重）</span>
         <span>○ <strong>橙色空心圓＋虛線</strong>：連衣／非純裸重實測（懸停顯示實測毛重與推算淨重）</span>
         <span>✕ <strong>灰色標記</strong>：D47 舊家用磅（存正偏差僅參考）</span>
+      </div>
+    </section>
+
+    <!-- Daily Milk Intake Visualization -->
+    <section class="card milk-chart-card" id="dailyMilkSection">
+      <div class="section-header">
+        <div class="section-title">
+          <span>🍼</span>
+          <span>每日飲奶量可視化（Daily Milk Intake）</span>
+        </div>
+        <div class="chart-controls">
+          <div class="tabs" id="milkRangeTabs">
+            <button type="button" class="tab-btn active" data-mrange="14">近 14 日</button>
+            <button type="button" class="tab-btn" data-mrange="30">近 30 日</button>
+            <button type="button" class="tab-btn" data-mrange="all">全部</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="milk-kpi-grid">
+        <div class="milk-kpi-card" id="milkKpiLatestCard">
+          <div class="milk-kpi-head">
+            <span>最新一日奶量</span>
+            <span class="milk-status-pill neutral" id="milkKpiLatestBadge">—</span>
+          </div>
+          <div class="milk-kpi-val" id="milkKpiLatestVal">—</div>
+          <div class="milk-kpi-sub" id="milkKpiLatestSub">載入中…</div>
+        </div>
+
+        <div class="milk-kpi-card status-green">
+          <div class="milk-kpi-head">
+            <span>綠燈目標範圍（120–150 mL/kg）</span>
+            <span class="milk-status-pill green">依推算淨重</span>
+          </div>
+          <div class="milk-kpi-val" id="milkKpiTargetVal">—</div>
+          <div class="milk-kpi-sub" id="milkKpiTargetSub">載入中…</div>
+        </div>
+
+        <div class="milk-kpi-card" id="milkKpiAvgCard">
+          <div class="milk-kpi-head">
+            <span>近 7 日平均奶量與達標天數</span>
+            <span class="milk-status-pill neutral" id="milkKpiPassBadge">—</span>
+          </div>
+          <div class="milk-kpi-val" id="milkKpiAvgVal">—</div>
+          <div class="milk-kpi-sub" id="milkKpiAvgSub">載入中…</div>
+        </div>
+      </div>
+
+      <div class="milk-solids-badge" id="milkSolidsBadge">
+        <span>🥣</span>
+        <span>已滿 6 個月加固期，純奶量標準僅供參考</span>
+      </div>
+
+      <div class="milk-chart-wrap" id="milkChartWrap">
+        <canvas id="dailyMilkChart"></canvas>
+      </div>
+
+      <div class="milk-legend">
+        <span class="milk-legend-item"><span class="milk-swatch" style="background:#22c55e;"></span>綠燈：120–150 mL/kg（理想達標）</span>
+        <span class="milk-legend-item"><span class="milk-swatch" style="background:#eab308;"></span>黃燈：100–120 或 150–170 mL/kg（輕微偏低／偏高觀察）</span>
+        <span class="milk-legend-item"><span class="milk-swatch" style="background:#ef4444;"></span>紅燈：&lt;100、&gt;170 mL/kg，或較近 7 日均值急跌 &gt;30%（警戒）</span>
+        <span class="milk-legend-item"><span class="milk-swatch band"></span>淡綠區間帶：依對應推算淨重動態計算 120–150 mL/kg</span>
+      </div>
+
+      <div class="milk-footnote">
+        💡 單日黃燈多屬作息波動，請配合重濕尿片（≥5–6 片/日）與精神狀態觀察；本工具僅供家庭紀錄，不可取代兒科醫生診斷。
       </div>
     </section>
 
@@ -1135,7 +1346,7 @@
         "schema_version": "1.0.0",
         "project": "Chloe Growth Hub（駱清嵐成長檔案）",
         "created_at": "2026-12-06",
-        "last_updated": "2026-12-08",
+        "last_updated": "2026-12-10",
         "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
       },
       "profile": {
@@ -2361,6 +2572,23 @@
           "height_method": null,
           "exclude_from_trend": false,
           "notes": "較 12/05 低 50 g 屬單次稱重正常物理波動；同衣著對比 11/16（5.85 kg）22 日淨增 +350 g（15.9 g/日）；長期對比 10/28 官方純裸重（5.19 kg）41 日推算淨增約 +810 g（19.8 g/日）；待本週補錄一次傍晚沖涼前純裸重作新基準，並持續追蹤排便軟硬度與每日奶量"
+        },
+        {
+          "date": "2026-12-09",
+          "day_age": 106,
+          "raw_weight_kg": null,
+          "estimated_net_weight_kg": null,
+          "net_weight_range_kg": null,
+          "weight_condition": null,
+          "weight_condition_zh": null,
+          "is_naked": null,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": 62,
+          "calibrated_height_cm": 60.3,
+          "height_method": "home_tape",
+          "exclude_from_trend": false,
+          "notes": ""
         }
       ],
       "nutrition": {
@@ -2384,13 +2612,13 @@
           "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
         },
         "daily_intake": {
-          "latest_total_ml": 850,
-          "schedule_description": "150 mL × 5 餐 ＋ 100 mL × 1 餐",
+          "latest_total_ml": 810,
+          "schedule_description": "近 21 日實測日均 796 mL（12/09 為 840 mL，共 6 餐）",
           "feeds_per_day": 6,
           "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
           "reference_at_6kg_net_ml": [
-            720,
-            900
+            725,
+            910
           ],
           "wet_diaper_minimum_per_day": "5–6 片/日"
         },
@@ -2400,10 +2628,10 @@
           "post_6m_options": "滿 6 個月後可依加固進度選擇續飲 1 號到 1 歲或轉 2 號"
         },
         "digestion_status": {
-          "current_phase": "輕度功能性便秘傾向（排查沖奶水粉比例、水分及腹部按摩觀察中）",
+          "current_phase": "嬰兒功能性便秘傾向明顯好轉（12/08–12/09 連續兩日順暢排出多、黃、軟大便，持續追蹤至 12/14 D111）",
           "gas_relief": "飛機抱排氣順暢",
           "spit_up": "掃風偶有少量無壓力溢奶（屬正常生理現象）",
-          "stool_history_note": "D78（2026-11-11）排出前端偏硬宿便後軟化；D102（2026-12-05）起大便量少、數日一次且質地偏硬，由「攢肚」修正為「輕度功能性便秘傾向」"
+          "stool_history_note": "D78 曾排前端偏硬宿便；D102（12/05）觀察大便量少、數日一次且偏硬，須核查 45°C 先水後平匙、總奶量 725–910 mL 及重濕片 ≥5–6 片/日；12/08–12/09 連續兩日順暢排出多、黃、軟大便，便秘傾向明顯好轉，持續追蹤至 12/14（D111）。"
         }
       },
       "vaccines": [
@@ -2426,6 +2654,16 @@
           "completed_date": "2026-08-26",
           "status": "completed",
           "notes": "出生當日接種"
+        },
+        {
+          "id": "vac-hepb-2",
+          "name": "乙型肝炎疫苗",
+          "dose": "第 2 劑",
+          "provider": "大埔王少清母嬰健康院",
+          "target_date": "2026-10-12",
+          "completed_date": "2026-10-12",
+          "status": "completed",
+          "notes": "D48 接種（同步完成母嬰健康院新症登記及基準點 A）"
         },
         {
           "id": "vac-6in1-1",
@@ -2576,6 +2814,24 @@
           "notes": "2026-12-06（D103）順利舉行百日宴"
         },
         {
+          "id": "ms-d103-100days",
+          "title": "順利舉行百日宴（D103）",
+          "category": "里程碑",
+          "target_date": "2026-12-06",
+          "completed_date": "2026-12-06",
+          "status": "completed",
+          "notes": "12/06 完成百日宴；未來 2–3 日維持規律作息補眠，留意上呼吸道狀況與食慾"
+        },
+        {
+          "id": "ms-d104-gi-track",
+          "title": "短期便秘追蹤期（D104–D111）：覆核沖奶比例、濕片數及補錄純裸重",
+          "category": "消化追蹤",
+          "target_date": "2026-12-14",
+          "completed_date": "2026-12-10",
+          "status": "completed",
+          "notes": "覆核 HiPP 1 號 45°C 先水後平匙、每日奶量 725–910 mL 及 ≥5–6 片重濕片；傍晚沖涼前補錄一次純裸重；5–7 日無改善或見痛哭／血絲即提早求醫"
+        },
+        {
           "id": "ms-4m-checkup",
           "title": "4 個月母嬰健康院大檢（官方純裸重＋量床身長）",
           "category": "大檢",
@@ -2636,6 +2892,8 @@
           "day_age": 1,
           "milk_ml": null,
           "stool": "胎便階段",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "出生",
           "notes": "於香港中文大學醫院出生，純裸重 3.12 kg；接種卡介苗及乙肝第 1 劑。"
         },
@@ -2644,6 +2902,8 @@
           "day_age": 2,
           "milk_ml": null,
           "stool": "正常",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "體重",
           "notes": "生理性體重下降至 3.00 kg（-3.8%，屬健康範圍內）。"
         },
@@ -2652,6 +2912,8 @@
           "day_age": 6,
           "milk_ml": null,
           "stool": "正常",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "出院",
           "notes": "出院日純裸重 3.13 kg，順利回升並超越出生體重。"
         },
@@ -2660,6 +2922,8 @@
           "day_age": 7,
           "milk_ml": null,
           "stool": "正常",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "生活",
           "notes": "入住月子中心，體重 3.14 kg。"
         },
@@ -2668,6 +2932,8 @@
           "day_age": 11,
           "milk_ml": null,
           "stool": "正常",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "餵養",
           "notes": "奶量升至 70–80 mL/餐。"
         },
@@ -2676,6 +2942,8 @@
           "day_age": 16,
           "milk_ml": null,
           "stool": "正常",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "活動",
           "notes": "首次游水體驗。"
         },
@@ -2684,6 +2952,8 @@
           "day_age": 32,
           "milk_ml": null,
           "stool": "正常",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "里程碑",
           "notes": "滿月！體重達 4.16 kg（較出生增重 +1.04 kg）。"
         },
@@ -2692,6 +2962,8 @@
           "day_age": 36,
           "milk_ml": null,
           "stool": "正常",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "生活",
           "notes": "離開月子中心返港居住，體重 4.33 kg。"
         },
@@ -2700,6 +2972,8 @@
           "day_age": 37,
           "milk_ml": null,
           "stool": "正常",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "餵養",
           "notes": "奶量升至 100 mL/餐。"
         },
@@ -2708,6 +2982,8 @@
           "day_age": 64,
           "milk_ml": null,
           "stool": "正常",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "校準與疫苗",
           "notes": "健康院官方基準點 B（純裸重 5.19 kg、量床 55.3 cm），補種肺炎球菌第 1 劑；確定家用拉尺偏高約 1.7 cm。"
         },
@@ -2716,6 +2992,8 @@
           "day_age": 73,
           "milk_ml": null,
           "stool": "觀察中",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "轉奶",
           "notes": "開始逐步轉用 HiPP 喜寶雙益有機 1 號奶粉（800g）。"
         },
@@ -2724,48 +3002,230 @@
           "day_age": 78,
           "milk_ml": null,
           "stool": "前端偏硬宿便後軟化",
+          "stool_count": null,
+          "stool_texture": null,
           "category": "消化",
           "notes": "排出前端偏硬宿便後大便隨即軟化。"
         },
         {
+          "date": "2026-11-19",
+          "day_age": 86,
+          "milk_ml": 770,
+          "stool": "5 次（早上一點硬便→中午一點→17:45 稀→19:30 一般→22:30 一點）",
+          "stool_count": 5,
+          "stool_texture": "soft",
+          "category": "餵養與消化",
+          "notes": "共 6 餐，小便 6 片；22:30 飲 150-30 mL。"
+        },
+        {
+          "date": "2026-11-20",
+          "day_age": 87,
+          "milk_ml": 820,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
+          "category": "餵養",
+          "notes": "共 6 餐，小便 6 片。"
+        },
+        {
+          "date": "2026-11-21",
+          "day_age": 88,
+          "milk_ml": 690,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
+          "category": "餵養",
+          "notes": "共 5 餐，小便 3 片（後兩餐漏填）；10:15 飲 150-30 mL；加益生菌 + 維 D 5 滴。"
+        },
+        {
+          "date": "2026-11-22",
+          "day_age": 89,
+          "milk_ml": 850,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
+          "category": "餵養",
+          "notes": "共 6 餐（含凌晨 01:15 夜奶 100 mL），小便 6 片；備註「乖」。"
+        },
+        {
+          "date": "2026-11-23",
+          "day_age": 90,
+          "milk_ml": 730,
+          "stool": "2 次（18:10 一小粒、22:20 一小粒）",
+          "stool_count": 2,
+          "stool_texture": "hard",
+          "category": "餵養與消化",
+          "notes": "共 5 餐，小便 4 片（+1 大）；加益生菌 + 維 D 5 滴。"
+        },
+        {
+          "date": "2026-11-24",
+          "day_age": 91,
+          "milk_ml": 780,
+          "stool": "2 次（05:40 一小粒硬便；12:10 一般量開頭硬後半軟）",
+          "stool_count": 2,
+          "stool_texture": "hard",
+          "category": "餵養與消化",
+          "notes": "共 6 餐，小便 3 片（部分漏填）；加 5 滴益生菌 + 維 D。"
+        },
+        {
+          "date": "2026-11-25",
+          "day_age": 92,
+          "milk_ml": 830,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
+          "category": "餵養",
+          "notes": "共 6 餐，小便 6 片。"
+        },
+        {
+          "date": "2026-11-26",
+          "day_age": 93,
+          "milk_ml": 860,
+          "stool": "1 次（23:00 一小粒大便）",
+          "stool_count": 1,
+          "stool_texture": "hard",
+          "category": "餵養與消化",
+          "notes": "共 6 餐，小便 6 片。"
+        },
+        {
+          "date": "2026-11-27",
+          "day_age": 94,
+          "milk_ml": 870,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
+          "category": "餵養",
+          "notes": "共 7 餐，小便 7 片；加 3 滴維生素、沖涼。"
+        },
+        {
+          "date": "2026-11-28",
+          "day_age": 95,
+          "milk_ml": 740,
+          "stool": "1 次（17:50 兩件小硬粒大便）",
+          "stool_count": 1,
+          "stool_texture": "hard",
+          "category": "體重與消化",
+          "notes": "共 5 餐，小便 4 片（+1 大）；體重 6.2 kg（連衣）；加 3 滴益生菌。"
+        },
+        {
           "date": "2026-11-29",
           "day_age": 96,
-          "milk_ml": 850,
-          "stool": "生理性攢肚（排氣順暢）",
+          "milk_ml": 720,
+          "stool": "無（原記：生理性攢肚，排氣順暢）",
+          "stool_count": 0,
+          "stool_texture": "none",
           "category": "體重與消化",
-          "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。"
+          "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。紙本實測共 5 餐 720 mL，小便 5 片。"
+        },
+        {
+          "date": "2026-11-30",
+          "day_age": 97,
+          "milk_ml": 780,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
+          "category": "餵養",
+          "notes": "共 5 餐，小便 4 片（末餐漏填）；加 2 滴維生素 D、3 滴益生菌、沖涼。"
         },
         {
           "date": "2026-12-01",
           "day_age": 98,
+          "milk_ml": 860,
+          "stool": "2 次（11:20 一粒硬便；17:30 兩粒硬便）",
+          "stool_count": 2,
+          "stool_texture": "hard",
+          "category": "發育與消化",
+          "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。紙本實測共 6 餐 860 mL，小便 5 片（+1 大）；3 滴益生菌、沖涼。"
+        },
+        {
+          "date": "2026-12-02",
+          "day_age": 99,
+          "milk_ml": 810,
+          "stool": "1 次（21:00 一小小粒大便）",
+          "stool_count": 1,
+          "stool_texture": "hard",
+          "category": "餵養與消化",
+          "notes": "共 5 餐，小便 5 片；3 滴益生菌、沖涼。"
+        },
+        {
+          "date": "2026-12-03",
+          "day_age": 100,
           "milk_ml": 850,
-          "stool": "攢肚期正常",
-          "category": "發育",
-          "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。"
+          "stool": "1 次（12:00 約 3 cm 長大便）",
+          "stool_count": 1,
+          "stool_texture": "formed",
+          "category": "餵養與消化",
+          "notes": "共 6 餐，小便 5 片（+1 大）；3 滴益生菌。"
+        },
+        {
+          "date": "2026-12-04",
+          "day_age": 101,
+          "milk_ml": 840,
+          "stool": "1 次（18:30 約 4 cm 長軟便）",
+          "stool_count": 1,
+          "stool_texture": "soft",
+          "category": "餵養與消化",
+          "notes": "共 7 餐，小便 7 片；3 滴益生菌、沖涼。"
         },
         {
           "date": "2026-12-05",
           "day_age": 102,
-          "milk_ml": 850,
-          "stool": "量少偏硬（輕度功能性便秘傾向）",
+          "milk_ml": 810,
+          "stool": "無（輕度功能性便秘傾向）",
+          "stool_count": 0,
+          "stool_texture": "none",
           "category": "體重與消化",
-          "notes": "新家用磅連衣（無背心）6.25 kg，推算淨重 6.05 kg（6.00–6.10 kg）；因大便量少、數日一次且質地偏硬，評估由「攢肚」修正為「輕度功能性便秘傾向」，啟動居家排查。"
+          "notes": "新家用磅連衣（無背心）6.25 kg，推算淨重 6.05 kg（6.00–6.10 kg）；因大便量少、數日一次且質地偏硬，評估由「攢肚」修正為「輕度功能性便秘傾向」，啟動居家排查。紙本實測共 5 餐 810 mL，小便 5 片；3 滴益生菌、沖涼。"
         },
         {
           "date": "2026-12-06",
           "day_age": 103,
-          "milk_ml": null,
-          "stool": "觀察中",
+          "milk_ml": 780,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
           "category": "里程碑",
-          "notes": "順利舉行百日宴（D103）！"
+          "notes": "順利舉行百日宴（D103）！紙本實測共 7 餐 780 mL，小便 7 片；益生菌、沖涼。"
+        },
+        {
+          "date": "2026-12-07",
+          "day_age": 104,
+          "milk_ml": 660,
+          "stool": "1 次（18:15 一小粒大便）",
+          "stool_count": 1,
+          "stool_texture": "hard",
+          "category": "兒科評估",
+          "notes": "D104 報告將排便由攢肚修正為輕至中度功能性便秘傾向；排查 45°C 先水後平匙比例、總奶量 725–910 mL 及重濕片 ≥5–6 片/日；嚴禁自行用開塞露、棉花棒刺激肛門或餵蜂蜜／果汁。紙本實測共 4 餐 660 mL，小便 4 片；百日宴翌日補眠餐距拉長。"
         },
         {
           "date": "2026-12-08",
           "day_age": 105,
-          "milk_ml": 850,
-          "stool": "輕度功能性便秘傾向（觀察中）",
+          "milk_ml": 830,
+          "stool": "3 次（07:00 大便→10:30 正常量多軟→21:30 多、黃、軟；明顯好轉）",
+          "stool_count": 3,
+          "stool_texture": "soft",
           "category": "體重與消化",
-          "notes": "新家用磅（有衫褲無背心）6.20 kg，推算淨重 6.00 kg（5.95–6.05 kg）；較 12/05 低 50 g 屬單次波動；待本週補錄傍晚沖涼前純裸重基準。"
+          "notes": "新家用磅（有衫褲無背心）6.20 kg，推算淨重 6.00 kg（5.95–6.05 kg）；較 12/05 低 50 g 屬單次波動；待本週補錄傍晚沖涼前純裸重基準。紙本實測共 6 餐 830 mL，小便 5 片（+1 大）。"
+        },
+        {
+          "date": "2026-12-09",
+          "day_age": 106,
+          "milk_ml": 840,
+          "stool": "1 次（22:00 軟、量多；持續好轉）",
+          "stool_count": 1,
+          "stool_texture": "soft",
+          "category": "體重與消化",
+          "notes": "共 6 餐（140+160+160+100+140+140 mL），小便 5 片（+1 大）；身長 62.0 cm（推算量床 60.3 cm）；3 滴益生菌、沖涼。"
+        },
+        {
+          "date": "2026-12-10",
+          "day_age": 107,
+          "milk_ml": 810,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
+          "category": "日常紀錄",
+          "notes": "三滴益生菌、沖涼"
         }
       ],
       "summary": {
@@ -2781,7 +3241,7 @@
           900
         ],
         "wet_diaper_minimum_per_day": "5–6 片/日",
-        "digestion_status": "輕度功能性便秘傾向（排查沖奶水粉比例、水分及腹部按摩觀察中）",
+        "digestion_status": "輕度功能性便秘傾向明顯好轉（12/08–12/09 連續兩日順暢排出多、黃、軟大便，持續追蹤至 12/14 D111）",
         "yuegege_29d_naked_stats": {
           "start_date": "2026-09-01",
           "end_date": "2026-09-29",
@@ -2920,8 +3380,10 @@
     let cloudMode = false;
     let remoteSha = null;
     let growthChart = null;
+    let dailyMilkChart = null;
     let currentChartMetric = 'weight';
     let currentChartRange = 'current';
+    let currentMilkRange = '14';
     let currentChecklistFilter = 'all';
     let currentTableFilter = 'all';
 
@@ -3512,6 +3974,473 @@
     }
 
     // =========================================================================
+    // 6B. DAILY MILK INTAKE VISUALIZATION (Chart.js Bar + Dynamic Target Band)
+    // =========================================================================
+    function wrapTooltipLine(prefix, text, maxChars = 26) {
+      const full = `${prefix}${text}`;
+      if (full.length <= maxChars) return [full];
+      const lines = [];
+      let remaining = full;
+      while (remaining.length > maxChars) {
+        lines.push(remaining.slice(0, maxChars));
+        remaining = '　' + remaining.slice(maxChars);
+      }
+      if (remaining.trim()) lines.push(remaining);
+      return lines;
+    }
+
+    function buildDailyMilkSeries() {
+      const netMeasurements = (Array.isArray(state.measurements) ? state.measurements : [])
+        .filter(m => m && m.date && m.estimated_net_weight_kg != null && Number.isFinite(Number(m.estimated_net_weight_kg)) && !m.exclude_from_trend)
+        .map(m => ({
+          date: m.date,
+          day_age: m.day_age,
+          estimated_net_weight_kg: Number(m.estimated_net_weight_kg)
+        }))
+        .sort((a, b) => a.date.localeCompare(b.date) || (a.day_age || 0) - (b.day_age || 0));
+
+      const findNearestNetWeight = (dateStr) => {
+        let matched = null;
+        for (let i = 0; i < netMeasurements.length; i++) {
+          if (netMeasurements[i].date <= dateStr) {
+            matched = netMeasurements[i];
+          } else {
+            break;
+          }
+        }
+        return matched;
+      };
+
+      const milkLogs = (Array.isArray(state.daily_logs) ? state.daily_logs : [])
+        .filter(l => l && l.date && l.milk_ml != null && Number.isFinite(Number(l.milk_ml)))
+        .map(l => ({ ...l, milk_ml: Number(l.milk_ml) }))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      return milkLogs.map((log, idx) => {
+        const matchedW = findNearestNetWeight(log.date);
+        const netWeightKg = matchedW ? matchedW.estimated_net_weight_kg : null;
+        const mlPerKg = netWeightKg && netWeightKg > 0 ? log.milk_ml / netWeightKg : null;
+
+        const prev7 = milkLogs.slice(Math.max(0, idx - 7), idx);
+        const avg7d = prev7.length > 0
+          ? prev7.reduce((sum, item) => sum + item.milk_ml, 0) / prev7.length
+          : null;
+        const isSharpDrop = avg7d != null && avg7d > 0 && log.milk_ml < avg7d * 0.70;
+        const dropPct = (avg7d != null && avg7d > 0) ? ((avg7d - log.milk_ml) / avg7d) * 100 : null;
+
+        let level = 'neutral';
+        let statusLabel = '缺淨重基準';
+        let color = '#94a3b8';
+        let hoverColor = '#64748b';
+        let icon = '⚪';
+
+        if (mlPerKg == null) {
+          if (isSharpDrop) {
+            level = 'red';
+            statusLabel = '紅色警戒（急跌 >30%）';
+            color = '#ef4444';
+            hoverColor = '#dc2626';
+            icon = '🔴';
+          }
+        } else if (mlPerKg < 100 || mlPerKg > 170 || isSharpDrop) {
+          level = 'red';
+          color = '#ef4444';
+          hoverColor = '#dc2626';
+          icon = '🔴';
+          if (isSharpDrop && mlPerKg < 100) {
+            statusLabel = '紅色警戒（偏低且急跌 >30%）';
+          } else if (isSharpDrop) {
+            statusLabel = '紅色警戒（急跌 >30%）';
+          } else if (mlPerKg < 100) {
+            statusLabel = '紅色警戒（偏低）';
+          } else {
+            statusLabel = '紅色警戒（偏高）';
+          }
+        } else if (mlPerKg >= 120 && mlPerKg <= 150) {
+          level = 'green';
+          statusLabel = '理想達標';
+          color = '#22c55e';
+          hoverColor = '#16a34a';
+          icon = '🟢';
+        } else {
+          level = 'yellow';
+          color = '#eab308';
+          hoverColor = '#ca8a04';
+          icon = '🟡';
+          statusLabel = mlPerKg < 120 ? '輕微偏低（觀察）' : '輕微偏高（觀察）';
+        }
+
+        const dayAge = log.day_age != null ? log.day_age : calcDayAge(state.profile.birth_date, log.date);
+        const bandMinExact = netWeightKg ? netWeightKg * 120 : null;
+        const bandMaxExact = netWeightKg ? netWeightKg * 150 : null;
+
+        return {
+          date: log.date,
+          dayAge,
+          milkMl: log.milk_ml,
+          netWeightKg,
+          weightDate: matchedW ? matchedW.date : null,
+          mlPerKg,
+          avg7d,
+          isSharpDrop,
+          dropPct,
+          level,
+          statusLabel,
+          color,
+          hoverColor,
+          icon,
+          bandMin: bandMinExact != null ? Math.round(bandMinExact) : null,
+          bandMax: bandMaxExact != null ? Math.round(bandMaxExact) : null,
+          bandMinExact,
+          bandMaxExact,
+          stool: log.stool || '',
+          notes: log.notes || ''
+        };
+      });
+    }
+
+    const milkTargetBandPlugin = {
+      id: 'milkTargetBand',
+      beforeDatasetsDraw(chart, _args, pluginOptions) {
+        const series = pluginOptions?.series;
+        if (!Array.isArray(series) || !series.length) return;
+        const { ctx, chartArea, scales: { x, y } } = chart;
+        if (!chartArea || !x || !y) return;
+
+        const n = series.length;
+        const centers = series.map((_, i) => x.getPixelForValue(i));
+        const getSlotBounds = (i) => {
+          if (n === 1) return [chartArea.left, chartArea.right];
+          const left = i === 0 ? chartArea.left : (centers[i - 1] + centers[i]) / 2;
+          const right = i === n - 1 ? chartArea.right : (centers[i] + centers[i + 1]) / 2;
+          return [Math.max(chartArea.left, left), Math.min(chartArea.right, right)];
+        };
+
+        // Group contiguous entries with valid target bands
+        const runs = [];
+        let curRun = [];
+        series.forEach((item, i) => {
+          if (item.bandMinExact != null && item.bandMaxExact != null) {
+            const [left, right] = getSlotBounds(i);
+            curRun.push({
+              left,
+              right,
+              yTop: y.getPixelForValue(item.bandMaxExact),
+              yBot: y.getPixelForValue(item.bandMinExact)
+            });
+          } else if (curRun.length) {
+            runs.push(curRun);
+            curRun = [];
+          }
+        });
+        if (curRun.length) runs.push(curRun);
+        if (!runs.length) return;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(chartArea.left, chartArea.top, chartArea.right - chartArea.left, chartArea.bottom - chartArea.top);
+        ctx.clip();
+
+        runs.forEach(run => {
+          // Fill continuous stepped polygon
+          ctx.beginPath();
+          ctx.moveTo(run[0].left, run[0].yTop);
+          for (let i = 0; i < run.length; i++) {
+            ctx.lineTo(run[i].left, run[i].yTop);
+            ctx.lineTo(run[i].right, run[i].yTop);
+          }
+          for (let i = run.length - 1; i >= 0; i--) {
+            ctx.lineTo(run[i].right, run[i].yBot);
+            ctx.lineTo(run[i].left, run[i].yBot);
+          }
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(34, 197, 94, 0.14)';
+          ctx.fill();
+
+          // Dashed upper (150 mL/kg) and lower (120 mL/kg) stepped borders
+          ctx.strokeStyle = 'rgba(22, 163, 74, 0.55)';
+          ctx.lineWidth = 1.25;
+          ctx.setLineDash([5, 4]);
+
+          ctx.beginPath();
+          ctx.moveTo(run[0].left, run[0].yTop);
+          for (let i = 0; i < run.length; i++) {
+            ctx.lineTo(run[i].left, run[i].yTop);
+            ctx.lineTo(run[i].right, run[i].yTop);
+          }
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(run[0].left, run[0].yBot);
+          for (let i = 0; i < run.length; i++) {
+            ctx.lineTo(run[i].left, run[i].yBot);
+            ctx.lineTo(run[i].right, run[i].yBot);
+          }
+          ctx.stroke();
+        });
+
+        ctx.restore();
+      },
+      afterDatasetsDraw(chart, _args, pluginOptions) {
+        const series = pluginOptions?.series;
+        if (!Array.isArray(series) || !series.length) return;
+        const { ctx, chartArea, scales: { y } } = chart;
+        if (!chartArea || !y) return;
+
+        let lastValid = null;
+        for (let i = series.length - 1; i >= 0; i--) {
+          if (series[i].bandMinExact != null && series[i].bandMaxExact != null) {
+            lastValid = series[i];
+            break;
+          }
+        }
+        if (!lastValid) return;
+
+        const yTop = y.getPixelForValue(lastValid.bandMaxExact);
+        const yBot = y.getPixelForValue(lastValid.bandMinExact);
+
+        const drawPillTag = (text, yPos, alignAbove) => {
+          ctx.font = '700 10px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+          const textW = ctx.measureText(text).width;
+          const padX = 5;
+          const boxW = textW + padX * 2;
+          const boxH = 16;
+          const x = chartArea.right - boxW - 4;
+          const rawY = alignAbove ? yPos - boxH - 2 : yPos + 2;
+          const boxY = Math.max(chartArea.top + 2, Math.min(chartArea.bottom - boxH - 2, rawY));
+
+          ctx.fillStyle = 'rgba(240, 253, 244, 0.92)';
+          ctx.strokeStyle = 'rgba(22, 163, 74, 0.55)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(x, boxY, boxW, boxH, 4) : ctx.rect(x, boxY, boxW, boxH);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#15803d';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, x + padX, boxY + boxH / 2 + 0.5);
+        };
+
+        ctx.save();
+        drawPillTag('150 mL/kg', yTop, true);
+        drawPillTag('120 mL/kg', yBot, false);
+        ctx.restore();
+      }
+    };
+
+    function renderDailyMilkChart() {
+      const wrapEl = document.getElementById('milkChartWrap');
+      const latestCard = document.getElementById('milkKpiLatestCard');
+      const latestBadge = document.getElementById('milkKpiLatestBadge');
+      const latestVal = document.getElementById('milkKpiLatestVal');
+      const latestSub = document.getElementById('milkKpiLatestSub');
+      const targetVal = document.getElementById('milkKpiTargetVal');
+      const targetSub = document.getElementById('milkKpiTargetSub');
+      const avgCard = document.getElementById('milkKpiAvgCard');
+      const passBadge = document.getElementById('milkKpiPassBadge');
+      const avgVal = document.getElementById('milkKpiAvgVal');
+      const avgSub = document.getElementById('milkKpiAvgSub');
+      const solidsBadge = document.getElementById('milkSolidsBadge');
+
+      if (!wrapEl) return;
+
+      const allSeries = buildDailyMilkSeries();
+      const todayYMD = formatYMD(new Date());
+      const latestLogDate = allSeries.length ? allSeries[allSeries.length - 1].date : '';
+      const isSolidsStage = todayYMD >= '2027-02-26' || (latestLogDate && latestLogDate >= '2027-02-26');
+      if (solidsBadge) solidsBadge.classList.toggle('visible', Boolean(isSolidsStage));
+
+      // KPI 2: Target range from latest estimated net weight
+      const latestNetW = getLatestNetWeightRecord();
+      if (latestNetW) {
+        const tLo = Math.round(latestNetW.estimated_net_weight_kg * 120);
+        const tHi = Math.round(latestNetW.estimated_net_weight_kg * 150);
+        targetVal.textContent = `${tLo} – ${tHi} mL/日`;
+        targetSub.textContent = `依最新推算淨重 ${latestNetW.estimated_net_weight_kg.toFixed(2)} kg（${latestNetW.date}・D${latestNetW.day_age}）`;
+      } else {
+        targetVal.textContent = '—';
+        targetSub.textContent = '暫無有效推算淨重紀錄';
+      }
+
+      if (!allSeries.length) {
+        if (dailyMilkChart) {
+          dailyMilkChart.destroy();
+          dailyMilkChart = null;
+        }
+        latestCard.className = 'milk-kpi-card';
+        latestBadge.className = 'milk-status-pill neutral';
+        latestBadge.textContent = '尚無數據';
+        latestVal.textContent = '—';
+        latestSub.textContent = '請透過下方表單新增每日奶量紀錄';
+        avgCard.className = 'milk-kpi-card';
+        passBadge.className = 'milk-status-pill neutral';
+        passBadge.textContent = '—';
+        avgVal.textContent = '—';
+        avgSub.textContent = '尚無有效奶量紀錄';
+        wrapEl.innerHTML = '<div style="padding:48px 16px;text-align:center;color:var(--text-muted);font-size:0.86rem;">暫未有每日奶量紀錄，請先使用下方「快速新增成長與日常紀錄」填寫當日總奶量。</div>';
+        return;
+      }
+
+      // KPI 1: Latest day milk intake
+      const latest = allSeries[allSeries.length - 1];
+      latestCard.className = `milk-kpi-card${latest.level !== 'neutral' ? ' status-' + latest.level : ''}`;
+      latestBadge.className = `milk-status-pill ${latest.level}`;
+      latestBadge.textContent = `${latest.icon} ${latest.statusLabel}`;
+      latestVal.textContent = `${latest.milkMl} mL`;
+      const perKgText = latest.mlPerKg != null ? `${latest.mlPerKg.toFixed(1)} mL/kg` : '缺淨重基準';
+      const weightRefText = latest.netWeightKg != null ? `・淨重 ${latest.netWeightKg.toFixed(2)} kg` : '';
+      const dropRefText = latest.isSharpDrop && latest.avg7d != null
+        ? `｜較近 7 日均值（${Math.round(latest.avg7d)} mL）跌 ${latest.dropPct.toFixed(0)}%`
+        : '';
+      latestSub.textContent = `${perKgText}（${latest.date}・D${latest.dayAge}${weightRefText}）${dropRefText}`;
+
+      // KPI 3: Last 7 days average & green pass days
+      const recent7 = allSeries.slice(-7);
+      const avgMl = Math.round(recent7.reduce((sum, x) => sum + x.milkMl, 0) / recent7.length);
+      const greenDays = recent7.filter(x => x.level === 'green').length;
+      const validRecentPerKg = recent7.filter(x => x.mlPerKg != null);
+      const avgPerKg = validRecentPerKg.length
+        ? validRecentPerKg.reduce((sum, x) => sum + x.mlPerKg, 0) / validRecentPerKg.length
+        : null;
+      const passRatio = greenDays / recent7.length;
+      const passLevel = passRatio >= 0.7 ? 'green' : (passRatio >= 0.4 ? 'yellow' : 'red');
+      avgCard.className = `milk-kpi-card status-${passLevel}`;
+      passBadge.className = `milk-status-pill ${passLevel}`;
+      passBadge.textContent = `綠燈達標 ${greenDays} / ${recent7.length} 日`;
+      avgVal.textContent = `${avgMl} mL/日`;
+      avgSub.textContent = `近 ${recent7.length} 筆有效紀錄${avgPerKg != null ? `｜日均 ${avgPerKg.toFixed(1)} mL/kg` : ''}`;
+
+      // Ensure canvas exists (in case previously replaced with empty/fallback message)
+      let canvas = document.getElementById('dailyMilkChart');
+      if (!canvas) {
+        wrapEl.innerHTML = '<canvas id="dailyMilkChart"></canvas>';
+        canvas = document.getElementById('dailyMilkChart');
+      }
+
+      if (typeof Chart === 'undefined') {
+        wrapEl.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-muted);">⚠️ 無法載入 Chart.js CDN（請確認網絡連線後重新整理頁面）。上方 KPI 數據仍可正常檢視。</div>';
+        return;
+      }
+
+      const displaySeries = currentMilkRange === '14'
+        ? allSeries.slice(-14)
+        : currentMilkRange === '30'
+          ? allSeries.slice(-30)
+          : allSeries;
+
+      const maxMilk = Math.max(...displaySeries.map(d => d.milkMl), 0);
+      const maxBand = Math.max(...displaySeries.map(d => d.bandMaxExact || 0), 0);
+      const yMax = Math.ceil((Math.max(maxMilk, maxBand) + 60) / 100) * 100;
+
+      if (dailyMilkChart) {
+        dailyMilkChart.destroy();
+        dailyMilkChart = null;
+      }
+
+      dailyMilkChart = new Chart(canvas, {
+        type: 'bar',
+        plugins: [milkTargetBandPlugin],
+        data: {
+          labels: displaySeries.map(d => d.date.slice(5).replace('-', '/')),
+          datasets: [
+            {
+              label: '每日總奶量 (mL)',
+              data: displaySeries.map(d => d.milkMl),
+              backgroundColor: displaySeries.map(d => d.color),
+              hoverBackgroundColor: displaySeries.map(d => d.hoverColor),
+              borderColor: displaySeries.map(d => d.hoverColor),
+              borderWidth: 1,
+              borderRadius: 6,
+              borderSkipped: false,
+              maxBarThickness: 34,
+              barPercentage: 0.72,
+              categoryPercentage: 0.82
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: '#5a6d64',
+                font: { size: 11, weight: '500' },
+                maxRotation: 45,
+                minRotation: 0,
+                autoSkip: true,
+                maxTicksLimit: displaySeries.length > 20 ? 12 : 16
+              }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: yMax,
+              title: {
+                display: true,
+                text: '每日總奶量（mL）',
+                color: '#5a6d64',
+                font: { weight: '600', size: 12 }
+              },
+              grid: { color: '#eef2ed' },
+              ticks: {
+                color: '#5a6d64',
+                stepSize: 100,
+                callback: v => `${v}`
+              }
+            }
+          },
+          plugins: {
+            milkTargetBand: { series: displaySeries },
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(26, 41, 35, 0.95)',
+              titleFont: { size: 13, weight: '700' },
+              bodyFont: { size: 12 },
+              padding: 12,
+              displayColors: false,
+              callbacks: {
+                title: (items) => {
+                  const item = displaySeries[items[0]?.dataIndex];
+                  return item ? `${item.date}（D${item.dayAge}）` : '';
+                },
+                label: (ctx) => {
+                  const item = displaySeries[ctx.dataIndex];
+                  if (!item) return '';
+                  const lines = [
+                    `總奶量：${item.milkMl} mL`,
+                    item.netWeightKg != null
+                      ? `對應推算淨重：${item.netWeightKg.toFixed(2)} kg（${item.weightDate} 基準）`
+                      : '對應推算淨重：暫無紀錄',
+                    item.mlPerKg != null
+                      ? `每公斤奶量：${item.mlPerKg.toFixed(1)} mL/kg（目標 ${item.bandMin}–${item.bandMax} mL）`
+                      : '每公斤奶量：—',
+                    `狀態：${item.icon} ${item.statusLabel}`
+                  ];
+                  if (item.isSharpDrop && item.avg7d != null) {
+                    lines.push(`⚠️ 較前 7 筆均值（${Math.round(item.avg7d)} mL）急跌 ${item.dropPct.toFixed(0)}%`);
+                  }
+                  if (item.stool) {
+                    lines.push(...wrapTooltipLine('便便：', item.stool, 26));
+                  } else {
+                    lines.push('便便：未記錄');
+                  }
+                  if (item.notes) {
+                    lines.push(...wrapTooltipLine('備註：', item.notes, 26));
+                  }
+                  return lines;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
     // 7. MILK & FORMULA INVENTORY CALCULATOR
     // =========================================================================
     function syncCalculatorInputsFromState() {
@@ -4047,6 +4976,7 @@
     function renderAll() {
       renderKPIs();
       renderChart();
+      renderDailyMilkChart();
       updateCalculator();
       renderStoolTrend();
       renderChecklist();
@@ -4118,6 +5048,16 @@
         });
       });
       document.getElementById('toggleWhoBand').addEventListener('change', renderChart);
+
+      // Daily Milk Intake Range Controls
+      document.querySelectorAll('#milkRangeTabs .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#milkRangeTabs .tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentMilkRange = btn.dataset.mrange;
+          renderDailyMilkChart();
+        });
+      });
 
       // Calculator inputs
       ['calcNetWeight', 'calcDailyMilk', 'calcFeeds', 'calcStockTins'].forEach(id => {
