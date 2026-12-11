@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "project": "Chloe Growth Hub（駱清嵐成長檔案）",
     "created_at": "2026-12-06",
-    "last_updated": "2026-12-10",
+    "last_updated": "2026-12-12",
     "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
   },
   "profile": {
@@ -1269,7 +1269,7 @@
       "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
     },
     "daily_intake": {
-      "latest_total_ml": 810,
+      "latest_total_ml": 840,
       "schedule_description": "近 21 日實測日均 796 mL（12/09 為 840 mL，共 6 餐）",
       "feeds_per_day": 6,
       "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
@@ -1883,6 +1883,16 @@
       "stool_texture": "none",
       "category": "日常紀錄",
       "notes": "三滴益生菌、沖涼"
+    },
+    {
+      "date": "2026-12-11",
+      "day_age": 108,
+      "milk_ml": 840,
+      "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
+      "category": "日常紀錄",
+      "notes": "共 6 餐（180+80+180+100+150+150 mL），小便 6 片；三滴益生菌、沖涼。"
     }
   ],
   "summary": {
