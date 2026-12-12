@@ -652,7 +652,7 @@
     .milk-solids-badge.visible { display: inline-flex; }
     .milk-kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -732,7 +732,7 @@
     }
     .milk-chart-wrap {
       position: relative;
-      height: 320px;
+      height: 350px;
       width: 100%;
     }
     .milk-legend {
@@ -799,6 +799,18 @@
       color: #1b6e42;
     }
     .stool-stat-badge.good strong { color: #125230; }
+    .stool-stat-badge.warn {
+      background: #fefce8;
+      border-color: #facc15;
+      color: #854d0e;
+    }
+    .stool-stat-badge.warn strong { color: #713f12; }
+    .stool-stat-badge.alert {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .stool-stat-badge.alert strong { color: #991b1b; }
     .stool-timeline {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -837,7 +849,109 @@
     .stool-formed { background: #e6f4fb; border-color: #6eb5de; color: #1c5f8a; }
     .stool-hard   { background: #fff0e6; border-color: #e58b52; color: #a84414; }
     .stool-watery { background: #fef8e0; border-color: #e3c14b; color: #8a6808; }
-    .stool-none   { background: #f2f4f3; border-color: #dce1de; color: #7d8a83; }
+    .stool-none     { background: #f2f4f3; border-color: #dce1de; color: #7d8a83; }
+    .stool-unlogged { background: #fafbfa; border-color: #d6ddd9; border-style: dashed; color: #9ba7a0; }
+
+    /* Per-Feed Quick Tap Logger & Daily Care Toggles */
+    .feed-tap-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feed-tap-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .feed-chip-btn {
+      border: 1px solid #c3d8cd;
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .feed-chip-btn:hover { background: var(--primary-light); border-color: var(--primary); }
+    .feed-chip-btn:active { transform: scale(0.95); }
+    .feed-chip-btn.muted {
+      color: var(--text-muted);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+    .feed-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      min-height: 24px;
+    }
+    .feed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #b7d9cb;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+    .care-toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .care-toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fcfdfc;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+    .care-toggle-chip input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .care-toggle-chip:has(input:checked) {
+      background: var(--primary-light);
+      border-color: #9ecbb9;
+      color: var(--primary-dark);
+    }
+    .chart-empty-banner {
+      display: none;
+      margin-bottom: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--info-light);
+      border: 1px solid #c3dcf1;
+      color: var(--info);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .chart-empty-banner.visible { display: block; }
     .stool-legend {
       display: flex;
       flex-wrap: wrap;
@@ -868,6 +982,7 @@
 
     @media (max-width: 1080px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .milk-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tools-grid, .bottom-grid { grid-template-columns: 1fr; }
       .checklist { grid-template-columns: 1fr; }
     }
@@ -1326,7 +1441,7 @@
           <div class="brand-sub">
             <span>DOB: 2026-08-26（香港中文大學醫院・女嬰）</span>
             <span class="pill-light" id="dataSourcePill">基準檔案已載入</span>
-            <span class="pill-light" id="lastUpdatedPill">更新：2026-12-08</span>
+            <span class="pill-light" id="lastUpdatedPill">更新：2026-12-13</span>
             <span class="pill-light" id="digestionStatusPill" style="background:rgba(217,119,66,0.32);border:1px solid rgba(255,255,255,0.35);">消化：功能性便秘觀察中</span>
           </div>
         </div>
@@ -1383,11 +1498,17 @@
       <div class="card kpi-card">
         <div>
           <div class="kpi-label">
-            <span>最新身長（拉尺 vs 量床推算）</span>
-            <span class="badge badge-blue" id="kpiHeightDay">—</span>
+            <span>最新身長 &amp; WLZ 體態</span>
+            <span style="display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+              <span class="badge badge-green" id="kpiHeightWhoBadge">—</span>
+              <span class="badge badge-blue" id="kpiHeightDay">—</span>
+            </span>
           </div>
           <div class="kpi-value" id="kpiHeightMain">—</div>
           <div class="kpi-sub" id="kpiHeightDetail">—</div>
+        </div>
+        <div class="kpi-highlight" id="kpiWlzBox">
+          📐 <strong>WLZ 身長別體重</strong>：計算中…
         </div>
       </div>
 
@@ -1413,25 +1534,29 @@
           <div class="tabs" id="chartMetricTabs">
             <button class="tab-btn active" data-metric="weight">體重曲線 (kg)</button>
             <button class="tab-btn" data-metric="height">身長紀錄 (cm)</button>
+            <button class="tab-btn" data-metric="head">頭圍曲線 (cm)</button>
+            <button class="tab-btn" data-metric="wlz">WLZ 身長別體重</button>
+            <button class="tab-btn" data-metric="velocity">增重速度 (g/日)</button>
           </div>
           <div class="tabs" id="chartRangeTabs">
             <button class="tab-btn active" data-range="current">目前紀錄</button>
             <button class="tab-btn" data-range="6m">展望 6M</button>
             <button class="tab-btn" data-range="12m">展望 1 歲</button>
           </div>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-muted);cursor:pointer;">
+          <label id="toggleWhoBandWrap" style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-muted);cursor:pointer;">
             <input type="checkbox" id="toggleWhoBand" checked style="accent-color:var(--primary);" />
             顯示 WHO P15–P85
           </label>
         </div>
       </div>
+      <div class="chart-empty-banner" id="chartEmptyBanner"></div>
       <div class="chart-wrap">
         <canvas id="growthChart"></canvas>
       </div>
-      <div class="chart-note">
+      <div class="chart-note" id="chartNote">
         <span>◆ <strong>深綠菱形</strong>：官方純裸重錨點（醫院 D1/D2/D6、健康院 A/B、新家用磅裸重 D52）</span>
         <span>● <strong>純裸重主實線</strong>：串連所有純裸重紀錄（醫院＋月格格 29 日＋健康院＋家用裸重）</span>
-        <span>○ <strong>橙色空心圓＋虛線</strong>：連衣／非純裸重實測（懸停顯示實測毛重與推算淨重）</span>
+        <span>○ <strong>橙色空心圓＋誤差線</strong>：連衣推算淨重（繪製淨重與推算上下限，懸停同時顯示實測毛重）</span>
         <span>✕ <strong>灰色標記</strong>：D47 舊家用磅（存正偏差僅參考）</span>
       </div>
     </section>
@@ -1473,11 +1598,20 @@
 
         <div class="milk-kpi-card" id="milkKpiAvgCard">
           <div class="milk-kpi-head">
-            <span>近 7 日平均奶量與達標天數</span>
+            <span>近 7 日平均奶量與達標</span>
             <span class="milk-status-pill neutral" id="milkKpiPassBadge">—</span>
           </div>
           <div class="milk-kpi-val" id="milkKpiAvgVal">—</div>
           <div class="milk-kpi-sub" id="milkKpiAvgSub">載入中…</div>
+        </div>
+
+        <div class="milk-kpi-card" id="milkKpiWetCard">
+          <div class="milk-kpi-head">
+            <span>重濕尿片（≥5–6 片/日）</span>
+            <span class="milk-status-pill neutral" id="milkKpiWetBadge">—</span>
+          </div>
+          <div class="milk-kpi-val" id="milkKpiWetVal">—</div>
+          <div class="milk-kpi-sub" id="milkKpiWetSub">載入中…</div>
         </div>
       </div>
 
@@ -1495,6 +1629,7 @@
         <span class="milk-legend-item"><span class="milk-swatch" style="background:#eab308;"></span>黃燈：100–120 或 150–170 mL/kg（輕微偏低／偏高觀察）</span>
         <span class="milk-legend-item"><span class="milk-swatch" style="background:#ef4444;"></span>紅燈：&lt;100、&gt;170 mL/kg，或較近 7 日均值急跌 &gt;30%（警戒）</span>
         <span class="milk-legend-item"><span class="milk-swatch band"></span>淡綠區間帶：依對應推算淨重動態計算 120–150 mL/kg</span>
+        <span class="milk-legend-item">💩 <strong>柱頂圓點</strong>：當日便便質地（綠軟／藍成形／橙硬／黃稀／灰無）｜💧 <strong>數字</strong>：當日重濕尿片數（&lt;5 片紅字警示）</span>
       </div>
 
       <div class="milk-footnote">
@@ -1538,7 +1673,7 @@
           <div class="calc-box">
             <div class="label">每餐平均奶量</div>
             <div class="val" id="resPerFeed">—</div>
-            <div class="hint">現況參考：150 mL × 5 ＋ 100 mL × 1</div>
+            <div class="hint" id="resPerFeedHint">依最新每日日誌動態計算</div>
           </div>
           <div class="calc-box">
             <div class="label">HiPP 800g 每罐預計消耗</div>
@@ -1608,8 +1743,32 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="addMilk">當日總奶量（mL，選填）</label>
-              <input type="number" step="10" min="0" max="1500" id="addMilk" class="input" placeholder="例如 850" />
+              <label for="addHead">頭圍（cm，選填・4M 大檢適用）</label>
+              <input type="number" step="0.1" min="30" max="55" id="addHead" class="input" placeholder="例如 40.5" />
+            </div>
+            <div class="form-group">
+              <label for="addWetDiapers">重濕尿片數（片，目標 ≥5–6）</label>
+              <input type="number" step="1" min="0" max="20" id="addWetDiapers" class="input" placeholder="例如 6" />
+            </div>
+            <div class="form-group full">
+              <label for="addMilk">當日總奶量（mL，可直接輸入或下方逐餐快點自動累加）</label>
+              <input type="number" step="10" min="0" max="1500" id="addMilk" class="input" placeholder="例如 840" />
+              <div class="feed-tap-box" style="margin-top:6px;">
+                <div class="feed-tap-btns" id="feedTapBtns">
+                  <button type="button" class="feed-chip-btn" data-ml="80">+80</button>
+                  <button type="button" class="feed-chip-btn" data-ml="100">+100</button>
+                  <button type="button" class="feed-chip-btn" data-ml="120">+120</button>
+                  <button type="button" class="feed-chip-btn" data-ml="140">+140</button>
+                  <button type="button" class="feed-chip-btn" data-ml="150">+150</button>
+                  <button type="button" class="feed-chip-btn" data-ml="160">+160</button>
+                  <button type="button" class="feed-chip-btn" data-ml="180">+180</button>
+                  <button type="button" class="feed-chip-btn muted" id="btnFeedUndo">↩ 退回</button>
+                  <button type="button" class="feed-chip-btn muted" id="btnFeedClear">清空</button>
+                </div>
+                <div class="feed-pills-row" id="feedPillsRow">
+                  <span>點擊上方餐量掣逐餐累加（會自動填入總奶量並記錄餐數）</span>
+                </div>
+              </div>
             </div>
             <div class="form-group">
               <label for="addStoolCount">排便次數（次）</label>
@@ -1624,6 +1783,14 @@
                 <option value="soft">黃軟／軟便</option>
                 <option value="watery">稀水</option>
               </select>
+            </div>
+            <div class="form-group full">
+              <label>每日護理快捷勾選</label>
+              <div class="care-toggles-row">
+                <label class="care-toggle-chip"><input type="checkbox" id="addProbiotics" /> 🦠 益生菌（3 滴）</label>
+                <label class="care-toggle-chip"><input type="checkbox" id="addVitD" /> ☀️ 維生素 D</label>
+                <label class="care-toggle-chip"><input type="checkbox" id="addBath" /> 🛁 沖涼</label>
+              </div>
             </div>
             <div class="form-group full">
               <label for="addStool">便便／消化補充備註（選填）</label>
@@ -1661,6 +1828,7 @@
         <span class="stool-legend-item"><span class="stool-dot" style="background:#fff0e6;border-color:#e58b52;"></span>硬粒（偏硬留意）</span>
         <span class="stool-legend-item"><span class="stool-dot" style="background:#fef8e0;border-color:#e3c14b;"></span>稀水（偏稀留意）</span>
         <span class="stool-legend-item"><span class="stool-dot" style="background:#f2f4f3;border-color:#dce1de;"></span>無排便</span>
+        <span class="stool-legend-item"><span class="stool-dot" style="background:#fafbfa;border:1px dashed #b9c4be;"></span>未記錄</span>
       </div>
       <div class="stool-detail-bar" id="stoolDetailBar">點擊上方任一日期色塊，可查看當日詳細排便與奶量紀錄。</div>
     </section>
@@ -1702,7 +1870,7 @@
                 <th>日期 (日齡)</th>
                 <th>實測體重</th>
                 <th>推算淨重</th>
-                <th>身長 (量床推算)</th>
+                <th>身長／頭圍</th>
                 <th>測量條件與備註</th>
               </tr>
             </thead>
@@ -1739,12 +1907,10 @@
               <li><strong>防 SIDS</strong>：仰睡並徹底清空床面；現階段維持 <strong>45° 半躺扶坐</strong>（未適合 90° 垂直坐）</li>
             </ul>
           </div>
-          <div class="ref-block redflag">
-            <h4>🚨 功能性便秘追蹤與求醫紅旗（D104 修正）</h4>
-            <ul>
-              <li><strong>最新評估（12/07）</strong>：因大便量少、數日一次且偏硬，已由攢肚修正為<strong>輕至中度功能性便秘傾向</strong>；先核查 45°C 先水後平匙、奶量 725–910 mL 及重濕片 ≥5–6 片/日</li>
-              <li><strong>安全輔助／禁忌</strong>：順時針揉腹、踩單車、飛機抱、溫水浴；<strong>嚴禁</strong>未處方通便藥／開塞露、棉花棒刺激肛門、1 歲前蜂蜜或 6M 前果汁</li>
-              <li><strong>立即求醫</strong>：面紅痛哭排羊屎硬便、大便血絲、5–7 日無軟化、發燒 ≥38°C、噴射／黃綠嘔吐、重尿片 &lt;5 片/日、腹脹硬痛或嗜睡</li>
+          <div class="ref-block redflag" id="refDigestionBlock">
+            <h4 id="refDigestionTitle">🚨 消化追蹤與求醫紅旗</h4>
+            <ul id="refDigestionList">
+              <li>載入最新消化與奶量基準中…</li>
             </ul>
           </div>
         </div>
@@ -2022,7 +2188,7 @@
         "schema_version": "1.0.0",
         "project": "Chloe Growth Hub（駱清嵐成長檔案）",
         "created_at": "2026-12-06",
-        "last_updated": "2026-12-10",
+        "last_updated": "2026-12-13",
         "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
       },
       "profile": {
@@ -3288,7 +3454,7 @@
           "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
         },
         "daily_intake": {
-          "latest_total_ml": 810,
+          "latest_total_ml": 840,
           "schedule_description": "近 21 日實測日均 796 mL（12/09 為 840 mL，共 6 餐）",
           "feeds_per_day": 6,
           "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
@@ -3479,15 +3645,6 @@
           "completed_date": null,
           "status": "pending",
           "notes": "2026-12-03/04 百日前後用新家用磅做一次純裸重錨點校準"
-        },
-        {
-          "id": "ms-d103-100day-banquet",
-          "title": "順利舉行百日宴（D103）",
-          "category": "家庭里程碑",
-          "target_date": "2026-12-06",
-          "completed_date": "2026-12-06",
-          "status": "completed",
-          "notes": "2026-12-06（D103）順利舉行百日宴"
         },
         {
           "id": "ms-d103-100days",
@@ -3691,7 +3848,12 @@
           "stool_count": 5,
           "stool_texture": "soft",
           "category": "餵養與消化",
-          "notes": "共 6 餐，小便 6 片；22:30 飲 150-30 mL。"
+          "notes": "共 6 餐，小便 6 片；22:30 飲 150-30 mL。",
+          "wet_diapers": 6,
+          "feeds_count": 6,
+          "probiotics": false,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-11-20",
@@ -3701,7 +3863,12 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "餵養",
-          "notes": "共 6 餐，小便 6 片。"
+          "notes": "共 6 餐，小便 6 片。",
+          "wet_diapers": 6,
+          "feeds_count": 6,
+          "probiotics": false,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-11-21",
@@ -3711,7 +3878,12 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "餵養",
-          "notes": "共 5 餐，小便 3 片（後兩餐漏填）；10:15 飲 150-30 mL；加益生菌 + 維 D 5 滴。"
+          "notes": "共 5 餐，小便 3 片（後兩餐漏填）；10:15 飲 150-30 mL；加益生菌 + 維 D 5 滴。",
+          "wet_diapers": 3,
+          "feeds_count": 5,
+          "probiotics": true,
+          "vitamin_d": true,
+          "bath": false
         },
         {
           "date": "2026-11-22",
@@ -3721,7 +3893,12 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "餵養",
-          "notes": "共 6 餐（含凌晨 01:15 夜奶 100 mL），小便 6 片；備註「乖」。"
+          "notes": "共 6 餐（含凌晨 01:15 夜奶 100 mL），小便 6 片；備註「乖」。",
+          "wet_diapers": 6,
+          "feeds_count": 6,
+          "probiotics": false,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-11-23",
@@ -3731,7 +3908,12 @@
           "stool_count": 2,
           "stool_texture": "hard",
           "category": "餵養與消化",
-          "notes": "共 5 餐，小便 4 片（+1 大）；加益生菌 + 維 D 5 滴。"
+          "notes": "共 5 餐，小便 4 片（+1 大）；加益生菌 + 維 D 5 滴。",
+          "wet_diapers": 4,
+          "feeds_count": 5,
+          "probiotics": true,
+          "vitamin_d": true,
+          "bath": false
         },
         {
           "date": "2026-11-24",
@@ -3741,7 +3923,12 @@
           "stool_count": 2,
           "stool_texture": "hard",
           "category": "餵養與消化",
-          "notes": "共 6 餐，小便 3 片（部分漏填）；加 5 滴益生菌 + 維 D。"
+          "notes": "共 6 餐，小便 3 片（部分漏填）；加 5 滴益生菌 + 維 D。",
+          "wet_diapers": 3,
+          "feeds_count": 6,
+          "probiotics": true,
+          "vitamin_d": true,
+          "bath": false
         },
         {
           "date": "2026-11-25",
@@ -3751,7 +3938,12 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "餵養",
-          "notes": "共 6 餐，小便 6 片。"
+          "notes": "共 6 餐，小便 6 片。",
+          "wet_diapers": 6,
+          "feeds_count": 6,
+          "probiotics": false,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-11-26",
@@ -3761,7 +3953,12 @@
           "stool_count": 1,
           "stool_texture": "hard",
           "category": "餵養與消化",
-          "notes": "共 6 餐，小便 6 片。"
+          "notes": "共 6 餐，小便 6 片。",
+          "wet_diapers": 6,
+          "feeds_count": 6,
+          "probiotics": false,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-11-27",
@@ -3771,7 +3968,12 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "餵養",
-          "notes": "共 7 餐，小便 7 片；加 3 滴維生素、沖涼。"
+          "notes": "共 7 餐，小便 7 片；加 3 滴維生素、沖涼。",
+          "wet_diapers": 7,
+          "feeds_count": 7,
+          "probiotics": false,
+          "vitamin_d": true,
+          "bath": true
         },
         {
           "date": "2026-11-28",
@@ -3781,7 +3983,12 @@
           "stool_count": 1,
           "stool_texture": "hard",
           "category": "體重與消化",
-          "notes": "共 5 餐，小便 4 片（+1 大）；體重 6.2 kg（連衣）；加 3 滴益生菌。"
+          "notes": "共 5 餐，小便 4 片（+1 大）；體重 6.2 kg（連衣）；加 3 滴益生菌。",
+          "wet_diapers": 4,
+          "feeds_count": 5,
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-11-29",
@@ -3791,7 +3998,12 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "體重與消化",
-          "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。紙本實測共 5 餐 720 mL，小便 5 片。"
+          "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。紙本實測共 5 餐 720 mL，小便 5 片。",
+          "wet_diapers": 5,
+          "feeds_count": 5,
+          "probiotics": false,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-11-30",
@@ -3801,7 +4013,12 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "餵養",
-          "notes": "共 5 餐，小便 4 片（末餐漏填）；加 2 滴維生素 D、3 滴益生菌、沖涼。"
+          "notes": "共 5 餐，小便 4 片（末餐漏填）；加 2 滴維生素 D、3 滴益生菌、沖涼。",
+          "wet_diapers": 4,
+          "feeds_count": 5,
+          "probiotics": true,
+          "vitamin_d": true,
+          "bath": true
         },
         {
           "date": "2026-12-01",
@@ -3811,7 +4028,12 @@
           "stool_count": 2,
           "stool_texture": "hard",
           "category": "發育與消化",
-          "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。紙本實測共 6 餐 860 mL，小便 5 片（+1 大）；3 滴益生菌、沖涼。"
+          "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。紙本實測共 6 餐 860 mL，小便 5 片（+1 大）；3 滴益生菌、沖涼。",
+          "wet_diapers": 5,
+          "feeds_count": 6,
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": true
         },
         {
           "date": "2026-12-02",
@@ -3821,7 +4043,12 @@
           "stool_count": 1,
           "stool_texture": "hard",
           "category": "餵養與消化",
-          "notes": "共 5 餐，小便 5 片；3 滴益生菌、沖涼。"
+          "notes": "共 5 餐，小便 5 片；3 滴益生菌、沖涼。",
+          "wet_diapers": 5,
+          "feeds_count": 5,
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": true
         },
         {
           "date": "2026-12-03",
@@ -3831,7 +4058,12 @@
           "stool_count": 1,
           "stool_texture": "formed",
           "category": "餵養與消化",
-          "notes": "共 6 餐，小便 5 片（+1 大）；3 滴益生菌。"
+          "notes": "共 6 餐，小便 5 片（+1 大）；3 滴益生菌。",
+          "wet_diapers": 5,
+          "feeds_count": 6,
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-12-04",
@@ -3841,7 +4073,12 @@
           "stool_count": 1,
           "stool_texture": "soft",
           "category": "餵養與消化",
-          "notes": "共 7 餐，小便 7 片；3 滴益生菌、沖涼。"
+          "notes": "共 7 餐，小便 7 片；3 滴益生菌、沖涼。",
+          "wet_diapers": 7,
+          "feeds_count": 7,
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": true
         },
         {
           "date": "2026-12-05",
@@ -3851,7 +4088,12 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "體重與消化",
-          "notes": "新家用磅連衣（無背心）6.25 kg，推算淨重 6.05 kg（6.00–6.10 kg）；因大便量少、數日一次且質地偏硬，評估由「攢肚」修正為「輕度功能性便秘傾向」，啟動居家排查。紙本實測共 5 餐 810 mL，小便 5 片；3 滴益生菌、沖涼。"
+          "notes": "新家用磅連衣（無背心）6.25 kg，推算淨重 6.05 kg（6.00–6.10 kg）；因大便量少、數日一次且質地偏硬，評估由「攢肚」修正為「輕度功能性便秘傾向」，啟動居家排查。紙本實測共 5 餐 810 mL，小便 5 片；3 滴益生菌、沖涼。",
+          "wet_diapers": 5,
+          "feeds_count": 5,
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": true
         },
         {
           "date": "2026-12-06",
@@ -3861,7 +4103,12 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "里程碑",
-          "notes": "順利舉行百日宴（D103）！紙本實測共 7 餐 780 mL，小便 7 片；益生菌、沖涼。"
+          "notes": "順利舉行百日宴（D103）！紙本實測共 7 餐 780 mL，小便 7 片；益生菌、沖涼。",
+          "wet_diapers": 7,
+          "feeds_count": 7,
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": true
         },
         {
           "date": "2026-12-07",
@@ -3871,7 +4118,12 @@
           "stool_count": 1,
           "stool_texture": "hard",
           "category": "兒科評估",
-          "notes": "D104 報告將排便由攢肚修正為輕至中度功能性便秘傾向；排查 45°C 先水後平匙比例、總奶量 725–910 mL 及重濕片 ≥5–6 片/日；嚴禁自行用開塞露、棉花棒刺激肛門或餵蜂蜜／果汁。紙本實測共 4 餐 660 mL，小便 4 片；百日宴翌日補眠餐距拉長。"
+          "notes": "D104 報告將排便由攢肚修正為輕至中度功能性便秘傾向；排查 45°C 先水後平匙比例、總奶量 725–910 mL 及重濕片 ≥5–6 片/日；嚴禁自行用開塞露、棉花棒刺激肛門或餵蜂蜜／果汁。紙本實測共 4 餐 660 mL，小便 4 片；百日宴翌日補眠餐距拉長。",
+          "wet_diapers": 4,
+          "feeds_count": 4,
+          "probiotics": false,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-12-08",
@@ -3881,7 +4133,12 @@
           "stool_count": 3,
           "stool_texture": "soft",
           "category": "體重與消化",
-          "notes": "新家用磅（有衫褲無背心）6.20 kg，推算淨重 6.00 kg（5.95–6.05 kg）；較 12/05 低 50 g 屬單次波動；待本週補錄傍晚沖涼前純裸重基準。紙本實測共 6 餐 830 mL，小便 5 片（+1 大）。"
+          "notes": "新家用磅（有衫褲無背心）6.20 kg，推算淨重 6.00 kg（5.95–6.05 kg）；較 12/05 低 50 g 屬單次波動；待本週補錄傍晚沖涼前純裸重基準。紙本實測共 6 餐 830 mL，小便 5 片（+1 大）。",
+          "wet_diapers": 5,
+          "feeds_count": 6,
+          "probiotics": false,
+          "vitamin_d": false,
+          "bath": false
         },
         {
           "date": "2026-12-09",
@@ -3891,7 +4148,20 @@
           "stool_count": 1,
           "stool_texture": "soft",
           "category": "體重與消化",
-          "notes": "共 6 餐（140+160+160+100+140+140 mL），小便 5 片（+1 大）；身長 62.0 cm（推算量床 60.3 cm）；3 滴益生菌、沖涼。"
+          "notes": "共 6 餐（140+160+160+100+140+140 mL），小便 5 片（+1 大）；身長 62.0 cm（推算量床 60.3 cm）；3 滴益生菌、沖涼。",
+          "wet_diapers": 5,
+          "feeds_count": 6,
+          "feeds_ml": [
+            140,
+            160,
+            160,
+            100,
+            140,
+            140
+          ],
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": true
         },
         {
           "date": "2026-12-10",
@@ -3901,7 +4171,33 @@
           "stool_count": 0,
           "stool_texture": "none",
           "category": "日常紀錄",
-          "notes": "三滴益生菌、沖涼"
+          "notes": "三滴益生菌、沖涼",
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": true
+        },
+        {
+          "date": "2026-12-11",
+          "day_age": 108,
+          "milk_ml": 840,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
+          "category": "日常紀錄",
+          "notes": "共 6 餐（180+80+180+100+150+150 mL），小便 6 片；三滴益生菌、沖涼。",
+          "wet_diapers": 6,
+          "feeds_count": 6,
+          "feeds_ml": [
+            180,
+            80,
+            180,
+            100,
+            150,
+            150
+          ],
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": true
         }
       ],
       "summary": {
@@ -4002,6 +4298,104 @@
     function calcWhoLengthPercentile(ageDays, lengthCm) {
       const { M, S } = interpolateLengthLMS(ageDays);
       const z = ((lengthCm / M) - 1) / S;
+      const pct = 0.5 * (1 + erf(z / Math.SQRT2)) * 100;
+      return { z, pct: Math.max(0.1, Math.min(99.9, pct)), p50: M };
+    }
+
+    function lengthAtZ(ageDays, z) {
+      const { M, S } = interpolateLengthLMS(ageDays);
+      return M * (1 + S * z);
+    }
+
+    // WHO 2006 Girls Head Circumference-for-Age LMS (0–12M, L = 1)
+    const WHO_GIRLS_HEAD_LMS = [
+      { day: 0,      L: 1, M: 33.8787, S: 0.03496 },
+      { day: 30.44,  L: 1, M: 36.5463, S: 0.03299 },
+      { day: 60.88,  L: 1, M: 38.2521, S: 0.03198 },
+      { day: 91.31,  L: 1, M: 39.5328, S: 0.03134 },
+      { day: 121.75, L: 1, M: 40.5817, S: 0.03089 },
+      { day: 152.19, L: 1, M: 41.4590, S: 0.03055 },
+      { day: 182.63, L: 1, M: 42.1995, S: 0.03028 },
+      { day: 213.06, L: 1, M: 42.8300, S: 0.03007 },
+      { day: 243.50, L: 1, M: 43.3728, S: 0.02989 },
+      { day: 273.94, L: 1, M: 43.8453, S: 0.02974 },
+      { day: 304.38, L: 1, M: 44.2602, S: 0.02961 },
+      { day: 334.81, L: 1, M: 44.6276, S: 0.02950 },
+      { day: 365.25, L: 1, M: 44.9557, S: 0.02941 }
+    ];
+
+    function interpolateHeadLMS(ageDays) {
+      const clamped = Math.max(0, Math.min(365.25, ageDays));
+      for (let i = 0; i < WHO_GIRLS_HEAD_LMS.length - 1; i++) {
+        const a = WHO_GIRLS_HEAD_LMS[i];
+        const b = WHO_GIRLS_HEAD_LMS[i + 1];
+        if (clamped >= a.day && clamped <= b.day) {
+          const t = (clamped - a.day) / (b.day - a.day);
+          return { L: 1, M: a.M + (b.M - a.M) * t, S: a.S + (b.S - a.S) * t };
+        }
+      }
+      return WHO_GIRLS_HEAD_LMS[WHO_GIRLS_HEAD_LMS.length - 1];
+    }
+
+    function headAtZ(ageDays, z) {
+      const { M, S } = interpolateHeadLMS(ageDays);
+      return M * (1 + S * z);
+    }
+
+    function calcWhoHeadPercentile(ageDays, headCm) {
+      const { M, S } = interpolateHeadLMS(ageDays);
+      const z = ((headCm / M) - 1) / S;
+      const pct = 0.5 * (1 + erf(z / Math.SQRT2)) * 100;
+      return { z, pct: Math.max(0.1, Math.min(99.9, pct)), p50: M };
+    }
+
+    // WHO 2006 Girls Weight-for-Length (WLZ, 45–80 cm, LMS)
+    const WHO_GIRLS_WLZ_LMS = [
+      { cm: 45, L: -0.3833, M: 2.4607, S: 0.09029 },
+      { cm: 48, L: -0.3833, M: 2.9114, S: 0.09003 },
+      { cm: 50, L: -0.3833, M: 3.3622, S: 0.08976 },
+      { cm: 52, L: -0.3833, M: 3.8548, S: 0.08924 },
+      { cm: 55, L: -0.3833, M: 4.6458, S: 0.08843 },
+      { cm: 57, L: -0.3833, M: 5.1889, S: 0.08795 },
+      { cm: 60, L: -0.3833, M: 5.9994, S: 0.08740 },
+      { cm: 62, L: -0.3833, M: 6.5356, S: 0.08716 },
+      { cm: 65, L: -0.3833, M: 7.3168, S: 0.08698 },
+      { cm: 68, L: -0.3833, M: 8.0598, S: 0.08699 },
+      { cm: 70, L: -0.3833, M: 8.5326, S: 0.08708 },
+      { cm: 72, L: -0.3833, M: 8.9899, S: 0.08721 },
+      { cm: 75, L: -0.3833, M: 9.6540, S: 0.08748 },
+      { cm: 78, L: -0.3833, M: 10.3037, S: 0.08779 },
+      { cm: 80, L: -0.3833, M: 10.7429, S: 0.08802 }
+    ];
+
+    function interpolateWlzLMS(lengthCm) {
+      const clamped = Math.max(45, Math.min(80, lengthCm));
+      for (let i = 0; i < WHO_GIRLS_WLZ_LMS.length - 1; i++) {
+        const a = WHO_GIRLS_WLZ_LMS[i];
+        const b = WHO_GIRLS_WLZ_LMS[i + 1];
+        if (clamped >= a.cm && clamped <= b.cm) {
+          const t = (clamped - a.cm) / (b.cm - a.cm);
+          return {
+            L: a.L + (b.L - a.L) * t,
+            M: a.M + (b.M - a.M) * t,
+            S: a.S + (b.S - a.S) * t
+          };
+        }
+      }
+      return WHO_GIRLS_WLZ_LMS[WHO_GIRLS_WLZ_LMS.length - 1];
+    }
+
+    function wlzWeightAtZ(lengthCm, z) {
+      const { L, M, S } = interpolateWlzLMS(lengthCm);
+      if (Math.abs(L) < 1e-6) return M * Math.exp(S * z);
+      return M * Math.pow(1 + L * S * z, 1 / L);
+    }
+
+    function calcWhoWlzPercentile(lengthCm, weightKg) {
+      const { L, M, S } = interpolateWlzLMS(lengthCm);
+      const z = Math.abs(L) < 1e-6
+        ? Math.log(weightKg / M) / S
+        : (Math.pow(weightKg / M, L) - 1) / (L * S);
       const pct = 0.5 * (1 + erf(z / Math.SQRT2)) * 100;
       return { z, pct: Math.max(0.1, Math.min(99.9, pct)), p50: M };
     }
@@ -4108,6 +4502,7 @@
     let currentMilkRange = '14';
     let currentChecklistFilter = 'all';
     let currentTableFilter = 'all';
+    let addFeedsQueue = [];
 
     function deepClone(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -4345,6 +4740,89 @@
       return list[list.length - 1] || null;
     }
 
+    function getLatestHeadRecord() {
+      const list = state.measurements.filter(m => m.head_circumference_cm != null && Number.isFinite(Number(m.head_circumference_cm)));
+      return list[list.length - 1] || null;
+    }
+
+    function buildPairedWlzPoints() {
+      const netWeights = state.measurements
+        .filter(m => m.estimated_net_weight_kg != null && !m.exclude_from_trend)
+        .sort((a, b) => a.day_age - b.day_age);
+      const heights = state.measurements
+        .filter(m => (m.calibrated_height_cm != null || m.raw_height_cm != null))
+        .sort((a, b) => a.day_age - b.day_age);
+
+      const pairs = [];
+      heights.forEach(h => {
+        const calH = Number(h.calibrated_height_cm ?? h.raw_height_cm);
+        let weightKg = h.estimated_net_weight_kg != null ? Number(h.estimated_net_weight_kg) : null;
+        let weightSource = h.date;
+        let dayDiff = 0;
+
+        if (weightKg == null && netWeights.length) {
+          let best = null;
+          let bestDiff = Infinity;
+          for (const w of netWeights) {
+            const d = Math.abs((w.day_age || 0) - (h.day_age || 0));
+            if (d < bestDiff) {
+              bestDiff = d;
+              best = w;
+            }
+          }
+          if (best && bestDiff <= 7) {
+            weightKg = Number(best.estimated_net_weight_kg);
+            weightSource = `${best.date} (D${best.day_age})`;
+            dayDiff = bestDiff;
+          }
+        }
+
+        if (weightKg != null && calH >= 45 && calH <= 80) {
+          const wlz = calcWhoWlzPercentile(calH, weightKg);
+          const item = {
+            date: h.date,
+            dayAge: h.day_age,
+            lengthCm: calH,
+            rawLengthCm: Number(h.raw_height_cm),
+            heightMethod: h.height_method,
+            weightKg,
+            weightSource,
+            dayDiff,
+            z: wlz.z,
+            pct: wlz.pct,
+            p50: wlz.p50
+          };
+          const prev = pairs[pairs.length - 1];
+          if (prev && Math.abs(item.dayAge - prev.dayAge) <= 2 && Math.abs(item.lengthCm - prev.lengthCm) < 0.05 && Math.abs(item.weightKg - prev.weightKg) < 0.01) {
+            if (item.heightMethod === 'mchc_board') pairs[pairs.length - 1] = item;
+          } else {
+            pairs.push(item);
+          }
+        }
+      });
+      return pairs;
+    }
+
+    function renderDynamicQuickRef() {
+      const titleEl = document.getElementById('refDigestionTitle');
+      const listEl = document.getElementById('refDigestionList');
+      if (!titleEl || !listEl) return;
+
+      const latestW = getLatestNetWeightRecord();
+      const netKg = latestW ? latestW.estimated_net_weight_kg : (state.summary?.latest_estimated_net_weight_kg ?? 6.0);
+      const milkLo = Math.round(netKg * 120);
+      const milkHi = Math.round(netKg * 150);
+      const latestDate = state.meta?.last_updated || state.summary?.latest_assessment_date || '最新';
+      const phase = state.summary?.digestion_status || state.nutrition?.digestion_status?.current_phase || '持續追蹤排便與奶量';
+
+      titleEl.textContent = `🚨 消化追蹤與求醫紅旗（更新：${latestDate}）`;
+      listEl.innerHTML = `
+        <li><strong>最新消化評估</strong>：${phase}；依最新推算淨重（${netKg.toFixed(2)} kg）核查 45°C 先水後平匙、每日奶量 <strong>${milkLo}–${milkHi} mL</strong> 及重濕片 <strong>≥5–6 片/日</strong></li>
+        <li><strong>安全輔助／禁忌</strong>：順時針揉腹、踩單車、飛機抱、溫水浴；<strong>嚴禁</strong>未處方通便藥／開塞露、棉花棒刺激肛門、1 歲前蜂蜜或 6M 前果汁</li>
+        <li><strong>立即求醫</strong>：面紅痛哭排羊屎硬便、大便血絲、5–7 日無軟化、發燒 ≥38°C、噴射／黃綠嘔吐、奶量急跌 &gt;30%、重尿片 &lt;5 片/日、腹脹硬痛或嗜睡</li>
+      `;
+    }
+
     function renderKPIs() {
       const dob = state.profile.birth_date;
       const todayYMD = formatYMD(new Date());
@@ -4385,19 +4863,43 @@
         }
       }
 
-      // Latest Height
+      // Latest Height, WHO Length Percentile & WLZ / Head Circumference
       const latestH = getLatestHeightRecord();
       if (latestH) {
         document.getElementById('kpiHeightDay').textContent = `D${latestH.day_age}・${latestH.date}`;
         const calH = latestH.calibrated_height_cm != null ? latestH.calibrated_height_cm : latestH.raw_height_cm;
+        const whoLen = calcWhoLengthPercentile(Math.max(0, latestH.day_age - 1), calH);
+        const hBadge = document.getElementById('kpiHeightWhoBadge');
+        if (hBadge) hBadge.textContent = `WHO ≈ P${Math.round(whoLen.pct)}`;
+
         if (latestH.height_method === 'home_tape') {
-          document.getElementById('kpiHeightMain').textContent = `${latestH.raw_height_cm.toFixed(1)} cm`;
+          document.getElementById('kpiHeightMain').textContent = `${calH.toFixed(1)} cm`;
           document.getElementById('kpiHeightDetail').textContent =
-            `家用拉尺實測｜扣除 +1.7 cm 偏差 → 量床推算約 ${calH.toFixed(1)} cm`;
+            `推算量床值（拉尺 ${latestH.raw_height_cm.toFixed(1)} cm − 1.7 cm｜WHO P50 為 ${whoLen.p50.toFixed(1)} cm）`;
         } else {
           document.getElementById('kpiHeightMain').textContent = `${latestH.raw_height_cm.toFixed(1)} cm`;
-          document.getElementById('kpiHeightDetail').textContent = `健康院量床／標準量度（無拉尺正偏差）`;
+          document.getElementById('kpiHeightDetail').textContent =
+            `健康院量床／標準量度（同日齡 WHO P50 為 ${whoLen.p50.toFixed(1)} cm）`;
         }
+      }
+
+      const wlzBox = document.getElementById('kpiWlzBox');
+      if (wlzBox) {
+        const wlzPairs = buildPairedWlzPoints();
+        const latestWlz = wlzPairs[wlzPairs.length - 1] || null;
+        const latestHead = getLatestHeadRecord();
+        const parts = [];
+        if (latestWlz) {
+          const wlzLabel = latestWlz.z > 2 ? '偏重留意' : (latestWlz.z < -2 ? '偏瘦留意' : '正常無過肥');
+          parts.push(`📐 <strong>WLZ</strong>：Z ${latestWlz.z >= 0 ? '+' : ''}${latestWlz.z.toFixed(2)}（<strong>P${Math.round(latestWlz.pct)}・${wlzLabel}</strong>）`);
+        }
+        if (latestHead) {
+          const whoHead = calcWhoHeadPercentile(Math.max(0, latestHead.day_age - 1), Number(latestHead.head_circumference_cm));
+          parts.push(`🧠 <strong>頭圍</strong>：${Number(latestHead.head_circumference_cm).toFixed(1)} cm（D${latestHead.day_age}・WHO P${Math.round(whoHead.pct)}）`);
+        } else {
+          parts.push(`🧠 <strong>頭圍</strong>：待 12/26 4M 大檢補錄`);
+        }
+        wlzBox.innerHTML = parts.join('<br />');
       }
 
       // Countdowns
@@ -4416,28 +4918,212 @@
     }
 
     // =========================================================================
-    // 6. INTERACTIVE CHART.JS
+    // 6. INTERACTIVE CHART.JS (WEIGHT / HEIGHT / HEAD / WLZ / VELOCITY)
     // =========================================================================
+    const weightErrorBarPlugin = {
+      id: 'weightErrorBars',
+      afterDatasetsDraw(chart) {
+        const { ctx, scales: { x, y } } = chart;
+        if (!x || !y) return;
+        chart.data.datasets.forEach((ds, dsIdx) => {
+          if (!ds._drawNetRange) return;
+          const meta = chart.getDatasetMeta(dsIdx);
+          if (!meta || meta.hidden) return;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(217, 119, 66, 0.72)';
+          ctx.lineWidth = 1.6;
+          ds.data.forEach((pt) => {
+            const r = pt?.rec;
+            if (!r?.net_weight_range_kg || r.net_weight_range_kg[0] === r.net_weight_range_kg[1]) return;
+            const px = x.getPixelForValue(pt.x);
+            const yLo = y.getPixelForValue(r.net_weight_range_kg[0]);
+            const yHi = y.getPixelForValue(r.net_weight_range_kg[1]);
+            ctx.beginPath();
+            ctx.moveTo(px, yLo);
+            ctx.lineTo(px, yHi);
+            ctx.moveTo(px - 4, yLo);
+            ctx.lineTo(px + 4, yLo);
+            ctx.moveTo(px - 4, yHi);
+            ctx.lineTo(px + 4, yHi);
+            ctx.stroke();
+          });
+          ctx.restore();
+        });
+      }
+    };
+
+    const velocityBandPlugin = {
+      id: 'velocityRefBands',
+      beforeDatasetsDraw(chart, _args, opts) {
+        const stages = opts?.stages;
+        if (!Array.isArray(stages) || !stages.length) return;
+        const { ctx, chartArea, scales: { x, y } } = chart;
+        if (!chartArea || !x || !y) return;
+        const n = stages.length;
+        const centers = stages.map((_, i) => x.getPixelForValue(i));
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(chartArea.left, chartArea.top, chartArea.right - chartArea.left, chartArea.bottom - chartArea.top);
+        ctx.clip();
+
+        stages.forEach((st, i) => {
+          const left = n === 1 ? chartArea.left : (i === 0 ? chartArea.left : (centers[i - 1] + centers[i]) / 2);
+          const right = n === 1 ? chartArea.right : (i === n - 1 ? chartArea.right : (centers[i] + centers[i + 1]) / 2);
+          const yTop = y.getPixelForValue(st.refMax);
+          const yBot = y.getPixelForValue(st.refMin);
+
+          ctx.fillStyle = 'rgba(45, 122, 99, 0.12)';
+          ctx.fillRect(left, yTop, right - left, yBot - yTop);
+
+          ctx.strokeStyle = 'rgba(31, 92, 74, 0.48)';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(left, yTop);
+          ctx.lineTo(right, yTop);
+          ctx.moveTo(left, yBot);
+          ctx.lineTo(right, yBot);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+    };
+
+    function buildWeightVelocityStages() {
+      const valid = state.measurements
+        .filter(m => m.estimated_net_weight_kg != null && !m.exclude_from_trend)
+        .sort((a, b) => a.day_age - b.day_age);
+      if (valid.length < 2) return [];
+
+      // Pick key physiological anchor points spaced ~18-35 days apart so single-day noise doesn't distort velocity
+      const findNearest = (targetDay, maxGap = 12) => {
+        let best = null, bestDiff = Infinity;
+        for (const m of valid) {
+          const d = Math.abs(m.day_age - targetDay);
+          if (d < bestDiff && d <= maxGap) {
+            bestDiff = d;
+            best = m;
+          }
+        }
+        return best;
+      };
+
+      const latest = valid[valid.length - 1];
+      const keypoints = [];
+      const addPt = (pt) => {
+        if (!pt) return;
+        if (!keypoints.length || pt.day_age - keypoints[keypoints.length - 1].day_age >= 12) {
+          keypoints.push(pt);
+        }
+      };
+
+      // Anchor 1: Start of steady growth (D7 Yuegege or D6 discharge)
+      addPt(valid.find(m => m.day_age === 7) || valid.find(m => m.day_age === 6) || valid[0]);
+      // Anchor 2: End of Yuegege (D35)
+      addPt(valid.find(m => m.day_age === 35) || findNearest(35, 6));
+      // Anchor 3: MCHC Anchor B (D64)
+      addPt(valid.find(m => m.day_age === 64) || findNearest(64, 8));
+      // Subsequent ~30-day checkpoints up to latest
+      for (let target = 95; target < latest.day_age - 12; target += 30) {
+        addPt(findNearest(target, 10));
+      }
+      if (latest.day_age - keypoints[keypoints.length - 1].day_age >= 7) {
+        keypoints.push(latest);
+      } else if (keypoints.length >= 2) {
+        keypoints[keypoints.length - 1] = latest;
+      }
+
+      const stages = [];
+      for (let i = 0; i < keypoints.length - 1; i++) {
+        const a = keypoints[i];
+        const b = keypoints[i + 1];
+        const days = b.day_age - a.day_age;
+        if (days <= 0) continue;
+        const gainG = Math.round((b.estimated_net_weight_kg - a.estimated_net_weight_kg) * 1000);
+        const gPerDay = Number((gainG / days).toFixed(1));
+        let sumMin = 0, sumMax = 0;
+        for (let d = a.day_age + 1; d <= b.day_age; d++) {
+          if (d <= 35) { sumMin += 25; sumMax += 40; }
+          else if (d <= 91) { sumMin += 25; sumMax += 35; }
+          else if (d <= 183) { sumMin += 15; sumMax += 20; }
+          else { sumMin += 10; sumMax += 15; }
+        }
+        const refMin = Number((sumMin / days).toFixed(1));
+        const refMax = Number((sumMax / days).toFixed(1));
+        const bandLabel = b.day_age <= 35
+          ? '滿月前常見：25–40 g/日'
+          : (b.day_age <= 91
+            ? 'WHO 0–3M：25–35 g/日'
+            : (a.day_age < 91 && b.day_age > 91
+              ? `跨 0–3M/3–6M 加權基準：${refMin}–${refMax} g/日`
+              : (b.day_age <= 183 ? 'WHO 3–6M：15–20 g/日' : 'WHO 6–12M：10–15 g/日')));
+
+        const color = gPerDay >= refMin * 0.9
+          ? (gPerDay > refMax + 8 ? '#2d6a9f' : '#2d7a63')
+          : (gPerDay >= refMin * 0.72 ? '#d97742' : '#c83e3e');
+
+        stages.push({
+          label: `D${a.day_age}→D${b.day_age}`,
+          subLabel: `${a.date.slice(5)}→${b.date.slice(5)}`,
+          days,
+          startKg: a.estimated_net_weight_kg,
+          endKg: b.estimated_net_weight_kg,
+          gainG,
+          gPerDay,
+          refMin,
+          refMax,
+          bandLabel,
+          color
+        });
+      }
+      return stages;
+    }
+
     function renderChart() {
       const canvas = document.getElementById('growthChart');
+      const emptyBanner = document.getElementById('chartEmptyBanner');
+      const chartNote = document.getElementById('chartNote');
+      const rangeTabs = document.getElementById('chartRangeTabs');
+      const bandWrap = document.getElementById('toggleWhoBandWrap');
+
+      if (emptyBanner) {
+        emptyBanner.classList.remove('visible');
+        emptyBanner.textContent = '';
+      }
+      if (rangeTabs) {
+        rangeTabs.style.display = (currentChartMetric === 'wlz' || currentChartMetric === 'velocity') ? 'none' : 'inline-flex';
+      }
+      if (bandWrap) {
+        bandWrap.style.display = currentChartMetric === 'velocity' ? 'none' : 'inline-flex';
+      }
+
       if (typeof Chart === 'undefined') {
         canvas.parentElement.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-muted);">⚠️ 無法載入 Chart.js CDN（請確認網絡連線後重新整理頁面）。其餘計算機、清單與數據紀錄功能仍可完全離線使用。</div>';
         return;
       }
 
-      if (growthChart) growthChart.destroy();
+      if (growthChart) {
+        growthChart.destroy();
+        growthChart = null;
+      }
 
       const maxMeasuredDay = Math.max(...state.measurements.map(m => m.day_age), 100);
-      let maxDay = currentChartRange === 'current' ? Math.max(maxMeasuredDay + 14, 115)
-                 : currentChartRange === '6m' ? 186 : 366;
-
+      const maxDay = currentChartRange === 'current' ? Math.max(maxMeasuredDay + 14, 115)
+                   : currentChartRange === '6m' ? 186 : 366;
       const showBand = document.getElementById('toggleWhoBand').checked;
 
       if (currentChartMetric === 'weight') {
         document.getElementById('chartTitleText').textContent =
-          '體重成長曲線：官方純裸重錨點 vs 推算淨重 vs 家用連衣 vs WHO 女嬰 P50';
+          '體重成長曲線：官方純裸重錨點 vs 連衣推算淨重（含區間） vs WHO 女嬰 P50';
+        if (chartNote) {
+          chartNote.innerHTML = `
+            <span>◆ <strong>深綠菱形</strong>：官方純裸重錨點（醫院 D1/D2/D6、健康院 A/B、新家用磅裸重 D52）</span>
+            <span>● <strong>純裸重主實線</strong>：串連所有純裸重紀錄（醫院＋月格格 29 日＋健康院＋家用裸重）</span>
+            <span>○ <strong>橙色空心圓＋誤差線</strong>：連衣<strong>推算淨重</strong>（誤差線示上下限，懸停同時顯示實測毛重）</span>
+            <span>✕ <strong>灰色標記</strong>：D47 舊家用磅（存正偏差僅參考）</span>
+          `;
+        }
 
-        // Generate smooth WHO curves
         const whoP50 = [], whoP15 = [], whoP85 = [];
         for (let d = 1; d <= maxDay; d += 3) {
           const ageD = d - 1;
@@ -4454,16 +5140,16 @@
           .filter(m => m.raw_weight_kg != null && m.is_naked === true && !m.exclude_from_trend)
           .map(m => ({ x: m.day_age, y: m.raw_weight_kg, rec: m }));
 
-        const clothedPoints = state.measurements
-          .filter(m => m.raw_weight_kg != null && m.is_naked === false && !m.exclude_from_trend)
-          .map(m => ({ x: m.day_age, y: m.raw_weight_kg, rec: m }));
+        // Plot calibrated estimated_net_weight_kg for clothed records so WHO comparison is accurate
+        const clothedNetPoints = state.measurements
+          .filter(m => m.estimated_net_weight_kg != null && m.is_naked === false && !m.exclude_from_trend)
+          .map(m => ({ x: m.day_age, y: m.estimated_net_weight_kg, rec: m }));
 
         const legacyPoints = state.measurements
           .filter(m => m.raw_weight_kg != null && m.exclude_from_trend)
           .map(m => ({ x: m.day_age, y: m.raw_weight_kg, rec: m }));
 
         const datasets = [];
-
         if (showBand) {
           datasets.push({
             label: 'WHO P85 參考線',
@@ -4512,14 +5198,15 @@
         });
 
         datasets.push({
-          label: '連衣實測／推算點 (kg)',
-          data: clothedPoints,
+          label: '連衣推算淨重 (kg・已扣衣物)',
+          data: clothedNetPoints,
+          _drawNetRange: true,
           borderColor: '#d97742',
           backgroundColor: '#ffffff',
           borderWidth: 2,
           borderDash: [5, 4],
-          pointRadius: 4.5,
-          pointHoverRadius: 6.5,
+          pointRadius: 4.8,
+          pointHoverRadius: 7,
           fill: false,
           tension: 0.2
         });
@@ -4551,6 +5238,7 @@
 
         growthChart = new Chart(canvas, {
           type: 'line',
+          plugins: [weightErrorBarPlugin],
           data: { datasets },
           options: {
             responsive: true,
@@ -4588,16 +5276,17 @@
                   label: (ctx) => {
                     const r = ctx.raw.rec;
                     if (!r) return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} kg`;
-                    const lines = [`實測讀數：${r.raw_weight_kg.toFixed(3).replace(/0$/, '')} kg`];
+                    const lines = [`實測讀數（毛重）：${r.raw_weight_kg.toFixed(3).replace(/0$/, '')} kg`];
                     if (r.weight_condition_zh) lines.push(`衣著／條件：${r.weight_condition_zh}`);
                     if (r.estimated_net_weight_kg != null) {
+                      const who = calcWhoWeightPercentile(Math.max(0, r.day_age - 1), r.estimated_net_weight_kg);
                       if (r.net_weight_range_kg && r.net_weight_range_kg[0] !== r.net_weight_range_kg[1]) {
-                        lines.push(`推算淨重：${r.estimated_net_weight_kg.toFixed(2)} kg（區間 ${r.net_weight_range_kg[0].toFixed(2)}–${r.net_weight_range_kg[1].toFixed(2)} kg）`);
+                        lines.push(`推算淨重：${r.estimated_net_weight_kg.toFixed(2)} kg（區間 ${r.net_weight_range_kg[0].toFixed(2)}–${r.net_weight_range_kg[1].toFixed(2)} kg｜WHO P${Math.round(who.pct)}）`);
                       } else {
-                        lines.push(`推算淨重：${r.estimated_net_weight_kg.toFixed(3).replace(/0$/, '')} kg`);
+                        lines.push(`推算淨重：${r.estimated_net_weight_kg.toFixed(3).replace(/0$/, '')} kg（WHO P${Math.round(who.pct)}）`);
                       }
                     }
-                    if (r.notes) lines.push(`備註：${r.notes}`);
+                    if (r.notes) lines.push(...wrapTooltipLine('備註：', r.notes, 28));
                     return lines;
                   }
                 }
@@ -4605,13 +5294,24 @@
             }
           }
         });
-      } else {
+      } else if (currentChartMetric === 'height') {
         document.getElementById('chartTitleText').textContent =
-          '身長成長紀錄：家用拉尺實測 vs 扣除 +1.7 cm 量床推算 vs WHO 女嬰 P50';
+          '身長成長紀錄：扣除 +1.7 cm 量床推算 vs 家用拉尺實測 vs WHO 女嬰 P15–P85';
+        if (chartNote) {
+          chartNote.innerHTML = `
+            <span>● <strong>深綠實線</strong>：量床實測或已扣 +1.7 cm 偏差之推算量床身長（用以對照 WHO 標準）</span>
+            <span>○ <strong>橙色空心圓</strong>：家用拉尺原始實測值（供核對偏差參考）</span>
+            <span>░ <strong>淡綠參考帶</strong>：WHO 2006 女嬰身長 P15–P85 正常區間</span>
+          `;
+        }
 
-        const whoLen = WHO_GIRLS_LENGTH_P50
-          .filter(p => p.day + 1 <= maxDay + 31)
-          .map(p => ({ x: Math.round(p.day + 1), y: p.p50 }));
+        const whoLenP50 = [], whoLenP15 = [], whoLenP85 = [];
+        for (let d = 1; d <= maxDay; d += 3) {
+          const ageD = d - 1;
+          whoLenP50.push({ x: d, y: Number(lengthAtZ(ageD, 0).toFixed(2)) });
+          whoLenP15.push({ x: d, y: Number(lengthAtZ(ageD, -1.0364).toFixed(2)) });
+          whoLenP85.push({ x: d, y: Number(lengthAtZ(ageD, 1.0364).toFixed(2)) });
+        }
 
         const rawHeights = state.measurements
           .filter(m => m.raw_height_cm != null)
@@ -4621,39 +5321,63 @@
           .filter(m => m.calibrated_height_cm != null)
           .map(m => ({ x: m.day_age, y: m.calibrated_height_cm, rec: m }));
 
+        const datasets = [];
+        if (showBand) {
+          datasets.push({
+            label: 'WHO 身長 P85',
+            data: whoLenP85,
+            borderColor: 'rgba(100, 128, 118, 0.25)',
+            borderWidth: 1,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            fill: false,
+            tension: 0.3
+          });
+          datasets.push({
+            label: 'WHO 身長 P15–P85 正常帶',
+            data: whoLenP15,
+            borderColor: 'rgba(100, 128, 118, 0.25)',
+            backgroundColor: 'rgba(45, 122, 99, 0.065)',
+            borderWidth: 1,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            fill: '-1',
+            tension: 0.3
+          });
+        }
+        datasets.push(
+          {
+            label: 'WHO 女嬰身長 P50 (cm)',
+            data: whoLenP50,
+            borderColor: '#64748b',
+            borderDash: [7, 5],
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.3
+          },
+          {
+            label: '量床／扣除 +1.7 cm 推算身長 (cm)',
+            data: calHeights,
+            borderColor: '#2d7a63',
+            backgroundColor: '#2d7a63',
+            borderWidth: 2.8,
+            pointRadius: 6,
+            tension: 0.2
+          },
+          {
+            label: '家用拉尺實測身長 (cm)',
+            data: rawHeights.filter(p => p.rec.height_method === 'home_tape'),
+            borderColor: '#d97742',
+            backgroundColor: '#ffffff',
+            borderWidth: 2.2,
+            pointRadius: 5.5,
+            showLine: false
+          }
+        );
+
         growthChart = new Chart(canvas, {
           type: 'line',
-          data: {
-            datasets: [
-              {
-                label: 'WHO 女嬰身長 P50 (cm)',
-                data: whoLen,
-                borderColor: '#64748b',
-                borderDash: [7, 5],
-                borderWidth: 2,
-                pointRadius: 0,
-                tension: 0.3
-              },
-              {
-                label: '量床／扣除 +1.7 cm 推算身長 (cm)',
-                data: calHeights,
-                borderColor: '#2d7a63',
-                backgroundColor: '#2d7a63',
-                borderWidth: 2.8,
-                pointRadius: 6,
-                tension: 0.2
-              },
-              {
-                label: '家用拉尺實測身長 (cm)',
-                data: rawHeights.filter(p => p.rec.height_method === 'home_tape'),
-                borderColor: '#d97742',
-                backgroundColor: '#ffffff',
-                borderWidth: 2.2,
-                pointRadius: 6,
-                showLine: false
-              }
-            ]
-          },
+          data: { datasets },
           options: {
             responsive: true,
             maintainAspectRatio: false,
@@ -4685,7 +5409,312 @@
                   label: (ctx) => {
                     const r = ctx.raw.rec;
                     if (!r) return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} cm`;
-                    return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} cm${r.notes ? ' — ' + r.notes : ''}`;
+                    const who = calcWhoLengthPercentile(Math.max(0, r.day_age - 1), ctx.parsed.y);
+                    const lines = [`${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} cm（WHO P${Math.round(who.pct)}）`];
+                    if (r.notes) lines.push(...wrapTooltipLine('備註：', r.notes, 28));
+                    return lines;
+                  }
+                }
+              }
+            }
+          }
+        });
+      } else if (currentChartMetric === 'head') {
+        document.getElementById('chartTitleText').textContent =
+          '頭圍成長曲線：Chloe 頭圍實測 vs WHO 2006 女嬰標準（P15–P85 / P50）';
+        if (chartNote) {
+          chartNote.innerHTML = `
+            <span>🧠 <strong>4 個月健康院大檢（2026-12-26）</strong>：將量度官方頭圍，輸入下方表單即可自動繪製 WHO 頭圍百分位曲線。</span>
+            <span>📏 <strong>WHO 參考</strong>：滿 4M（D122）女嬰頭圍 P50 約 <strong>40.6 cm</strong>（P15–P85 約 39.3–41.9 cm）。</span>
+          `;
+        }
+
+        const headPoints = state.measurements
+          .filter(m => m.head_circumference_cm != null && Number.isFinite(Number(m.head_circumference_cm)))
+          .map(m => ({ x: m.day_age, y: Number(m.head_circumference_cm), rec: m }));
+
+        if (!headPoints.length && emptyBanner) {
+          emptyBanner.textContent = '💡 目前尚未錄入頭圍數據（圖上先顯示 WHO 女嬰 0–12M 標準參考線）；12/26 4 個月健康院大檢後於下方表單填寫「頭圍 (cm)」即會即時繪製！';
+          emptyBanner.classList.add('visible');
+        }
+
+        const whoHP50 = [], whoHP15 = [], whoHP85 = [];
+        for (let d = 1; d <= maxDay; d += 3) {
+          const ageD = d - 1;
+          whoHP50.push({ x: d, y: Number(headAtZ(ageD, 0).toFixed(2)) });
+          whoHP15.push({ x: d, y: Number(headAtZ(ageD, -1.0364).toFixed(2)) });
+          whoHP85.push({ x: d, y: Number(headAtZ(ageD, 1.0364).toFixed(2)) });
+        }
+
+        const datasets = [];
+        if (showBand) {
+          datasets.push({
+            label: 'WHO 頭圍 P85',
+            data: whoHP85,
+            borderColor: 'rgba(45, 106, 159, 0.28)',
+            borderWidth: 1,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            fill: false,
+            tension: 0.35
+          });
+          datasets.push({
+            label: 'WHO 頭圍 P15–P85 正常帶',
+            data: whoHP15,
+            borderColor: 'rgba(45, 106, 159, 0.28)',
+            backgroundColor: 'rgba(45, 106, 159, 0.08)',
+            borderWidth: 1,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            fill: '-1',
+            tension: 0.35
+          });
+        }
+        datasets.push({
+          label: 'WHO 女嬰頭圍 P50 (cm)',
+          data: whoHP50,
+          borderColor: '#64748b',
+          borderDash: [7, 5],
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.35
+        });
+        datasets.push({
+          label: 'Chloe 頭圍實測 (cm)',
+          data: headPoints,
+          borderColor: '#2d6a9f',
+          backgroundColor: '#2d6a9f',
+          borderWidth: 2.8,
+          pointRadius: 6,
+          pointHoverRadius: 8,
+          tension: 0.2
+        });
+
+        growthChart = new Chart(canvas, {
+          type: 'line',
+          data: { datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                type: 'linear',
+                min: 1,
+                max: maxDay,
+                title: { display: true, text: '出生日齡（D1 = 2026-08-26）', font: { weight: '600' } },
+                ticks: { callback: v => `D${v}` },
+                grid: { color: '#eef2ed' }
+              },
+              y: {
+                min: 32,
+                title: { display: true, text: '頭圍（cm）', font: { weight: '600' } },
+                grid: { color: '#eef2ed' }
+              }
+            },
+            plugins: {
+              legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14 } },
+              tooltip: {
+                backgroundColor: 'rgba(26, 41, 35, 0.94)',
+                padding: 12,
+                callbacks: {
+                  title: (items) => {
+                    const r = items[0]?.raw?.rec;
+                    return r ? `${r.date}（D${r.day_age}）` : `D${Math.round(items[0].parsed.x)}`;
+                  },
+                  label: (ctx) => {
+                    const r = ctx.raw.rec;
+                    if (!r) return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} cm`;
+                    const who = calcWhoHeadPercentile(Math.max(0, r.day_age - 1), ctx.parsed.y);
+                    return [
+                      `實測頭圍：${ctx.parsed.y.toFixed(1)} cm（WHO P${Math.round(who.pct)} · Z ${who.z >= 0 ? '+' : ''}${who.z.toFixed(2)}）`,
+                      `同日齡 WHO P50：${who.p50.toFixed(1)} cm`
+                    ];
+                  }
+                }
+              }
+            }
+          }
+        });
+      } else if (currentChartMetric === 'wlz') {
+        document.getElementById('chartTitleText').textContent =
+          'WLZ 身長別體重曲線：驗證體態比例（米芝蓮大髀 vs WHO 標準）';
+        const pairs = buildPairedWlzPoints();
+        const latestWlz = pairs[pairs.length - 1];
+        if (chartNote) {
+          chartNote.innerHTML = `
+            <span>📐 <strong>判讀標準</strong>：WLZ 落於 Z -2 至 +2（約 P3–P97）屬健康體態比例，<strong>Z &gt; +2 才屬偏重風險</strong>。</span>
+            ${latestWlz ? `<span>✅ <strong>Chloe 最新（D${latestWlz.dayAge}）</strong>：量床推算 ${latestWlz.lengthCm.toFixed(1)} cm 配淨重 ${latestWlz.weightKg.toFixed(2)} kg → <strong>WLZ Z = ${latestWlz.z >= 0 ? '+' : ''}${latestWlz.z.toFixed(2)}（P${Math.round(latestWlz.pct)}）</strong>，體態比例非常理想！</span>` : ''}
+          `;
+        }
+
+        const minCm = 49;
+        const maxCm = Math.max(66, ...pairs.map(p => Math.ceil(p.lengthCm + 4)));
+        const wlzP50 = [], wlzP15 = [], wlzP85 = [], wlzP97 = [];
+        for (let cm = minCm; cm <= maxCm; cm += 1) {
+          wlzP50.push({ x: cm, y: Number(wlzWeightAtZ(cm, 0).toFixed(3)) });
+          wlzP15.push({ x: cm, y: Number(wlzWeightAtZ(cm, -1.0364).toFixed(3)) });
+          wlzP85.push({ x: cm, y: Number(wlzWeightAtZ(cm, 1.0364).toFixed(3)) });
+          wlzP97.push({ x: cm, y: Number(wlzWeightAtZ(cm, 1.8808).toFixed(3)) });
+        }
+
+        const datasets = [];
+        if (showBand) {
+          datasets.push({
+            label: 'WHO WLZ P85',
+            data: wlzP85,
+            borderColor: 'rgba(100, 128, 118, 0.28)',
+            borderWidth: 1,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            fill: false,
+            tension: 0.3
+          });
+          datasets.push({
+            label: 'WHO WLZ P15–P85 理想比例帶',
+            data: wlzP15,
+            borderColor: 'rgba(100, 128, 118, 0.28)',
+            backgroundColor: 'rgba(45, 122, 99, 0.08)',
+            borderWidth: 1,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            fill: '-1',
+            tension: 0.3
+          });
+        }
+        datasets.push(
+          {
+            label: 'WHO WLZ P97 上限參考 (Z ≈ +1.9)',
+            data: wlzP97,
+            borderColor: 'rgba(217, 119, 66, 0.55)',
+            borderDash: [4, 4],
+            borderWidth: 1.5,
+            pointRadius: 0,
+            tension: 0.3
+          },
+          {
+            label: 'WHO 女嬰 WLZ P50',
+            data: wlzP50,
+            borderColor: '#64748b',
+            borderDash: [7, 5],
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.3
+          },
+          {
+            label: 'Chloe 身長別體重軌跡 (kg)',
+            data: pairs.map(p => ({ x: p.lengthCm, y: p.weightKg, pair: p })),
+            borderColor: '#2d7a63',
+            backgroundColor: '#14533f',
+            borderWidth: 2.8,
+            pointRadius: 6.5,
+            pointHoverRadius: 8.5,
+            tension: 0.2
+          }
+        );
+
+        growthChart = new Chart(canvas, {
+          type: 'line',
+          data: { datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                type: 'linear',
+                min: minCm,
+                max: maxCm,
+                title: { display: true, text: '推算量床身長（cm）', font: { weight: '600' } },
+                ticks: { callback: v => `${v} cm` },
+                grid: { color: '#eef2ed' }
+              },
+              y: {
+                min: 2.8,
+                title: { display: true, text: '對應推算淨重（kg）', font: { weight: '600' } },
+                grid: { color: '#eef2ed' }
+              }
+            },
+            plugins: {
+              legend: { position: 'bottom', labels: { usePointStyle: true, padding: 14 } },
+              tooltip: {
+                backgroundColor: 'rgba(26, 41, 35, 0.94)',
+                padding: 12,
+                callbacks: {
+                  title: (items) => {
+                    const p = items[0]?.raw?.pair;
+                    return p ? `${p.date}（D${p.dayAge}）` : `身長 ${items[0].parsed.x} cm`;
+                  },
+                  label: (ctx) => {
+                    const p = ctx.raw.pair;
+                    if (!p) return `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} kg`;
+                    return [
+                      `推算量床身長：${p.lengthCm.toFixed(1)} cm${p.heightMethod === 'home_tape' ? `（拉尺 ${p.rawLengthCm.toFixed(1)} cm）` : '（標準量床）'}`,
+                      `對應推算淨重：${p.weightKg.toFixed(2)} kg${p.dayDiff > 0 ? `（取近 ${p.dayDiff} 日內 ${p.weightSource}）` : ''}`,
+                      `WHO WLZ：Z = ${p.z >= 0 ? '+' : ''}${p.z.toFixed(2)}（P${Math.round(p.pct)}｜同身長 P50 為 ${p.p50.toFixed(2)} kg）`
+                    ];
+                  }
+                }
+              }
+            }
+          }
+        });
+      } else if (currentChartMetric === 'velocity') {
+        document.getElementById('chartTitleText').textContent =
+          '階段增重速度（g/日）：對比 WHO 女嬰自然放緩區間';
+        const stages = buildWeightVelocityStages();
+        if (chartNote) {
+          chartNote.innerHTML = `
+            <span>📊 <strong>正常生理節奏</strong>：0–3M 約 <strong>25–35 g/日</strong>（月子期可達 35–40+）→ 滿 3–6M 自然放緩至 <strong>15–20 g/日</strong> → 6–12M 約 <strong>10–15 g/日</strong>。</span>
+            <span>░ <strong>淡綠區間帶</strong>：每個階段對應月齡嘅 WHO 預期正常增重速度。</span>
+          `;
+        }
+
+        growthChart = new Chart(canvas, {
+          type: 'bar',
+          plugins: [velocityBandPlugin],
+          data: {
+            labels: stages.map(s => `${s.label} (${s.subLabel})`),
+            datasets: [
+              {
+                label: '日均淨增重 (g/日)',
+                data: stages.map(s => s.gPerDay),
+                backgroundColor: stages.map(s => s.color),
+                borderRadius: 8,
+                maxBarThickness: 56
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#5a6d64', font: { size: 11, weight: '600' } } },
+              y: {
+                beginAtZero: true,
+                suggestedMax: 48,
+                title: { display: true, text: '日均淨增重（g/日）', font: { weight: '600' } },
+                grid: { color: '#eef2ed' }
+              }
+            },
+            plugins: {
+              velocityRefBands: { stages },
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(26, 41, 35, 0.94)',
+                padding: 12,
+                displayColors: false,
+                callbacks: {
+                  title: (items) => {
+                    const st = stages[items[0]?.dataIndex];
+                    return st ? `${st.label}（${st.subLabel}・共 ${st.days} 日）` : '';
+                  },
+                  label: (ctx) => {
+                    const st = stages[ctx.dataIndex];
+                    if (!st) return '';
+                    return [
+                      `推算淨重變化：${st.startKg.toFixed(2)} → ${st.endKg.toFixed(2)} kg（+${st.gainG} g）`,
+                      `階段日均增速：+${st.gPerDay.toFixed(1)} g/日`,
+                      `同月齡參考帶：${st.bandLabel}`
+                    ];
                   }
                 }
               }
@@ -4816,6 +5845,14 @@
           bandMinExact,
           bandMaxExact,
           stool: log.stool || '',
+          stoolCount: log.stool_count != null ? Number(log.stool_count) : null,
+          stoolTexture: log.stool_texture || ((Number(log.stool_count) || 0) === 0 ? 'none' : 'soft'),
+          wetDiapers: log.wet_diapers != null && Number.isFinite(Number(log.wet_diapers)) ? Number(log.wet_diapers) : null,
+          feedsCount: log.feeds_count != null && Number.isFinite(Number(log.feeds_count)) ? Number(log.feeds_count) : null,
+          feedsMl: Array.isArray(log.feeds_ml) && log.feeds_ml.length ? log.feeds_ml : null,
+          probiotics: Boolean(log.probiotics),
+          vitaminD: Boolean(log.vitamin_d),
+          bath: Boolean(log.bath),
           notes: log.notes || ''
         };
       });
@@ -4948,6 +5985,45 @@
         ctx.save();
         drawPillTag('150 mL/kg', yTop, true);
         drawPillTag('120 mL/kg', yBot, false);
+
+        // Draw stool texture dot + wet diaper count cleanly above each bar
+        const meta = chart.getDatasetMeta(0);
+        const stoolColors = {
+          soft: '#16a34a',
+          formed: '#2563eb',
+          hard: '#ea580c',
+          watery: '#ca8a04',
+          none: '#cbd5e1'
+        };
+        if (meta && Array.isArray(meta.data) && series.length <= 32) {
+          const compact = series.length > 18;
+          series.forEach((item, i) => {
+            const bar = meta.data[i];
+            if (!bar) return;
+            const bx = bar.x;
+            const by = bar.y;
+
+            // Stool color indicator dot right above bar
+            const dotY = Math.max(chartArea.top + 8, by - 8);
+            ctx.beginPath();
+            ctx.arc(bx, dotY, compact ? 3.2 : 4, 0, Math.PI * 2);
+            ctx.fillStyle = stoolColors[item.stoolTexture] || stoolColors.none;
+            ctx.fill();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            // Wet diaper count label right above the stool dot
+            if (item.wetDiapers != null && !compact) {
+              const wetY = Math.max(chartArea.top + 8, dotY - 12);
+              ctx.font = '700 10px "Plus Jakarta Sans", "Noto Sans TC", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = item.wetDiapers < 5 ? '#dc2626' : '#2d6a9f';
+              ctx.fillText(`💧${item.wetDiapers}`, bx, wetY);
+            }
+          });
+        }
         ctx.restore();
       }
     };
@@ -4964,6 +6040,10 @@
       const passBadge = document.getElementById('milkKpiPassBadge');
       const avgVal = document.getElementById('milkKpiAvgVal');
       const avgSub = document.getElementById('milkKpiAvgSub');
+      const wetCard = document.getElementById('milkKpiWetCard');
+      const wetBadge = document.getElementById('milkKpiWetBadge');
+      const wetVal = document.getElementById('milkKpiWetVal');
+      const wetSub = document.getElementById('milkKpiWetSub');
       const solidsBadge = document.getElementById('milkSolidsBadge');
 
       if (!wrapEl) return;
@@ -5034,6 +6114,28 @@
       avgVal.textContent = `${avgMl} mL/日`;
       avgSub.textContent = `近 ${recent7.length} 筆有效紀錄${avgPerKg != null ? `｜日均 ${avgPerKg.toFixed(1)} mL/kg` : ''}`;
 
+      // KPI 4: Wet diapers tracking (red flag < 5-6/day)
+      if (wetCard && wetBadge && wetVal && wetSub) {
+        const wetLogs = allSeries.filter(x => x.wetDiapers != null);
+        if (wetLogs.length) {
+          const latestWet = wetLogs[wetLogs.length - 1];
+          const recentWet7 = wetLogs.slice(-7);
+          const avgWet = recentWet7.reduce((s, x) => s + x.wetDiapers, 0) / recentWet7.length;
+          const wetLevel = latestWet.wetDiapers >= 5 ? 'green' : (latestWet.wetDiapers === 4 ? 'yellow' : 'red');
+          wetCard.className = `milk-kpi-card status-${wetLevel}`;
+          wetBadge.className = `milk-status-pill ${wetLevel}`;
+          wetBadge.textContent = latestWet.wetDiapers >= 5 ? '💧 水分充足' : (latestWet.wetDiapers === 4 ? '⚠️ 略少觀察' : '🚨 少於 5 片警戒');
+          wetVal.textContent = `${latestWet.wetDiapers} 片`;
+          wetSub.textContent = `${latestWet.date.slice(5)}（D${latestWet.dayAge}）｜近 ${recentWet7.length} 日均值 ${avgWet.toFixed(1)} 片/日`;
+        } else {
+          wetCard.className = 'milk-kpi-card';
+          wetBadge.className = 'milk-status-pill neutral';
+          wetBadge.textContent = '待記錄';
+          wetVal.textContent = '—';
+          wetSub.textContent = '填寫下方濕尿片欄位即自動追蹤';
+        }
+      }
+
       // Ensure canvas exists (in case previously replaced with empty/fallback message)
       let canvas = document.getElementById('dailyMilkChart');
       if (!canvas) {
@@ -5054,7 +6156,7 @@
 
       const maxMilk = Math.max(...displaySeries.map(d => d.milkMl), 0);
       const maxBand = Math.max(...displaySeries.map(d => d.bandMaxExact || 0), 0);
-      const yMax = Math.ceil((Math.max(maxMilk, maxBand) + 60) / 100) * 100;
+      const yMax = Math.ceil((Math.max(maxMilk, maxBand) + 120) / 100) * 100;
 
       if (dailyMilkChart) {
         dailyMilkChart.destroy();
@@ -5145,6 +6247,22 @@
                   if (item.isSharpDrop && item.avg7d != null) {
                     lines.push(`⚠️ 較前 7 筆均值（${Math.round(item.avg7d)} mL）急跌 ${item.dropPct.toFixed(0)}%`);
                   }
+                  if (item.feedsMl) {
+                    lines.push(`逐餐明細（共 ${item.feedsMl.length} 餐）：${item.feedsMl.join(' + ')} mL`);
+                  } else if (item.feedsCount) {
+                    lines.push(`餐數：共 ${item.feedsCount} 餐（均 ${Math.round(item.milkMl / item.feedsCount)} mL/餐）`);
+                  }
+                  if (item.wetDiapers != null) {
+                    lines.push(`重濕尿片：${item.wetDiapers} 片${item.wetDiapers < 5 ? '（⚠️ 低於 5 片留意水分）' : '（✅ 充足）'}`);
+                  }
+                  const careFlags = [
+                    item.probiotics ? '🦠 益生菌' : '',
+                    item.vitaminD ? '☀️ 維 D' : '',
+                    item.bath ? '🛁 沖涼' : ''
+                  ].filter(Boolean);
+                  if (careFlags.length) {
+                    lines.push(`護理：${careFlags.join(' · ')}`);
+                  }
                   if (item.stool) {
                     lines.push(...wrapTooltipLine('便便：', item.stool, 26));
                   } else {
@@ -5190,6 +6308,19 @@
       document.getElementById('resMilkRange').textContent = `${minMl} – ${maxMl} mL/日`;
       document.getElementById('resMilkPerKg').textContent = `目前約 ${mlPerKg.toFixed(1)} mL/kg/日`;
       document.getElementById('resPerFeed').textContent = `約 ${perFeed} mL/餐`;
+      const perFeedHintEl = document.getElementById('resPerFeedHint');
+      if (perFeedHintEl) {
+        const logs = Array.isArray(state?.daily_logs) ? [...state.daily_logs].reverse() : [];
+        const withFeeds = logs.find(l => Array.isArray(l.feeds_ml) && l.feeds_ml.length);
+        const withCount = logs.find(l => l.milk_ml != null && l.feeds_count);
+        if (withFeeds) {
+          perFeedHintEl.textContent = `最新實測（${withFeeds.date.slice(5)}）：${withFeeds.feeds_ml.join('+')} mL（共 ${withFeeds.feeds_ml.length} 餐）`;
+        } else if (withCount) {
+          perFeedHintEl.textContent = `最新實測（${withCount.date.slice(5)}）：${withCount.milk_ml} mL ÷ ${withCount.feeds_count} 餐`;
+        } else {
+          perFeedHintEl.textContent = `依輸入奶量與餐數即時推算`;
+        }
+      }
       document.getElementById('resDaysPerTin').textContent = `約 ${daysPerTin.toFixed(1)} 日/罐`;
       document.getElementById('resStockDays').textContent = `約 ${totalStockDays.toFixed(1)} 日`;
 
@@ -5366,16 +6497,31 @@
       return { netW, rangeW, condZh, calH };
     }
 
+    function renderFeedTapPills() {
+      const row = document.getElementById('feedPillsRow');
+      if (!row) return;
+      if (!addFeedsQueue.length) {
+        row.innerHTML = '<span>點擊上方餐量掣逐餐累加（會自動填入總奶量並記錄餐數）</span>';
+        return;
+      }
+      const total = addFeedsQueue.reduce((s, v) => s + v, 0);
+      row.innerHTML = addFeedsQueue.map((ml, idx) =>
+        `<span class="feed-pill">第 ${idx + 1} 餐 ${ml}</span>`
+      ).join('') + `<strong style="margin-left:4px;color:var(--primary-dark);">= ${total} mL（共 ${addFeedsQueue.length} 餐）</strong>`;
+    }
+
     function updateAddFormPreview() {
       const dateVal = document.getElementById('addDate').value;
-      if (dateVal) {
-        const dAge = calcDayAge(state.profile.birth_date, dateVal);
+      const dAge = dateVal ? calcDayAge(state.profile.birth_date, dateVal) : null;
+      if (dAge != null) {
         document.getElementById('addDayAgeTag').textContent = `D${dAge}`;
       }
       const rawW = parseFloat(document.getElementById('addWeight').value);
       const cond = document.getElementById('addCondition').value;
       const rawH = parseFloat(document.getElementById('addHeight').value);
       const hMethod = document.getElementById('addHeightMethod').value;
+      const rawHead = parseFloat(document.getElementById('addHead').value);
+      const wetDiapers = parseInt(document.getElementById('addWetDiapers').value, 10);
 
       const { netW, rangeW, calH } = computeCalibratedPreview(rawW, cond, rawH, hMethod);
       const parts = [];
@@ -5385,11 +6531,23 @@
         parts.push(`⚖️ 推算淨重：<strong>${netW.toFixed(2)} kg</strong> ${rangeStr} → 建議奶量 <strong>${milkLo}–${milkHi} mL/日</strong>`);
       }
       if (calH != null) {
-        parts.push(`📏 身長：實測 ${rawH.toFixed(1)} cm → <strong>量床推算 ${calH.toFixed(1)} cm</strong>`);
+        const whoL = dAge != null ? calcWhoLengthPercentile(Math.max(0, dAge - 1), calH) : null;
+        parts.push(`📏 身長：實測 ${rawH.toFixed(1)} cm → <strong>量床推算 ${calH.toFixed(1)} cm</strong>${whoL ? `（WHO P${Math.round(whoL.pct)}）` : ''}`);
+      }
+      if (!isNaN(rawHead) && rawHead > 0) {
+        const whoHd = dAge != null ? calcWhoHeadPercentile(Math.max(0, dAge - 1), rawHead) : null;
+        parts.push(`🧠 頭圍：<strong>${rawHead.toFixed(1)} cm</strong>${whoHd ? `（WHO P${Math.round(whoHd.pct)}｜同日齡 P50 為 ${whoHd.p50.toFixed(1)} cm）` : ''}`);
+      }
+      if (!isNaN(wetDiapers) && wetDiapers >= 0) {
+        if (wetDiapers < 5) {
+          parts.push(`<span style="color:var(--danger);font-weight:700;">🚨 重濕尿片 ${wetDiapers} 片（低於 5–6 片/日基準，請留意補奶與水分！）</span>`);
+        } else {
+          parts.push(`💧 重濕尿片：<strong>${wetDiapers} 片</strong>（達標充足）`);
+        }
       }
       document.getElementById('addLivePreview').innerHTML = parts.length
         ? parts.map(p => `<span>${p}</span>`).join('')
-        : '<span>💡 輸入體重或身長後，系統會自動套用校準規則並預覽推算淨重與量床身長。</span>';
+        : '<span>💡 輸入體重、身長、頭圍或濕尿片後，系統會自動套用校準規則並即時預覽。</span>';
     }
 
     async function handleQuickAddSubmit(e) {
@@ -5401,7 +6559,13 @@
       const cond = document.getElementById('addCondition').value;
       const rawH = parseFloat(document.getElementById('addHeight').value);
       const hMethod = document.getElementById('addHeightMethod').value;
+      const rawHead = parseFloat(document.getElementById('addHead').value);
       const milk = parseFloat(document.getElementById('addMilk').value);
+      const wetDiapersRaw = document.getElementById('addWetDiapers').value.trim();
+      const wetDiapers = wetDiapersRaw !== '' ? parseInt(wetDiapersRaw, 10) : null;
+      const probiotics = document.getElementById('addProbiotics').checked;
+      const vitaminD = document.getElementById('addVitD').checked;
+      const bath = document.getElementById('addBath').checked;
       const stoolCountRaw = parseInt(document.getElementById('addStoolCount').value, 10);
       const stoolCount = isNaN(stoolCountRaw) || stoolCountRaw < 0 ? 0 : stoolCountRaw;
       let stoolTexture = document.getElementById('addStoolTexture').value || 'none';
@@ -5411,11 +6575,14 @@
 
       const hasWeight = !isNaN(rawW) && rawW > 0;
       const hasHeight = !isNaN(rawH) && rawH > 0;
+      const hasHead = !isNaN(rawHead) && rawHead > 0;
       const hasMilk = !isNaN(milk) && milk > 0;
+      const hasWet = wetDiapers != null && !isNaN(wetDiapers) && wetDiapers >= 0;
+      const hasCare = probiotics || vitaminD || bath;
       const hasStoolInput = stoolCount > 0 || stoolTexture !== 'none' || !!stool;
 
-      if (!hasWeight && !hasHeight && !hasMilk && !hasStoolInput && !notes) {
-        showToast('請至少填寫一項體重、身長、奶量、排便或備註');
+      if (!hasWeight && !hasHeight && !hasHead && !hasMilk && !hasWet && !hasCare && !hasStoolInput && !notes) {
+        showToast('請至少填寫一項體重、身長、頭圍、奶量、尿片、排便或備註');
         return;
       }
 
@@ -5431,9 +6598,9 @@
       const { netW, rangeW, condZh, calH } = computeCalibratedPreview(rawW, cond, rawH, hMethod);
 
       try {
-        if (hasWeight || hasHeight) {
+        if (hasWeight || hasHeight || hasHead) {
           const isAnchor = hasWeight && (cond === 'mchc_naked' || cond === 'home_naked');
-          state.measurements.push({
+          const measRec = {
             date,
             day_age: dayAge,
             raw_weight_kg: hasWeight ? rawW : null,
@@ -5448,48 +6615,80 @@
             calibrated_height_cm: hasHeight ? calH : null,
             height_method: hasHeight ? hMethod : null,
             exclude_from_trend: false,
-            notes: [notes, stool ? `便便：${stool}` : '', hasMilk ? `奶量：${milk} mL` : ''].filter(Boolean).join('；')
-          });
+            notes: [notes, hasHead ? `頭圍：${rawHead.toFixed(1)} cm` : '', stool ? `便便：${stool}` : '', hasMilk ? `奶量：${milk} mL` : ''].filter(Boolean).join('；')
+          };
+          if (hasHead) measRec.head_circumference_cm = Number(rawHead.toFixed(1));
+          state.measurements.push(measRec);
           state.measurements.sort((a, b) => a.date.localeCompare(b.date) || a.day_age - b.day_age);
         }
 
-        if (hasMilk || hasStoolInput || notes) {
+        if (hasMilk || hasWet || hasCare || hasStoolInput || notes) {
           const texMeta = STOOL_TEXTURE_META[stoolTexture] || STOOL_TEXTURE_META.none;
           const defaultStoolText = stoolCount > 0 ? `${stoolCount} 次（${texMeta.label}）` : '無';
           const stoolText = stool || defaultStoolText;
+          const feedsMlSnapshot = addFeedsQueue.length && addFeedsQueue.reduce((s, v) => s + v, 0) === milk
+            ? [...addFeedsQueue]
+            : null;
+          const autoCareNote = [
+            feedsMlSnapshot ? `共 ${feedsMlSnapshot.length} 餐（${feedsMlSnapshot.join('+')} mL）` : '',
+            hasWet ? `小便 ${wetDiapers} 片` : '',
+            probiotics ? '益生菌' : '',
+            vitaminD ? '維生素 D' : '',
+            bath ? '沖涼' : ''
+          ].filter(Boolean).join('、');
+          const combinedNote = [notes, autoCareNote].filter(Boolean).join('；');
+
           const existingIdx = state.daily_logs.findIndex(l => l.date === date);
           if (existingIdx !== -1) {
             const existing = state.daily_logs[existingIdx];
             if (hasMilk) existing.milk_ml = milk;
+            if (feedsMlSnapshot) {
+              existing.feeds_ml = feedsMlSnapshot;
+              existing.feeds_count = feedsMlSnapshot.length;
+            }
+            if (hasWet) existing.wet_diapers = wetDiapers;
+            if (probiotics) existing.probiotics = true;
+            if (vitaminD) existing.vitamin_d = true;
+            if (bath) existing.bath = true;
             if (hasStoolInput || existing.stool_count == null) {
               existing.stool_count = stoolCount;
               existing.stool_texture = stoolTexture;
-              if (stool || existing.stool == null || existing.stool === '') {
-                existing.stool = stoolText;
-              } else if (hasStoolInput) {
+              if (stool || existing.stool == null || existing.stool === '' || hasStoolInput) {
                 existing.stool = stoolText;
               }
             }
-            if (notes) {
-              existing.notes = existing.notes ? `${existing.notes} ${notes}` : notes;
+            if (combinedNote) {
+              existing.notes = existing.notes ? `${existing.notes} ${combinedNote}` : combinedNote;
             }
           } else {
-            state.daily_logs.push({
+            const newLog = {
               date,
               day_age: dayAge,
               milk_ml: hasMilk ? milk : null,
               stool: stoolText,
               stool_count: stoolCount,
               stool_texture: stoolTexture,
-              category: hasWeight || hasHeight ? '體重與消化' : (hasStoolInput ? '餵養與消化' : '日常紀錄'),
-              notes: notes || (hasMilk ? `當日總奶量 ${milk} mL` : stoolText)
-            });
+              category: hasWeight || hasHeight || hasHead ? '體重與消化' : (hasStoolInput ? '餵養與消化' : '日常紀錄'),
+              notes: combinedNote || (hasMilk ? `當日總奶量 ${milk} mL` : stoolText)
+            };
+            if (feedsMlSnapshot) {
+              newLog.feeds_ml = feedsMlSnapshot;
+              newLog.feeds_count = feedsMlSnapshot.length;
+            }
+            if (hasWet) newLog.wet_diapers = wetDiapers;
+            newLog.probiotics = probiotics;
+            newLog.vitamin_d = vitaminD;
+            newLog.bath = bath;
+            state.daily_logs.push(newLog);
             state.daily_logs.sort((a, b) => a.date.localeCompare(b.date));
           }
         }
 
         if (hasMilk && state.nutrition?.daily_intake) {
           state.nutrition.daily_intake.latest_total_ml = milk;
+          if (addFeedsQueue.length && addFeedsQueue.reduce((s, v) => s + v, 0) === milk) {
+            state.nutrition.daily_intake.feeds_per_day = addFeedsQueue.length;
+          }
         }
 
         const result = await persistState(`log D${dayAge} ${date}`);
@@ -5505,11 +6704,18 @@
 
         document.getElementById('addWeight').value = '';
         document.getElementById('addHeight').value = '';
+        document.getElementById('addHead').value = '';
         document.getElementById('addMilk').value = '';
+        document.getElementById('addWetDiapers').value = '';
+        document.getElementById('addProbiotics').checked = false;
+        document.getElementById('addVitD').checked = false;
+        document.getElementById('addBath').checked = false;
         document.getElementById('addStoolCount').value = '0';
         document.getElementById('addStoolTexture').value = 'none';
         document.getElementById('addStool').value = '';
         document.getElementById('addNotes').value = '';
+        addFeedsQueue = [];
+        renderFeedTapPills();
         updateAddFormPreview();
         showToast(
           result.mode === 'cloud'
@@ -5546,12 +6752,18 @@
             netW = `<strong>${m.estimated_net_weight_kg.toFixed(3).replace(/0$/, '')}</strong> kg`;
           }
         }
-        let hStr = '—';
+        const hParts = [];
         if (m.raw_height_cm != null) {
-          hStr = m.height_method === 'home_tape'
-            ? `${m.raw_height_cm.toFixed(1)} cm <span class="badge badge-amber">量床 ≈ ${m.calibrated_height_cm.toFixed(1)}</span>`
-            : `<strong>${m.raw_height_cm.toFixed(1)} cm</strong> <span class="badge badge-green">標準</span>`;
+          hParts.push(
+            m.height_method === 'home_tape'
+              ? `${m.raw_height_cm.toFixed(1)} cm <span class="badge badge-amber">量床 ≈ ${m.calibrated_height_cm.toFixed(1)}</span>`
+              : `<strong>${m.raw_height_cm.toFixed(1)} cm</strong> <span class="badge badge-green">標準</span>`
+          );
         }
+        if (m.head_circumference_cm != null) {
+          hParts.push(`<span class="badge badge-blue">頭圍 ${Number(m.head_circumference_cm).toFixed(1)} cm</span>`);
+        }
+        const hStr = hParts.length ? hParts.join(' ') : '—';
         const condBadge = m.is_official_anchor
           ? `<span class="badge badge-green">★ ${m.weight_condition_zh}</span>`
           : (m.exclude_from_trend
@@ -5571,15 +6783,22 @@
     }
 
     // =========================================================================
-    // 10B. STOOL TREND VISUALIZATION
+    // 10B. STOOL TREND VISUALIZATION (TRUE 21-DAY CALENDAR + GAP COUNTER)
     // =========================================================================
     const STOOL_TEXTURE_META = {
-      soft:   { label: '黃軟', full: '黃軟／軟便', cls: 'stool-soft' },
-      formed: { label: '成形', full: '成形',       cls: 'stool-formed' },
-      hard:   { label: '硬粒', full: '硬粒／偏硬', cls: 'stool-hard' },
-      watery: { label: '稀水', full: '稀水',       cls: 'stool-watery' },
-      none:   { label: '無',   full: '無排便',     cls: 'stool-none' }
+      soft:     { label: '黃軟', full: '黃軟／軟便', cls: 'stool-soft' },
+      formed:   { label: '成形', full: '成形',       cls: 'stool-formed' },
+      hard:     { label: '硬粒', full: '硬粒／偏硬', cls: 'stool-hard' },
+      watery:   { label: '稀水', full: '稀水',       cls: 'stool-watery' },
+      none:     { label: '無',   full: '無排便',     cls: 'stool-none' },
+      unlogged: { label: '未記', full: '當日未記錄', cls: 'stool-unlogged' }
     };
+
+    function addDaysYMD(ymd, deltaDays) {
+      const dt = parseYMD(ymd);
+      dt.setDate(dt.getDate() + deltaDays);
+      return formatYMD(dt);
+    }
 
     function renderStoolTrend() {
       const timelineEl = document.getElementById('stoolTimeline');
@@ -5589,56 +6808,89 @@
       if (!timelineEl || !statsEl || !detailEl) return;
 
       const allLogs = Array.isArray(state.daily_logs) ? [...state.daily_logs].sort((a, b) => a.date.localeCompare(b.date)) : [];
-      const structured = allLogs.filter(l => l.stool_count != null || l.stool_texture != null);
-      const sourceLogs = structured.length ? structured : allLogs;
-      const windowLogs = sourceLogs.slice(-21);
+      const logByDate = new Map();
+      allLogs.forEach(l => {
+        if (l && l.date) logByDate.set(l.date, l);
+      });
 
       timelineEl.innerHTML = '';
       statsEl.innerHTML = '';
 
-      if (!windowLogs.length) {
+      if (!allLogs.length) {
         if (rangeBadgeEl) rangeBadgeEl.textContent = '尚無數據';
         detailEl.textContent = '暫未有結構化排便紀錄，請使用上方表單新增。';
         return;
       }
 
-      const first = windowLogs[0];
-      const last = windowLogs[windowLogs.length - 1];
+      const todayYMD = formatYMD(new Date());
+      const latestLogDate = allLogs[allLogs.length - 1].date;
+      const endYMD = todayYMD > latestLogDate ? todayYMD : latestLogDate;
+
+      // Build true consecutive 21 calendar days ending on endYMD
+      const calendarDays = [];
+      for (let offset = -20; offset <= 0; offset++) {
+        const dStr = addDaysYMD(endYMD, offset);
+        const log = logByDate.get(dStr) || null;
+        calendarDays.push({
+          date: dStr,
+          dayAge: calcDayAge(state.profile.birth_date, dStr),
+          log
+        });
+      }
+
+      const firstCal = calendarDays[0];
+      const lastCal = calendarDays[calendarDays.length - 1];
       if (rangeBadgeEl) {
-        rangeBadgeEl.textContent = `D${first.day_age}–D${last.day_age}（共 ${windowLogs.length} 日）`;
+        rangeBadgeEl.textContent = `連續 21 日日曆（D${firstCal.dayAge}–D${lastCal.dayAge}）`;
       }
 
       // Compute summary stats
-      const latestPoop = [...sourceLogs].reverse().find(l => (Number(l.stool_count) || 0) > 0) || null;
-      const last7 = windowLogs.slice(-7);
-      const last7Count = last7.reduce((acc, l) => acc + (Number(l.stool_count) || 0), 0);
+      const latestPoop = [...allLogs].reverse().find(l => (Number(l.stool_count) || 0) > 0) || null;
+      const daysSincePoop = latestPoop ? Math.max(0, diffDays(latestPoop.date, endYMD)) : null;
+      const last7Cal = calendarDays.slice(-7);
+      const last7Count = last7Cal.reduce((acc, c) => acc + (c.log ? (Number(c.log.stool_count) || 0) : 0), 0);
+      const loggedDays21 = calendarDays.filter(c => c.log && (c.log.stool_count != null || c.log.stool_texture != null)).length;
+
       let softStreak = 0;
-      for (let i = windowLogs.length - 1; i >= 0; i--) {
-        if (windowLogs[i].stool_texture === 'soft') softStreak++;
+      const structuredAll = allLogs.filter(l => l.stool_count != null || l.stool_texture != null);
+      for (let i = structuredAll.length - 1; i >= 0; i--) {
+        if (structuredAll[i].stool_texture === 'soft') softStreak++;
         else break;
       }
 
+      const gapStatus = daysSincePoop == null
+        ? ''
+        : (daysSincePoop <= 1 ? 'good' : (daysSincePoop <= 3 ? 'warn' : 'alert'));
+
       const statItems = [
+        {
+          label: '距上次排便',
+          value: daysSincePoop != null ? (daysSincePoop === 0 ? '今日有便便' : `已過 ${daysSincePoop} 日`) : '暫無',
+          cls: gapStatus
+        },
         {
           label: '最近排便日',
           value: latestPoop ? `${latestPoop.date.slice(5).replace('-', '/')}（D${latestPoop.day_age}）` : '暫無',
-          good: !!latestPoop && latestPoop.date === last.date
+          cls: daysSincePoop != null && daysSincePoop <= 1 ? 'good' : ''
         },
         {
           label: '近 7 日排便次數',
           value: `${last7Count} 次`,
-          good: last7Count >= 4
+          cls: last7Count >= 4 ? 'good' : (last7Count >= 2 ? 'warn' : '')
         },
         {
-          label: '連續黃軟天數',
-          value: `${softStreak} 天`,
-          good: softStreak >= 2
+          label: '近 21 日已記錄',
+          value: `${loggedDays21} / 21 日`,
+          cls: ''
         }
       ];
+      if (softStreak >= 2) {
+        statItems.push({ label: '連續黃軟', value: `${softStreak} 天`, cls: 'good' });
+      }
 
       statItems.forEach(item => {
         const badge = document.createElement('span');
-        badge.className = `stool-stat-badge${item.good ? ' good' : ''}`;
+        badge.className = `stool-stat-badge${item.cls ? ' ' + item.cls : ''}`;
         const lbl = document.createElement('span');
         lbl.textContent = `${item.label}：`;
         const val = document.createElement('strong');
@@ -5647,48 +6899,71 @@
         statsEl.appendChild(badge);
       });
 
-      const showDetail = (log, cellBtn) => {
+      const showDetail = (dayObj, cellBtn) => {
         timelineEl.querySelectorAll('.stool-cell').forEach(el => el.classList.remove('active'));
         if (cellBtn) cellBtn.classList.add('active');
+        const log = dayObj.log;
+        if (!log || (log.stool_count == null && log.stool_texture == null && log.milk_ml == null)) {
+          detailEl.textContent = `${dayObj.date}（D${dayObj.dayAge}）｜ 尚無當日紀錄（可使用上方表單補錄）。`;
+          return;
+        }
         const texKey = log.stool_texture || ((Number(log.stool_count) || 0) === 0 ? 'none' : 'soft');
         const meta = STOOL_TEXTURE_META[texKey] || STOOL_TEXTURE_META.none;
         const cnt = log.stool_count != null ? `${log.stool_count} 次` : '—';
         const milkPart = log.milk_ml != null ? ` ｜ 奶量 ${log.milk_ml} mL` : '';
+        const wetPart = log.wet_diapers != null ? ` ｜ 💧濕片 ${log.wet_diapers} 片` : '';
+        const careParts = [
+          log.probiotics ? '🦠益生菌' : '',
+          log.vitamin_d ? '☀️維D' : '',
+          log.bath ? '🛁沖涼' : ''
+        ].filter(Boolean);
+        const careStr = careParts.length ? ` ｜ ${careParts.join(' ')}` : '';
         const stoolDesc = log.stool ? ` ｜ ${log.stool}` : '';
-        detailEl.textContent = `${log.date}（D${log.day_age}）｜ 排便：${cnt}（${meta.full}）${milkPart}${stoolDesc}`;
+        detailEl.textContent = `${dayObj.date}（D${dayObj.dayAge}）｜ 排便：${cnt}（${meta.full}）${milkPart}${wetPart}${careStr}${stoolDesc}`;
       };
 
-      let lastBtn = null;
-      windowLogs.forEach(log => {
-        const count = log.stool_count != null ? Number(log.stool_count) : null;
-        const texKey = log.stool_texture || (count === 0 ? 'none' : 'none');
-        const meta = STOOL_TEXTURE_META[texKey] || STOOL_TEXTURE_META.none;
+      let defaultBtn = null;
+      let defaultDayObj = null;
+      calendarDays.forEach(dayObj => {
+        const log = dayObj.log;
+        const hasStructured = log && (log.stool_count != null || log.stool_texture != null);
+        const count = hasStructured && log.stool_count != null ? Number(log.stool_count) : null;
+        const texKey = hasStructured
+          ? (log.stool_texture || (count === 0 ? 'none' : 'soft'))
+          : 'unlogged';
+        const meta = STOOL_TEXTURE_META[texKey] || STOOL_TEXTURE_META.unlogged;
 
         const cell = document.createElement('button');
         cell.type = 'button';
         cell.className = `stool-cell ${meta.cls}`;
-        cell.title = `${log.date}（D${log.day_age}）${count != null ? count + '次' : ''}・${meta.full}${log.stool ? '：' + log.stool : ''}`;
+        cell.title = hasStructured
+          ? `${dayObj.date}（D${dayObj.dayAge}）${count != null ? count + '次' : ''}・${meta.full}${log.stool ? '：' + log.stool : ''}`
+          : `${dayObj.date}（D${dayObj.dayAge}）未記錄`;
 
         const dEl = document.createElement('span');
         dEl.className = 'stool-cell-date';
-        dEl.textContent = log.date.slice(5).replace('-', '/');
+        dEl.textContent = dayObj.date.slice(5).replace('-', '/');
 
         const cEl = document.createElement('span');
         cEl.className = 'stool-cell-count';
-        cEl.textContent = count == null ? '-' : (count === 0 ? '0' : String(count));
+        cEl.textContent = !hasStructured ? '·' : (count == null ? '-' : String(count));
 
         const lEl = document.createElement('span');
         lEl.className = 'stool-cell-label';
         lEl.textContent = meta.label;
 
         cell.append(dEl, cEl, lEl);
-        cell.addEventListener('click', () => showDetail(log, cell));
+        cell.addEventListener('click', () => showDetail(dayObj, cell));
         timelineEl.appendChild(cell);
-        lastBtn = cell;
+
+        if (hasStructured) {
+          defaultBtn = cell;
+          defaultDayObj = dayObj;
+        }
       });
 
-      if (last && lastBtn) {
-        showDetail(last, lastBtn);
+      if (defaultDayObj && defaultBtn) {
+        showDetail(defaultDayObj, defaultBtn);
       }
     }
 
@@ -5921,6 +7196,7 @@
       renderStoolTrend();
       renderChecklist();
       renderHistoryTable();
+      renderDynamicQuickRef();
       renderDadResearch();
     }
 
@@ -6007,9 +7283,47 @@
 
       // Quick Add form
       document.getElementById('addDate').value = formatYMD(new Date());
-      ['addDate', 'addWeight', 'addCondition', 'addHeight', 'addHeightMethod'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateAddFormPreview);
-        document.getElementById(id).addEventListener('change', updateAddFormPreview);
+      ['addDate', 'addWeight', 'addCondition', 'addHeight', 'addHeightMethod', 'addHead', 'addWetDiapers'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', updateAddFormPreview);
+        el.addEventListener('change', updateAddFormPreview);
+      });
+      document.querySelectorAll('#feedTapBtns .feed-chip-btn[data-ml]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ml = parseInt(btn.dataset.ml, 10);
+          if (!isNaN(ml) && ml > 0) {
+            addFeedsQueue.push(ml);
+            const total = addFeedsQueue.reduce((s, v) => s + v, 0);
+            document.getElementById('addMilk').value = String(total);
+            renderFeedTapPills();
+          }
+        });
+      });
+      const btnFeedUndo = document.getElementById('btnFeedUndo');
+      if (btnFeedUndo) {
+        btnFeedUndo.addEventListener('click', () => {
+          addFeedsQueue.pop();
+          const total = addFeedsQueue.reduce((s, v) => s + v, 0);
+          document.getElementById('addMilk').value = total > 0 ? String(total) : '';
+          renderFeedTapPills();
+        });
+      }
+      const btnFeedClear = document.getElementById('btnFeedClear');
+      if (btnFeedClear) {
+        btnFeedClear.addEventListener('click', () => {
+          addFeedsQueue = [];
+          document.getElementById('addMilk').value = '';
+          renderFeedTapPills();
+        });
+      }
+      document.getElementById('addMilk').addEventListener('input', () => {
+        const val = parseFloat(document.getElementById('addMilk').value);
+        const qSum = addFeedsQueue.reduce((s, v) => s + v, 0);
+        if (addFeedsQueue.length && val !== qSum) {
+          addFeedsQueue = [];
+          renderFeedTapPills();
+        }
       });
       const syncStoolCountAndTexture = () => {
         const countEl = document.getElementById('addStoolCount');

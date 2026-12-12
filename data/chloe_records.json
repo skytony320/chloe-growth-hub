@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "project": "Chloe Growth Hub（駱清嵐成長檔案）",
     "created_at": "2026-12-06",
-    "last_updated": "2026-12-12",
+    "last_updated": "2026-12-13",
     "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
   },
   "profile": {
@@ -1462,15 +1462,6 @@
       "notes": "2026-12-03/04 百日前後用新家用磅做一次純裸重錨點校準"
     },
     {
-      "id": "ms-d103-100day-banquet",
-      "title": "順利舉行百日宴（D103）",
-      "category": "家庭里程碑",
-      "target_date": "2026-12-06",
-      "completed_date": "2026-12-06",
-      "status": "completed",
-      "notes": "2026-12-06（D103）順利舉行百日宴"
-    },
-    {
       "id": "ms-d103-100days",
       "title": "順利舉行百日宴（D103）",
       "category": "里程碑",
@@ -1672,7 +1663,12 @@
       "stool_count": 5,
       "stool_texture": "soft",
       "category": "餵養與消化",
-      "notes": "共 6 餐，小便 6 片；22:30 飲 150-30 mL。"
+      "notes": "共 6 餐，小便 6 片；22:30 飲 150-30 mL。",
+      "wet_diapers": 6,
+      "feeds_count": 6,
+      "probiotics": false,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-11-20",
@@ -1682,7 +1678,12 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "餵養",
-      "notes": "共 6 餐，小便 6 片。"
+      "notes": "共 6 餐，小便 6 片。",
+      "wet_diapers": 6,
+      "feeds_count": 6,
+      "probiotics": false,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-11-21",
@@ -1692,7 +1693,12 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "餵養",
-      "notes": "共 5 餐，小便 3 片（後兩餐漏填）；10:15 飲 150-30 mL；加益生菌 + 維 D 5 滴。"
+      "notes": "共 5 餐，小便 3 片（後兩餐漏填）；10:15 飲 150-30 mL；加益生菌 + 維 D 5 滴。",
+      "wet_diapers": 3,
+      "feeds_count": 5,
+      "probiotics": true,
+      "vitamin_d": true,
+      "bath": false
     },
     {
       "date": "2026-11-22",
@@ -1702,7 +1708,12 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "餵養",
-      "notes": "共 6 餐（含凌晨 01:15 夜奶 100 mL），小便 6 片；備註「乖」。"
+      "notes": "共 6 餐（含凌晨 01:15 夜奶 100 mL），小便 6 片；備註「乖」。",
+      "wet_diapers": 6,
+      "feeds_count": 6,
+      "probiotics": false,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-11-23",
@@ -1712,7 +1723,12 @@
       "stool_count": 2,
       "stool_texture": "hard",
       "category": "餵養與消化",
-      "notes": "共 5 餐，小便 4 片（+1 大）；加益生菌 + 維 D 5 滴。"
+      "notes": "共 5 餐，小便 4 片（+1 大）；加益生菌 + 維 D 5 滴。",
+      "wet_diapers": 4,
+      "feeds_count": 5,
+      "probiotics": true,
+      "vitamin_d": true,
+      "bath": false
     },
     {
       "date": "2026-11-24",
@@ -1722,7 +1738,12 @@
       "stool_count": 2,
       "stool_texture": "hard",
       "category": "餵養與消化",
-      "notes": "共 6 餐，小便 3 片（部分漏填）；加 5 滴益生菌 + 維 D。"
+      "notes": "共 6 餐，小便 3 片（部分漏填）；加 5 滴益生菌 + 維 D。",
+      "wet_diapers": 3,
+      "feeds_count": 6,
+      "probiotics": true,
+      "vitamin_d": true,
+      "bath": false
     },
     {
       "date": "2026-11-25",
@@ -1732,7 +1753,12 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "餵養",
-      "notes": "共 6 餐，小便 6 片。"
+      "notes": "共 6 餐，小便 6 片。",
+      "wet_diapers": 6,
+      "feeds_count": 6,
+      "probiotics": false,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-11-26",
@@ -1742,7 +1768,12 @@
       "stool_count": 1,
       "stool_texture": "hard",
       "category": "餵養與消化",
-      "notes": "共 6 餐，小便 6 片。"
+      "notes": "共 6 餐，小便 6 片。",
+      "wet_diapers": 6,
+      "feeds_count": 6,
+      "probiotics": false,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-11-27",
@@ -1752,7 +1783,12 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "餵養",
-      "notes": "共 7 餐，小便 7 片；加 3 滴維生素、沖涼。"
+      "notes": "共 7 餐，小便 7 片；加 3 滴維生素、沖涼。",
+      "wet_diapers": 7,
+      "feeds_count": 7,
+      "probiotics": false,
+      "vitamin_d": true,
+      "bath": true
     },
     {
       "date": "2026-11-28",
@@ -1762,7 +1798,12 @@
       "stool_count": 1,
       "stool_texture": "hard",
       "category": "體重與消化",
-      "notes": "共 5 餐，小便 4 片（+1 大）；體重 6.2 kg（連衣）；加 3 滴益生菌。"
+      "notes": "共 5 餐，小便 4 片（+1 大）；體重 6.2 kg（連衣）；加 3 滴益生菌。",
+      "wet_diapers": 4,
+      "feeds_count": 5,
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-11-29",
@@ -1772,7 +1813,12 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "體重與消化",
-      "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。紙本實測共 5 餐 720 mL，小便 5 片。"
+      "notes": "連衣+小背心 6.30 kg，推算淨重 5.95–6.05 kg 正式踏入 6 kg 區間；奶量穩定 850 mL/日（150×5 + 100×1）；進入生理性攢肚，飛機抱排氣順暢，掃風偶有少量無壓力溢奶。紙本實測共 5 餐 720 mL，小便 5 片。",
+      "wet_diapers": 5,
+      "feeds_count": 5,
+      "probiotics": false,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-11-30",
@@ -1782,7 +1828,12 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "餵養",
-      "notes": "共 5 餐，小便 4 片（末餐漏填）；加 2 滴維生素 D、3 滴益生菌、沖涼。"
+      "notes": "共 5 餐，小便 4 片（末餐漏填）；加 2 滴維生素 D、3 滴益生菌、沖涼。",
+      "wet_diapers": 4,
+      "feeds_count": 5,
+      "probiotics": true,
+      "vitamin_d": true,
+      "bath": true
     },
     {
       "date": "2026-12-01",
@@ -1792,7 +1843,12 @@
       "stool_count": 2,
       "stool_texture": "hard",
       "category": "發育與消化",
-      "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。紙本實測共 6 餐 860 mL，小便 5 片（+1 大）；3 滴益生菌、沖涼。"
+      "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。紙本實測共 6 餐 860 mL，小便 5 片（+1 大）；3 滴益生菌、沖涼。",
+      "wet_diapers": 5,
+      "feeds_count": 6,
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": true
     },
     {
       "date": "2026-12-02",
@@ -1802,7 +1858,12 @@
       "stool_count": 1,
       "stool_texture": "hard",
       "category": "餵養與消化",
-      "notes": "共 5 餐，小便 5 片；3 滴益生菌、沖涼。"
+      "notes": "共 5 餐，小便 5 片；3 滴益生菌、沖涼。",
+      "wet_diapers": 5,
+      "feeds_count": 5,
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": true
     },
     {
       "date": "2026-12-03",
@@ -1812,7 +1873,12 @@
       "stool_count": 1,
       "stool_texture": "formed",
       "category": "餵養與消化",
-      "notes": "共 6 餐，小便 5 片（+1 大）；3 滴益生菌。"
+      "notes": "共 6 餐，小便 5 片（+1 大）；3 滴益生菌。",
+      "wet_diapers": 5,
+      "feeds_count": 6,
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-12-04",
@@ -1822,7 +1888,12 @@
       "stool_count": 1,
       "stool_texture": "soft",
       "category": "餵養與消化",
-      "notes": "共 7 餐，小便 7 片；3 滴益生菌、沖涼。"
+      "notes": "共 7 餐，小便 7 片；3 滴益生菌、沖涼。",
+      "wet_diapers": 7,
+      "feeds_count": 7,
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": true
     },
     {
       "date": "2026-12-05",
@@ -1832,7 +1903,12 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "體重與消化",
-      "notes": "新家用磅連衣（無背心）6.25 kg，推算淨重 6.05 kg（6.00–6.10 kg）；因大便量少、數日一次且質地偏硬，評估由「攢肚」修正為「輕度功能性便秘傾向」，啟動居家排查。紙本實測共 5 餐 810 mL，小便 5 片；3 滴益生菌、沖涼。"
+      "notes": "新家用磅連衣（無背心）6.25 kg，推算淨重 6.05 kg（6.00–6.10 kg）；因大便量少、數日一次且質地偏硬，評估由「攢肚」修正為「輕度功能性便秘傾向」，啟動居家排查。紙本實測共 5 餐 810 mL，小便 5 片；3 滴益生菌、沖涼。",
+      "wet_diapers": 5,
+      "feeds_count": 5,
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": true
     },
     {
       "date": "2026-12-06",
@@ -1842,7 +1918,12 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "里程碑",
-      "notes": "順利舉行百日宴（D103）！紙本實測共 7 餐 780 mL，小便 7 片；益生菌、沖涼。"
+      "notes": "順利舉行百日宴（D103）！紙本實測共 7 餐 780 mL，小便 7 片；益生菌、沖涼。",
+      "wet_diapers": 7,
+      "feeds_count": 7,
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": true
     },
     {
       "date": "2026-12-07",
@@ -1852,7 +1933,12 @@
       "stool_count": 1,
       "stool_texture": "hard",
       "category": "兒科評估",
-      "notes": "D104 報告將排便由攢肚修正為輕至中度功能性便秘傾向；排查 45°C 先水後平匙比例、總奶量 725–910 mL 及重濕片 ≥5–6 片/日；嚴禁自行用開塞露、棉花棒刺激肛門或餵蜂蜜／果汁。紙本實測共 4 餐 660 mL，小便 4 片；百日宴翌日補眠餐距拉長。"
+      "notes": "D104 報告將排便由攢肚修正為輕至中度功能性便秘傾向；排查 45°C 先水後平匙比例、總奶量 725–910 mL 及重濕片 ≥5–6 片/日；嚴禁自行用開塞露、棉花棒刺激肛門或餵蜂蜜／果汁。紙本實測共 4 餐 660 mL，小便 4 片；百日宴翌日補眠餐距拉長。",
+      "wet_diapers": 4,
+      "feeds_count": 4,
+      "probiotics": false,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-12-08",
@@ -1862,7 +1948,12 @@
       "stool_count": 3,
       "stool_texture": "soft",
       "category": "體重與消化",
-      "notes": "新家用磅（有衫褲無背心）6.20 kg，推算淨重 6.00 kg（5.95–6.05 kg）；較 12/05 低 50 g 屬單次波動；待本週補錄傍晚沖涼前純裸重基準。紙本實測共 6 餐 830 mL，小便 5 片（+1 大）。"
+      "notes": "新家用磅（有衫褲無背心）6.20 kg，推算淨重 6.00 kg（5.95–6.05 kg）；較 12/05 低 50 g 屬單次波動；待本週補錄傍晚沖涼前純裸重基準。紙本實測共 6 餐 830 mL，小便 5 片（+1 大）。",
+      "wet_diapers": 5,
+      "feeds_count": 6,
+      "probiotics": false,
+      "vitamin_d": false,
+      "bath": false
     },
     {
       "date": "2026-12-09",
@@ -1872,7 +1963,20 @@
       "stool_count": 1,
       "stool_texture": "soft",
       "category": "體重與消化",
-      "notes": "共 6 餐（140+160+160+100+140+140 mL），小便 5 片（+1 大）；身長 62.0 cm（推算量床 60.3 cm）；3 滴益生菌、沖涼。"
+      "notes": "共 6 餐（140+160+160+100+140+140 mL），小便 5 片（+1 大）；身長 62.0 cm（推算量床 60.3 cm）；3 滴益生菌、沖涼。",
+      "wet_diapers": 5,
+      "feeds_count": 6,
+      "feeds_ml": [
+        140,
+        160,
+        160,
+        100,
+        140,
+        140
+      ],
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": true
     },
     {
       "date": "2026-12-10",
@@ -1882,7 +1986,10 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "日常紀錄",
-      "notes": "三滴益生菌、沖涼"
+      "notes": "三滴益生菌、沖涼",
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": true
     },
     {
       "date": "2026-12-11",
@@ -1892,7 +1999,20 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "日常紀錄",
-      "notes": "共 6 餐（180+80+180+100+150+150 mL），小便 6 片；三滴益生菌、沖涼。"
+      "notes": "共 6 餐（180+80+180+100+150+150 mL），小便 6 片；三滴益生菌、沖涼。",
+      "wet_diapers": 6,
+      "feeds_count": 6,
+      "feeds_ml": [
+        180,
+        80,
+        180,
+        100,
+        150,
+        150
+      ],
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": true
     }
   ],
   "summary": {
