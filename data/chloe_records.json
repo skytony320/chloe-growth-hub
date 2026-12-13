@@ -1246,6 +1246,26 @@
       "height_method": "home_tape",
       "exclude_from_trend": false,
       "notes": ""
+    },
+    {
+      "date": "2026-12-20",
+      "day_age": 117,
+      "raw_weight_kg": 6.5,
+      "estimated_net_weight_kg": 6.2,
+      "net_weight_range_kg": [
+        6.15,
+        6.25
+      ],
+      "weight_condition": "home_clothed_winter",
+      "weight_condition_zh": "家用連衣＋小背心",
+      "is_naked": false,
+      "is_official_anchor": false,
+      "anchor_label": null,
+      "raw_height_cm": null,
+      "calibrated_height_cm": null,
+      "height_method": null,
+      "exclude_from_trend": false,
+      "notes": ""
     }
   ],
   "nutrition": {
