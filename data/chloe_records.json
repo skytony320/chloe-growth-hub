@@ -1289,9 +1289,9 @@
       "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
     },
     "daily_intake": {
-      "latest_total_ml": 560,
+      "latest_total_ml": 710,
       "schedule_description": "近 21 日實測日均 796 mL（12/09 為 840 mL，共 6 餐）",
-      "feeds_per_day": 6,
+      "feeds_per_day": 7,
       "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
       "reference_at_6kg_net_ml": [
         725,
@@ -2057,6 +2057,30 @@
       "category": "餵養與消化",
       "notes": "36.6度；小便 6 片",
       "wet_diapers": 6,
+      "probiotics": false,
+      "vitamin_d": false,
+      "bath": false
+    },
+    {
+      "date": "2026-12-14",
+      "day_age": 111,
+      "milk_ml": 710,
+      "stool": "無",
+      "stool_count": 0,
+      "stool_texture": "none",
+      "category": "餵養與消化",
+      "notes": "共 7 餐（含凌晨 30+90+60+120+120+140+150 mL），小便 5 片（17:45 漏填）；下午至晚間胃口明顯回升。",
+      "wet_diapers": 5,
+      "feeds_count": 7,
+      "feeds_ml": [
+        30,
+        90,
+        60,
+        120,
+        120,
+        140,
+        150
+      ],
       "probiotics": false,
       "vitamin_d": false,
       "bath": false
