@@ -605,7 +605,27 @@
       background: var(--danger-light);
       border: 1px solid #f4c8c8;
     }
-    .ref-block.redflag h4 { color: var(--danger); }
+    .ref-block.redflag h4 {
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ref-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+    .ref-status-pill.ok { background: #e6f6ec; color: #166534; border: 1px solid #b7e4c7; }
+    .ref-status-pill.warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .ref-status-pill.alert { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .ref-block ul {
       padding-left: 16px;
       display: flex;
@@ -5064,14 +5084,109 @@
       const netKg = latestW ? latestW.estimated_net_weight_kg : (state.summary?.latest_estimated_net_weight_kg ?? 6.0);
       const milkLo = Math.round(netKg * 120);
       const milkHi = Math.round(netKg * 150);
-      const latestDate = state.meta?.last_updated || state.summary?.latest_assessment_date || '最新';
-      const phase = state.summary?.digestion_status || state.nutrition?.digestion_status?.current_phase || '持續追蹤排便與奶量';
 
-      titleEl.textContent = `🚨 消化追蹤與求醫紅旗（更新：${latestDate}）`;
+      const sortedLogs = Array.isArray(state.daily_logs)
+        ? [...state.daily_logs].sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+        : [];
+      const structuredLogs = sortedLogs.filter(
+        l => l.stool_count != null || l.stool_texture != null || l.milk_ml != null || getDiaperMetrics(l).wet != null
+      );
+      const latestLog = structuredLogs[structuredLogs.length - 1] || null;
+      const latestDate = latestLog?.date || state.meta?.last_updated || state.summary?.latest_assessment_date || '最新';
+
+      // Dynamic 7-day digestion, milk & effective wet diaper metrics
+      const recent7 = structuredLogs.slice(-7);
+      const recent3 = structuredLogs.slice(-3);
+      const poopCount7 = recent7.reduce((sum, l) => sum + (Number(l.stool_count) || 0), 0);
+      const latestPoop = [...structuredLogs].reverse().find(l => (Number(l.stool_count) || 0) > 0) || null;
+      const todayYMD = formatYMD(new Date());
+      const refEndDate = todayYMD > latestDate ? todayYMD : latestDate;
+      const daysSincePoop = latestPoop ? Math.max(0, diffDays(latestPoop.date, refEndDate)) : null;
+
+      const milkLogs = structuredLogs.filter(l => l.milk_ml != null && Number.isFinite(Number(l.milk_ml)));
+      const latestMilkLog = milkLogs[milkLogs.length - 1] || null;
+      const recent7Milk = milkLogs.slice(-7);
+      const avg7Milk = recent7Milk.length
+        ? Math.round(recent7Milk.reduce((s, l) => s + Number(l.milk_ml), 0) / recent7Milk.length)
+        : null;
+      const prev7Milk = milkLogs.slice(-8, -1);
+      const prevAvg7Milk = prev7Milk.length >= 3
+        ? prev7Milk.reduce((s, l) => s + Number(l.milk_ml), 0) / prev7Milk.length
+        : null;
+      const isSharpMilkDrop = Boolean(
+        latestMilkLog && prevAvg7Milk && Number(latestMilkLog.milk_ml) < prevAvg7Milk * 0.7
+      );
+
+      const wetItems = structuredLogs
+        .map(l => ({ log: l, dm: getDiaperMetrics(l) }))
+        .filter(x => x.dm.wet != null);
+      const latestWetItem = wetItems[wetItems.length - 1] || null;
+      const recent7Wet = wetItems.slice(-7);
+      const avg7Wet = recent7Wet.length
+        ? (recent7Wet.reduce((s, x) => s + x.dm.wet, 0) / recent7Wet.length).toFixed(1)
+        : null;
+
+      // Auto-classify current digestion & hydration state
+      const latestTex = latestLog?.stool_texture || null;
+      const latestStoolText = latestLog?.stool || '';
+      const hasRecentHard = recent3.some(l => l.stool_texture === 'hard');
+      const isRecentWatery = latestTex === 'watery';
+      const isRecentLooseFrequent = Boolean(
+        latestLog &&
+        (Number(latestLog.stool_count) || 0) >= 3 &&
+        (latestTex === 'soft' || latestTex === 'watery' || latestStoolText.includes('稀'))
+      );
+
+      let pillClass = 'ok';
+      let pillLabel = '🟢 排便與水分平穩';
+      let statusAdvice = '近期排便質地平穩，續維持規律餵養與日常觀察即可。';
+
+      const alertReasons = [];
+      if (latestWetItem && latestWetItem.dm.wet < 5) alertReasons.push(`最新有效濕片僅 ${latestWetItem.dm.wet} 片`);
+      if (isSharpMilkDrop) alertReasons.push(`最新奶量較前 7 日均值急跌 >30%`);
+      if (daysSincePoop != null && daysSincePoop >= 5) alertReasons.push(`已逾 ${daysSincePoop} 日未排便`);
+      if (isRecentWatery) alertReasons.push(`最新紀錄見稀水便`);
+
+      if (alertReasons.length) {
+        pillClass = 'alert';
+        pillLabel = '🔴 留意警戒訊號';
+        statusAdvice = `${alertReasons.join('、')}，請密切留意精神、水分與體溫，必要時及早求醫。`;
+      } else if (isRecentLooseFrequent) {
+        pillClass = 'warn';
+        pillLabel = '🟡 偏稀／波動觀察';
+        statusAdvice = '近期單日排便偏密或偏稀，續觀察會否轉成水樣，並確保有效濕片 ≥5–6 片/日。';
+      } else if (hasRecentHard || (daysSincePoop != null && daysSincePoop >= 4)) {
+        pillClass = 'warn';
+        pillLabel = '🟡 偏硬／間隔觀察';
+        statusAdvice = '近期見偏硬便或排便間隔較長，請覆核 45°C 先水後平匙沖調並配合揉肚／踩單車輔助。';
+      }
+
+      const latestPoopTexLabel = latestPoop
+        ? (STOOL_TEXTURE_META[latestPoop.stool_texture || 'soft']?.label || '已排便')
+        : '';
+      const poopSummary = latestPoop
+        ? `近 ${recent7.length} 日排便 <strong>${poopCount7} 次</strong>（最近 ${latestPoop.date.slice(5).replace('-', '/')}：${latestPoop.stool_count} 次・${latestPoopTexLabel}）`
+        : `近 ${recent7.length} 日尚無排便紀錄`;
+
+      const milkSummary = latestMilkLog
+        ? `目標 <strong>${milkLo}–${milkHi} mL/日</strong>（淨重 ${netKg.toFixed(2)} kg｜最新 ${latestMilkLog.milk_ml} mL${avg7Milk != null ? `・7 日均 ${avg7Milk} mL` : ''}）`
+        : `目標 <strong>${milkLo}–${milkHi} mL/日</strong>（依推算淨重 ${netKg.toFixed(2)} kg）`;
+
+      const wetSummary = latestWetItem
+        ? `有效濕片最新 <strong>${formatWetDiaperSummary(latestWetItem.dm.wet, latestWetItem.dm.urineOnly, latestWetItem.dm.stoolDiapers)}</strong>${avg7Wet != null ? `｜7 日均 ${avg7Wet} 片` : ''}`
+        : `有效濕片底線 <strong>≥5–6 片/日</strong>`;
+
+      const isSolidsAge = refEndDate >= '2027-02-26';
+      const careLine = isSolidsAge
+        ? `<strong>居家護理（6M+ 加固期）</strong>：可配合少量白開水與高纖蔬果泥，續行順時針揉肚及多活動；<strong>1 歲前嚴禁</strong>蜂蜜與額外鹽糖，亦忌自行用開塞露／通便藥。`
+        : `<strong>居家護理（純奶階段）</strong>：嚴守 45°C 先水後平匙、不溝稀奶粉，配合揉腹／踩單車／飛機抱；<strong>嚴禁</strong>開塞露、棉花棒刺激肛門、果汁、蜂蜜及未滿 6M 轉 2 號。`;
+
+      titleEl.innerHTML = `<span>🚨 消化追蹤與求醫紅旗（依據至 ${latestDate}）</span><span class="ref-status-pill ${pillClass}">${pillLabel}</span>`;
       listEl.innerHTML = `
-        <li><strong>最新消化評估</strong>：${phase}；依最新推算淨重（${netKg.toFixed(2)} kg）核查 45°C 先水後平匙、每日奶量 <strong>${milkLo}–${milkHi} mL</strong> 及重濕片 <strong>≥5–6 片/日</strong></li>
-        <li><strong>安全輔助／禁忌</strong>：順時針揉腹、踩單車、飛機抱、溫水浴；<strong>嚴禁</strong>未處方通便藥／開塞露、棉花棒刺激肛門、1 歲前蜂蜜或 6M 前果汁</li>
-        <li><strong>立即求醫</strong>：面紅痛哭排羊屎硬便、大便血絲、5–7 日無軟化、發燒 ≥38°C、噴射／黃綠嘔吐、奶量急跌 &gt;30%、重尿片 &lt;5 片/日、腹脹硬痛或嗜睡</li>
+        <li><strong>近 7 日動態快報</strong>：${poopSummary}；${statusAdvice}</li>
+        <li><strong>奶量與水分檢核</strong>：${milkSummary}；${wetSummary}</li>
+        <li>${careLine}</li>
+        <li><strong>即時求醫紅旗</strong>：發燒 ≥38.0°C、血便／灰白陶土色便、噴射或黃綠嘔吐、水樣腹瀉或排便痛哭硬粒、奶量急跌 &gt;30%、<strong>有效濕片 &lt;5 片/日（含小便＋大便夾尿）</strong>、腹脹硬痛或異常嗜睡</li>
       `;
     }
 
