@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "project": "Chloe Growth Hub（駱清嵐成長檔案）",
     "created_at": "2026-12-06",
-    "last_updated": "2026-12-14",
+    "last_updated": "2026-12-15",
     "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
   },
   "profile": {
@@ -1266,6 +1266,26 @@
       "height_method": null,
       "exclude_from_trend": false,
       "notes": ""
+    },
+    {
+      "date": "2026-12-15",
+      "day_age": 112,
+      "raw_weight_kg": 6.45,
+      "estimated_net_weight_kg": 6.15,
+      "net_weight_range_kg": [
+        6.1,
+        6.2
+      ],
+      "weight_condition": "home_clothed_winter",
+      "weight_condition_zh": "????????",
+      "is_naked": false,
+      "is_official_anchor": false,
+      "anchor_label": null,
+      "raw_height_cm": null,
+      "calibrated_height_cm": null,
+      "height_method": null,
+      "exclude_from_trend": false,
+      "notes": "19:30 ?? 6.45 kg???????????????????????????"
     }
   ],
   "nutrition": {
@@ -1289,9 +1309,9 @@
       "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
     },
     "daily_intake": {
-      "latest_total_ml": 710,
+      "latest_total_ml": 630,
       "schedule_description": "近 21 日實測日均 796 mL（12/09 為 840 mL，共 6 餐）",
-      "feeds_per_day": 7,
+      "feeds_per_day": 4,
       "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
       "reference_at_6kg_net_ml": [
         725,
@@ -2069,7 +2089,7 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "餵養與消化",
-      "notes": "共 7 餐（含凌晨 30+90+60+120+120+140+150 mL），小便 5 片（17:45 漏填）；下午至晚間胃口明顯回升。",
+      "notes": "共 7 餐（含凌晨 30+90+60+120+120+140+150 mL），小便 5 片（17:45 漏填）；下午至晚間胃口明顯回升。?20:15 3 ?????",
       "wet_diapers": 5,
       "feeds_count": 7,
       "feeds_ml": [
@@ -2081,7 +2101,28 @@
         140,
         150
       ],
-      "probiotics": false,
+      "probiotics": true,
+      "vitamin_d": false,
+      "bath": false
+    },
+    {
+      "date": "2026-12-15",
+      "day_age": 112,
+      "milk_ml": 630,
+      "stool": "3 ??11:30 ??????? ? 15:20 ???? ? 20:00 ??????",
+      "stool_count": 3,
+      "stool_texture": "soft",
+      "category": "?????",
+      "notes": "? 4 ??150+170+180+130 mL???? 1 ??? 3 ??????11:30 ??????19:30 ?? 6.45 kg?",
+      "wet_diapers": 1,
+      "feeds_count": 4,
+      "feeds_ml": [
+        150,
+        170,
+        180,
+        130
+      ],
+      "probiotics": true,
       "vitamin_d": false,
       "bath": false
     }
