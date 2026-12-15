@@ -56,14 +56,51 @@ function buildSyncedIndexHtml(rawHtml, rawJsonStr) {
   return rawHtml.slice(0, iStart) + replacement + rawHtml.slice(iEnd + endMarker.length);
 }
 
+function getDiaperMetrics(log) {
+  if (!log) return { wet: null, urineOnly: null, stoolDiapers: null };
+  const stoolDiapers =
+    log.stool_diapers != null && Number.isFinite(Number(log.stool_diapers))
+      ? Number(log.stool_diapers)
+      : log.stool_count != null && Number.isFinite(Number(log.stool_count))
+        ? Number(log.stool_count)
+        : null;
+  const urineOnly =
+    log.urine_only_diapers != null && Number.isFinite(Number(log.urine_only_diapers))
+      ? Number(log.urine_only_diapers)
+      : null;
+  let wet =
+    log.wet_diapers != null && Number.isFinite(Number(log.wet_diapers))
+      ? Number(log.wet_diapers)
+      : null;
+  if (wet == null && urineOnly != null) {
+    wet = urineOnly + (stoolDiapers || 0);
+  }
+  return { wet, urineOnly, stoolDiapers };
+}
+
+function formatWetDiaperSummary(wet, urineOnly, stoolDiapers) {
+  if (wet == null) return '';
+  if (urineOnly != null && stoolDiapers != null && stoolDiapers > 0) {
+    return `${wet} 片（小便 ${urineOnly}＋大便夾尿 ${stoolDiapers}）`;
+  }
+  if (urineOnly != null && stoolDiapers === 0) {
+    return `${wet} 片（純小便 ${urineOnly}）`;
+  }
+  return `${wet} 片`;
+}
+
 /**
  * Generate a clean, Gemini-App-friendly Markdown brief directly from chloe_records.json
  * so mobile Gemini can read the latest live metrics effortlessly from a single Google Doc.
  */
 function buildGeminiSummaryMarkdown(data) {
   const p = data.profile || {};
-  const measurements = Array.isArray(data.measurements) ? data.measurements : [];
-  const logs = Array.isArray(data.daily_logs) ? data.daily_logs : [];
+  const measurements = Array.isArray(data.measurements)
+    ? [...data.measurements].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.day_age || 0) - (b.day_age || 0))
+    : [];
+  const logs = Array.isArray(data.daily_logs)
+    ? [...data.daily_logs].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.day_age || 0) - (b.day_age || 0))
+    : [];
   const vaccines = Array.isArray(data.vaccines) ? data.vaccines : [];
   const milestones = Array.isArray(data.milestones) ? data.milestones : [];
   const nutrition = data.nutrition || {};
@@ -81,10 +118,45 @@ function buildGeminiSummaryMarkdown(data) {
   const netKg = latestW?.estimated_net_weight_kg ?? summary.latest_estimated_net_weight_kg ?? 6.0;
   const milkMin = Math.round(netKg * 120);
   const milkMax = Math.round(netKg * 150);
-  const latestMilk = nutrition.daily_intake?.latest_total_ml ?? 850;
+
+  // Dynamically compute milk intake averages & latest single-day intake from daily_logs
+  const milkLogs = logs.filter((l) => l.milk_ml != null && Number.isFinite(Number(l.milk_ml)));
+  const latestMilkLog = milkLogs[milkLogs.length - 1] || null;
+  const recent7Milk = milkLogs.slice(-7);
+  const recent21Milk = milkLogs.slice(-21);
+  const avg7Milk = recent7Milk.length
+    ? Math.round(recent7Milk.reduce((s, l) => s + Number(l.milk_ml), 0) / recent7Milk.length)
+    : null;
+  const avg21Milk = recent21Milk.length
+    ? Math.round(recent21Milk.reduce((s, l) => s + Number(l.milk_ml), 0) / recent21Milk.length)
+    : null;
+
+  // Dynamically compute wet diaper stats from daily_logs
+  const wetLogs = logs
+    .map((l) => ({ log: l, dm: getDiaperMetrics(l) }))
+    .filter((item) => item.dm.wet != null);
+  const latestWetItem = wetLogs[wetLogs.length - 1] || null;
+  const recent7Wet = wetLogs.slice(-7);
+  const avg7Wet = recent7Wet.length
+    ? (recent7Wet.reduce((s, item) => s + item.dm.wet, 0) / recent7Wet.length).toFixed(1)
+    : null;
+
+  const latestMilk = latestMilkLog ? Number(latestMilkLog.milk_ml) : (nutrition.daily_intake?.latest_total_ml ?? null);
+  const latestMilkPerKg = latestMilk != null && netKg > 0 ? (latestMilk / netKg).toFixed(1) : null;
+  const latestFeedsDesc = latestMilkLog
+    ? Array.isArray(latestMilkLog.feeds_ml) && latestMilkLog.feeds_ml.length
+      ? `共 ${latestMilkLog.feeds_ml.length} 餐：${latestMilkLog.feeds_ml.join('+')} mL`
+      : latestMilkLog.feeds_count
+        ? `共 ${latestMilkLog.feeds_count} 餐`
+        : ''
+    : '';
+  const dynamicAvgParts = [];
+  if (avg7Milk != null) dynamicAvgParts.push(`近 ${recent7Milk.length} 日日均 **${avg7Milk} mL/日**`);
+  if (avg21Milk != null) dynamicAvgParts.push(`近 ${recent21Milk.length} 日日均 **${avg21Milk} mL/日**`);
+
   const digestionPhase =
-    nutrition.digestion_status?.current_phase ||
     summary.digestion_status ||
+    nutrition.digestion_status?.current_phase ||
     '觀察中';
 
   const nowHkt = new Intl.DateTimeFormat('sv-SE', {
@@ -123,7 +195,25 @@ function buildGeminiSummaryMarkdown(data) {
       `- **最新身長（${latestH.date}・D${latestH.day_age}）**：實測 **${latestH.raw_height_cm.toFixed(1)} cm** → 推算健康院量床 **${(latestH.calibrated_height_cm ?? latestH.raw_height_cm).toFixed(1)} cm**（家用拉尺存 +1.7 cm 正偏差）`
     );
   }
-  lines.push(`- **最新奶量基準（依推算淨重 ${netKg.toFixed(2)} kg）**：目標 **${milkMin}–${milkMax} mL/日**（120–150 mL/kg/日）；近期紀錄日總奶量 **${latestMilk} mL/日**（${nutrition.daily_intake?.schedule_description || '150×5 + 100×1'}）；重濕尿片底線 **≥5–6 片/日**`);
+  const latestMilkSegment = latestMilkLog
+    ? `最新單日（${latestMilkLog.date}・D${latestMilkLog.day_age}）實測 **${latestMilk} mL**${latestMilkPerKg ? `（${latestMilkPerKg} mL/kg` + (latestFeedsDesc ? `，${latestFeedsDesc}` : '') + '）' : (latestFeedsDesc ? `（${latestFeedsDesc}）` : '')}`
+    : (latestMilk != null ? `近期紀錄 **${latestMilk} mL/日**` : '暫無奶量紀錄');
+  const avgSegment = dynamicAvgParts.length ? `；${dynamicAvgParts.join('、')}` : '';
+  lines.push(
+    `- **最新奶量基準（依推算淨重 ${netKg.toFixed(2)} kg${latestW ? `，${latestW.date}・D${latestW.day_age}` : ''}）**：目標 **${milkMin}–${milkMax} mL/日**（120–150 mL/kg/日）；${latestMilkSegment}${avgSegment}`
+  );
+  if (latestWetItem) {
+    const wetSummaryTxt = formatWetDiaperSummary(
+      latestWetItem.dm.wet,
+      latestWetItem.dm.urineOnly,
+      latestWetItem.dm.stoolDiapers
+    );
+    lines.push(
+      `- **有效濕尿片追蹤**：最新（${latestWetItem.log.date}・D${latestWetItem.log.day_age}）**${wetSummaryTxt}**${avg7Wet != null ? `｜近 ${recent7Wet.length} 日均值 **${avg7Wet} 片/日**` : ''}；底線 **≥5–6 片/日**（含純小便片及夾雜小便之大便片）`
+    );
+  } else {
+    lines.push(`- **有效濕尿片底線**：**≥5–6 片/日**（含純小便片及夾雜小便之大便片）`);
+  }
   lines.push(`- **現用奶粉與紅線**：${nutrition.current_formula?.brand || 'HiPP 喜寶雙益有機嬰兒配方奶粉 1 號'}（800g），${nutrition.current_formula?.mixing_method || '45°C 溫水先水後平匙沖調'}；**${nutrition.stage_2_rule?.strict_prohibition || '未滿 6 個月（2027-02-26）嚴禁轉 2 號奶粉'}**`);
   lines.push(`- **目前消化狀態**：**${digestionPhase}**`);
   lines.push(`- **總體重紀錄筆數**：${nakedCount + clothedCount} 筆（純裸重 ${nakedCount} 筆 ／ 連衣非裸重 ${clothedCount} 筆）`);
@@ -134,6 +224,12 @@ function buildGeminiSummaryMarkdown(data) {
     lines.push(`## 2. 階段增重基準摘要`);
     lines.push(`- **月格格 29 日純裸重段（${yg.start_date} 至 ${yg.end_date}）**：${yg.start_kg.toFixed(2)} kg → ${yg.end_kg.toFixed(2)} kg，${yg.intervals} 個間隔淨增 **+${yg.net_gain_g} g**（日均 **${yg.avg_gain_g_per_day} g/日**，連續 ${yg.positive_growth_intervals}/${yg.intervals} 日零跌磅正增長）。`);
     lines.push(`- **官方健康院雙錨點段（2026-10-12 D48 → 2026-10-28 D64）**：4.582 kg → 5.19 kg，16 日純裸重淨增 **+608 g（38.0 g/日）**。`);
+    if (latestW && latestW.estimated_net_weight_kg != null && latestW.day_age > 64) {
+      const spanDays = latestW.day_age - 64;
+      const gainG = Math.round((latestW.estimated_net_weight_kg - 5.19) * 1000);
+      const rate = (gainG / spanDays).toFixed(1);
+      lines.push(`- **基準點 B 至最新推算淨重段（2026-10-28 D64 → ${latestW.date} D${latestW.day_age}）**：5.19 kg → ${formatWeight(latestW.estimated_net_weight_kg)} kg，${spanDays} 日推算淨增 **+${gainG} g（約 ${rate} g/日）**。`);
+    }
     lines.push('');
   }
 
@@ -155,7 +251,7 @@ function buildGeminiSummaryMarkdown(data) {
   }
   lines.push('');
 
-  lines.push(`## 4. 最近 8 筆日常與消化日誌（由新至舊）`);
+  lines.push(`## 4. 最近 10 筆日常與消化日誌（由新至舊）`);
   const STOOL_TEXTURE_ZH = {
     none: '無排便',
     hard: '硬粒',
@@ -163,15 +259,22 @@ function buildGeminiSummaryMarkdown(data) {
     soft: '黃軟',
     watery: '稀水',
   };
-  const recentLogs = [...logs].reverse().slice(0, 8);
+  const recentLogs = [...logs].reverse().slice(0, 10);
   for (const l of recentLogs) {
     const milkTxt = l.milk_ml != null ? `奶量 ${l.milk_ml} mL｜` : '';
+    const dm = getDiaperMetrics(l);
+    const diaperTxt =
+      dm.wet != null
+        ? `有效濕片 ${formatWetDiaperSummary(dm.wet, dm.urineOnly, dm.stoolDiapers)}｜`
+        : dm.stoolDiapers != null && dm.stoolDiapers > 0
+          ? `大便片 ${dm.stoolDiapers} 片（小便片未記）｜`
+          : '';
     const texZh = l.stool_texture ? STOOL_TEXTURE_ZH[l.stool_texture] || l.stool_texture : null;
     const structuredTag =
       l.stool_count != null || texZh
         ? `[${l.stool_count != null ? `${l.stool_count} 次` : '—'}${texZh ? `・${texZh}` : ''}] `
         : '';
-    lines.push(`- **${l.date}（D${l.day_age}）** [${l.category || '日常'}]：${milkTxt}便便：${structuredTag}${l.stool || '—'}｜${l.notes || ''}`);
+    lines.push(`- **${l.date}（D${l.day_age}）** [${l.category || '日常'}]：${milkTxt}${diaperTxt}便便：${structuredTag}${l.stool || '—'}｜${l.notes || ''}`);
   }
   lines.push('');
 
@@ -204,8 +307,9 @@ function buildGeminiSummaryMarkdown(data) {
   lines.push(`## 7. 兒科誤差校準與安全紅線（Gemini 回答時必守）`);
   lines.push(`- **體重扣減**：秋冬連衣＋背心＋尿片預扣 **250–350 g（預設 300 g）**；輕便連衣＋尿片預扣 **150–250 g（預設 200 g）**；奶量目標 **120–150 mL/kg/日** 必須以**推算淨重**計算。`);
   lines.push(`- **身長校準**：家用拉尺較健康院量床偏高約 **+1.7 cm**（\`推算量床 = 拉尺 - 1.7 cm\`）。`);
+  lines.push(`- **尿片計算口徑**：有效濕尿片總數（\`wet_diapers\`）＝ 純小便片（\`urine_only_diapers\`）＋ 夾雜小便之大便片（\`stool_diapers\`），以每日 **≥5–6 片** 作為水分底線，避免將大便片漏計成假性缺水。`);
   lines.push(`- **消化／便秘居家禁忌**：切勿溝稀奶粉；嚴禁自行使用開塞露、通便藥、開奶茶、七星茶、蜂蜜或棉花棒刺激肛門。`);
-  lines.push(`- **即時求醫紅旗**：發燒 ≥38.0°C、噴射性或黃綠色嘔吐、血便／灰白陶土色便、排便痛哭或持續羊屎硬便、居家觀察 5–7 日無改善、奶量急跌 >30%、重濕尿片 <5–6 片/日、腹脹硬實或異常嗜睡／尖聲哭鬧。`);
+  lines.push(`- **即時求醫紅旗**：發燒 ≥38.0°C、噴射性或黃綠色嘔吐、血便／灰白陶土色便、排便痛哭或持續羊屎硬便、居家觀察 5–7 日無改善、奶量急跌 >30%、有效濕尿片 <5–6 片/日、腹脹硬實或異常嗜睡／尖聲哭鬧。`);
   lines.push(`- **居家安全**：未獨坐前維持 45° 半躺扶坐；彈彈椅只放平地每次限 15–20 分鐘不當睡床；Tummy Time 小鴨爬樓梯保持距手 35–40 cm 全程監護；夜間仰睡清空床面防 SIDS。`);
   lines.push('');
 

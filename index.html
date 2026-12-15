@@ -1441,7 +1441,7 @@
           <div class="brand-sub">
             <span>DOB: 2026-08-26（香港中文大學醫院・女嬰）</span>
             <span class="pill-light" id="dataSourcePill">基準檔案已載入</span>
-            <span class="pill-light" id="lastUpdatedPill">更新：2026-12-13</span>
+            <span class="pill-light" id="lastUpdatedPill">更新：2026-12-15</span>
             <span class="pill-light" id="digestionStatusPill" style="background:rgba(217,119,66,0.32);border:1px solid rgba(255,255,255,0.35);">消化：功能性便秘觀察中</span>
           </div>
         </div>
@@ -1607,7 +1607,7 @@
 
         <div class="milk-kpi-card" id="milkKpiWetCard">
           <div class="milk-kpi-head">
-            <span>重濕尿片（≥5–6 片/日）</span>
+            <span>有效濕尿片（≥5–6 片/日）</span>
             <span class="milk-status-pill neutral" id="milkKpiWetBadge">—</span>
           </div>
           <div class="milk-kpi-val" id="milkKpiWetVal">—</div>
@@ -1629,11 +1629,11 @@
         <span class="milk-legend-item"><span class="milk-swatch" style="background:#eab308;"></span>黃燈：100–120 或 150–170 mL/kg（輕微偏低／偏高觀察）</span>
         <span class="milk-legend-item"><span class="milk-swatch" style="background:#ef4444;"></span>紅燈：&lt;100、&gt;170 mL/kg，或較近 7 日均值急跌 &gt;30%（警戒）</span>
         <span class="milk-legend-item"><span class="milk-swatch band"></span>淡綠區間帶：依對應推算淨重動態計算 120–150 mL/kg</span>
-        <span class="milk-legend-item">💩 <strong>柱頂圓點</strong>：當日便便質地（綠軟／藍成形／橙硬／黃稀／灰無）｜💧 <strong>數字</strong>：當日重濕尿片數（&lt;5 片紅字警示）</span>
+        <span class="milk-legend-item">💩 <strong>柱頂圓點</strong>：當日便便質地（綠軟／藍成形／橙硬／黃稀／灰無）｜💧 <strong>數字</strong>：當日有效濕尿片數（含小便片＋夾尿大便片，&lt;5 片紅字警示）</span>
       </div>
 
       <div class="milk-footnote">
-        💡 單日黃燈多屬作息波動，請配合重濕尿片（≥5–6 片/日）與精神狀態觀察；本工具僅供家庭紀錄，不可取代兒科醫生診斷。
+        💡 單日黃燈多屬作息波動，請配合有效濕尿片（≥5–6 片/日，含純小便片＋夾尿大便片）與精神狀態觀察；本工具僅供家庭紀錄，不可取代兒科醫生診斷。
       </div>
     </section>
 
@@ -1747,8 +1747,8 @@
               <input type="number" step="0.1" min="30" max="55" id="addHead" class="input" placeholder="例如 40.5" />
             </div>
             <div class="form-group">
-              <label for="addWetDiapers">重濕尿片數（片，目標 ≥5–6）</label>
-              <input type="number" step="1" min="0" max="20" id="addWetDiapers" class="input" placeholder="例如 6" />
+              <label for="addWetDiapers">純小便片數（紙本寫「小」，選填）</label>
+              <input type="number" step="1" min="0" max="20" id="addWetDiapers" class="input" placeholder="例如 4（大便片預設自動併計）" />
             </div>
             <div class="form-group full">
               <label for="addMilk">當日總奶量（mL，可直接輸入或下方逐餐快點自動累加）</label>
@@ -1785,8 +1785,9 @@
               </select>
             </div>
             <div class="form-group full">
-              <label>每日護理快捷勾選</label>
+              <label>每日護理與尿片口徑勾選</label>
               <div class="care-toggles-row">
+                <label class="care-toggle-chip"><input type="checkbox" id="addStoolHasUrine" checked /> 💧 大便片夾尿（併計有效濕片）</label>
                 <label class="care-toggle-chip"><input type="checkbox" id="addProbiotics" /> 🦠 益生菌（3 滴）</label>
                 <label class="care-toggle-chip"><input type="checkbox" id="addVitD" /> ☀️ 維生素 D</label>
                 <label class="care-toggle-chip"><input type="checkbox" id="addBath" /> 🛁 沖涼</label>
@@ -2188,7 +2189,7 @@
         "schema_version": "1.0.0",
         "project": "Chloe Growth Hub（駱清嵐成長檔案）",
         "created_at": "2026-12-06",
-        "last_updated": "2026-12-13",
+        "last_updated": "2026-12-15",
         "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
       },
       "profile": {
@@ -2254,6 +2255,14 @@
             "min": 120,
             "max": 150,
             "basis": "estimated_net_weight_kg"
+          },
+          "diaper_counting": {
+            "formula": "wet_diapers = urine_only_diapers + stool_diapers（大便片預設夾雜小便）",
+            "minimum_effective_wet_per_day": [
+              5,
+              6
+            ],
+            "notes": "紙本餵養表習慣純小便寫「小」、有大便只寫「大」；嬰兒大便片絕大多數同時夾雜小便，故有效濕尿片總數（wet_diapers）須合併純小便片與大便片，以免誤判假性缺水。"
           }
         },
         "diaper_and_clothing": {
@@ -3431,6 +3440,46 @@
           "height_method": "home_tape",
           "exclude_from_trend": false,
           "notes": ""
+        },
+        {
+          "date": "2026-12-13",
+          "day_age": 110,
+          "raw_weight_kg": 6.5,
+          "estimated_net_weight_kg": 6.2,
+          "net_weight_range_kg": [
+            6.15,
+            6.25
+          ],
+          "weight_condition": "home_clothed_winter",
+          "weight_condition_zh": "家用連衣＋小背心",
+          "is_naked": false,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": ""
+        },
+        {
+          "date": "2026-12-15",
+          "day_age": 112,
+          "raw_weight_kg": 6.45,
+          "estimated_net_weight_kg": 6.15,
+          "net_weight_range_kg": [
+            6.1,
+            6.2
+          ],
+          "weight_condition": "home_clothed_winter",
+          "weight_condition_zh": "家用連衣＋小背心",
+          "is_naked": false,
+          "is_official_anchor": false,
+          "anchor_label": null,
+          "raw_height_cm": null,
+          "calibrated_height_cm": null,
+          "height_method": null,
+          "exclude_from_trend": false,
+          "notes": "19:30 稱重 6.45 kg；當日下午已排便兩次（含一次量多），屬正常排便後波動。"
         }
       ],
       "nutrition": {
@@ -3454,15 +3503,16 @@
           "inventory_rule": "室溫陰涼乾燥保存，維持 1–2 罐安全庫存，嚴守 FIFO（先進先出）"
         },
         "daily_intake": {
-          "latest_total_ml": 840,
-          "schedule_description": "近 21 日實測日均 796 mL（12/09 為 840 mL，共 6 餐）",
-          "feeds_per_day": 6,
-          "target_formula": "120–150 mL/kg/日（依推算淨重計算）",
+          "latest_total_ml": 760,
+          "schedule_description": "近 7 日日均 727 mL、近 21 日日均 778 mL；12/15 實測 760 mL，共 5 餐（150+170+180+130+130 mL）",
+          "feeds_per_day": 5,
+          "target_formula": "120–150 mL/kg/日（依最新推算淨重 6.15 kg 計算，目標 738–923 mL/日）",
+          "reference_net_weight_kg": 6.15,
           "reference_at_6kg_net_ml": [
-            725,
-            910
+            738,
+            923
           ],
-          "wet_diaper_minimum_per_day": "5–6 片/日"
+          "wet_diaper_minimum_per_day": "5–6 片/日（含純小便片及夾雜小便之大便片）"
         },
         "stage_2_rule": {
           "earliest_allowed_date": "2027-02-26",
@@ -3470,10 +3520,10 @@
           "post_6m_options": "滿 6 個月後可依加固進度選擇續飲 1 號到 1 歲或轉 2 號"
         },
         "digestion_status": {
-          "current_phase": "嬰兒功能性便秘傾向明顯好轉（12/08–12/09 連續兩日順暢排出多、黃、軟大便，持續追蹤至 12/14 D111）",
+          "current_phase": "輕度功能性便秘傾向整體改善、處於波動觀察期（12/12 曾現硬粒、12/13 排 3 次成形便、12/14 無排便；12/15 經五滴益生菌後先排微硬前端便，再順暢排出 2 次軟／稀便，續觀察便質是否水樣及確保每日有效濕片 ≥5–6 片）",
           "gas_relief": "飛機抱排氣順暢",
           "spit_up": "掃風偶有少量無壓力溢奶（屬正常生理現象）",
-          "stool_history_note": "D78 曾排前端偏硬宿便；D102（12/05）觀察大便量少、數日一次且偏硬，須核查 45°C 先水後平匙、總奶量 725–910 mL 及重濕片 ≥5–6 片/日；12/08–12/09 連續兩日順暢排出多、黃、軟大便，便秘傾向明顯好轉，持續追蹤至 12/14（D111）。"
+          "stool_history_note": "D78 曾排前端偏硬宿便；D102（12/05）觀察大便量少、數日一次且偏硬，啟動居家排查；D105–106（12/08–12/09）連續兩日順暢排出黃軟大便；D109（12/12）曾現一小粒硬便、D110（12/13）排 3 次成形便、D111（12/14）無排便；D112（12/15）經五滴益生菌後先排微硬前端便，再順暢排出 2 次軟／稀便，全日奶量 760 mL、有效濕片 5 片（純小便 2＋大便片 3），續觀察便質是否轉為水樣並維持 738–923 mL/日目標奶量與 ≥5–6 片有效濕片。"
         }
       },
       "vaccines": [
@@ -3853,7 +3903,9 @@
           "feeds_count": 6,
           "probiotics": false,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 1,
+          "stool_diapers": 5
         },
         {
           "date": "2026-11-20",
@@ -3868,7 +3920,9 @@
           "feeds_count": 6,
           "probiotics": false,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 6,
+          "stool_diapers": 0
         },
         {
           "date": "2026-11-21",
@@ -3883,7 +3937,9 @@
           "feeds_count": 5,
           "probiotics": true,
           "vitamin_d": true,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 3,
+          "stool_diapers": 0
         },
         {
           "date": "2026-11-22",
@@ -3898,7 +3954,9 @@
           "feeds_count": 6,
           "probiotics": false,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 6,
+          "stool_diapers": 0
         },
         {
           "date": "2026-11-23",
@@ -3909,11 +3967,13 @@
           "stool_texture": "hard",
           "category": "餵養與消化",
           "notes": "共 5 餐，小便 4 片（+1 大）；加益生菌 + 維 D 5 滴。",
-          "wet_diapers": 4,
+          "wet_diapers": 5,
           "feeds_count": 5,
           "probiotics": true,
           "vitamin_d": true,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 3,
+          "stool_diapers": 2
         },
         {
           "date": "2026-11-24",
@@ -3924,11 +3984,13 @@
           "stool_texture": "hard",
           "category": "餵養與消化",
           "notes": "共 6 餐，小便 3 片（部分漏填）；加 5 滴益生菌 + 維 D。",
-          "wet_diapers": 3,
+          "wet_diapers": 5,
           "feeds_count": 6,
           "probiotics": true,
           "vitamin_d": true,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 3,
+          "stool_diapers": 2
         },
         {
           "date": "2026-11-25",
@@ -3943,7 +4005,9 @@
           "feeds_count": 6,
           "probiotics": false,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 6,
+          "stool_diapers": 0
         },
         {
           "date": "2026-11-26",
@@ -3958,7 +4022,9 @@
           "feeds_count": 6,
           "probiotics": false,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 5,
+          "stool_diapers": 1
         },
         {
           "date": "2026-11-27",
@@ -3973,7 +4039,9 @@
           "feeds_count": 7,
           "probiotics": false,
           "vitamin_d": true,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": 7,
+          "stool_diapers": 0
         },
         {
           "date": "2026-11-28",
@@ -3984,11 +4052,13 @@
           "stool_texture": "hard",
           "category": "體重與消化",
           "notes": "共 5 餐，小便 4 片（+1 大）；體重 6.2 kg（連衣）；加 3 滴益生菌。",
-          "wet_diapers": 4,
+          "wet_diapers": 5,
           "feeds_count": 5,
           "probiotics": true,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 4,
+          "stool_diapers": 1
         },
         {
           "date": "2026-11-29",
@@ -4003,7 +4073,9 @@
           "feeds_count": 5,
           "probiotics": false,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 5,
+          "stool_diapers": 0
         },
         {
           "date": "2026-11-30",
@@ -4018,7 +4090,9 @@
           "feeds_count": 5,
           "probiotics": true,
           "vitamin_d": true,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": 4,
+          "stool_diapers": 0
         },
         {
           "date": "2026-12-01",
@@ -4029,11 +4103,13 @@
           "stool_texture": "hard",
           "category": "發育與消化",
           "notes": "D98–99 維持 45° 半躺扶坐，持續 Tummy Time 及飛機抱練核心；與爸爸對嗌超過 10 分鐘並開始發展「震音」。現穿 M 碼尿片，大腿豐滿厚肉（WLZ 正常），部分 3–6M 褲偏緊需跳碼寬鬆款。紙本實測共 6 餐 860 mL，小便 5 片（+1 大）；3 滴益生菌、沖涼。",
-          "wet_diapers": 5,
+          "wet_diapers": 6,
           "feeds_count": 6,
           "probiotics": true,
           "vitamin_d": false,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": 4,
+          "stool_diapers": 2
         },
         {
           "date": "2026-12-02",
@@ -4048,7 +4124,9 @@
           "feeds_count": 5,
           "probiotics": true,
           "vitamin_d": false,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": 4,
+          "stool_diapers": 1
         },
         {
           "date": "2026-12-03",
@@ -4059,11 +4137,13 @@
           "stool_texture": "formed",
           "category": "餵養與消化",
           "notes": "共 6 餐，小便 5 片（+1 大）；3 滴益生菌。",
-          "wet_diapers": 5,
+          "wet_diapers": 6,
           "feeds_count": 6,
           "probiotics": true,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 5,
+          "stool_diapers": 1
         },
         {
           "date": "2026-12-04",
@@ -4078,7 +4158,9 @@
           "feeds_count": 7,
           "probiotics": true,
           "vitamin_d": false,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": 6,
+          "stool_diapers": 1
         },
         {
           "date": "2026-12-05",
@@ -4093,7 +4175,9 @@
           "feeds_count": 5,
           "probiotics": true,
           "vitamin_d": false,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": 5,
+          "stool_diapers": 0
         },
         {
           "date": "2026-12-06",
@@ -4108,7 +4192,9 @@
           "feeds_count": 7,
           "probiotics": true,
           "vitamin_d": false,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": 7,
+          "stool_diapers": 0
         },
         {
           "date": "2026-12-07",
@@ -4123,7 +4209,9 @@
           "feeds_count": 4,
           "probiotics": false,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 3,
+          "stool_diapers": 1
         },
         {
           "date": "2026-12-08",
@@ -4134,11 +4222,13 @@
           "stool_texture": "soft",
           "category": "體重與消化",
           "notes": "新家用磅（有衫褲無背心）6.20 kg，推算淨重 6.00 kg（5.95–6.05 kg）；較 12/05 低 50 g 屬單次波動；待本週補錄傍晚沖涼前純裸重基準。紙本實測共 6 餐 830 mL，小便 5 片（+1 大）。",
-          "wet_diapers": 5,
+          "wet_diapers": 6,
           "feeds_count": 6,
           "probiotics": false,
           "vitamin_d": false,
-          "bath": false
+          "bath": false,
+          "urine_only_diapers": 3,
+          "stool_diapers": 3
         },
         {
           "date": "2026-12-09",
@@ -4149,7 +4239,7 @@
           "stool_texture": "soft",
           "category": "體重與消化",
           "notes": "共 6 餐（140+160+160+100+140+140 mL），小便 5 片（+1 大）；身長 62.0 cm（推算量床 60.3 cm）；3 滴益生菌、沖涼。",
-          "wet_diapers": 5,
+          "wet_diapers": 6,
           "feeds_count": 6,
           "feeds_ml": [
             140,
@@ -4161,7 +4251,9 @@
           ],
           "probiotics": true,
           "vitamin_d": false,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": 5,
+          "stool_diapers": 1
         },
         {
           "date": "2026-12-10",
@@ -4174,7 +4266,9 @@
           "notes": "三滴益生菌、沖涼",
           "probiotics": true,
           "vitamin_d": false,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": null,
+          "stool_diapers": 0
         },
         {
           "date": "2026-12-11",
@@ -4197,23 +4291,106 @@
           ],
           "probiotics": true,
           "vitamin_d": false,
-          "bath": true
+          "bath": true,
+          "urine_only_diapers": 6,
+          "stool_diapers": 0
+        },
+        {
+          "date": "2026-12-12",
+          "day_age": 109,
+          "milk_ml": 570,
+          "stool": "只有一小粒大便",
+          "stool_count": 1,
+          "stool_texture": "hard",
+          "category": "餵養與消化",
+          "notes": "五滴益生菌；益生菌、沖涼",
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": true,
+          "urine_only_diapers": null,
+          "stool_diapers": 1
+        },
+        {
+          "date": "2026-12-13",
+          "day_age": 110,
+          "milk_ml": 560,
+          "stool": "3 次（成形）",
+          "stool_count": 3,
+          "stool_texture": "formed",
+          "category": "餵養與消化",
+          "notes": "36.6度；總有效濕片 6 片（推算純小便 3 片＋大便片 3 片，原經表單錄入濕片 6 片）。",
+          "wet_diapers": 6,
+          "probiotics": false,
+          "vitamin_d": false,
+          "bath": false,
+          "urine_only_diapers": 3,
+          "stool_diapers": 3
+        },
+        {
+          "date": "2026-12-14",
+          "day_age": 111,
+          "milk_ml": 710,
+          "stool": "無",
+          "stool_count": 0,
+          "stool_texture": "none",
+          "category": "餵養與消化",
+          "notes": "共 7 餐（含凌晨 30+90+60+120+120+140+150 mL），小便 5 片（17:45 漏填）；下午至晚間胃口明顯回升；20:15 3 滴益生菌。",
+          "wet_diapers": 5,
+          "feeds_count": 7,
+          "feeds_ml": [
+            30,
+            90,
+            60,
+            120,
+            120,
+            140,
+            150
+          ],
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": false,
+          "urine_only_diapers": 5,
+          "stool_diapers": 0
+        },
+        {
+          "date": "2026-12-15",
+          "day_age": 112,
+          "milk_ml": 760,
+          "stool": "3 次（11:30 一小粒大便微硬 → 15:20 量多、稀 → 20:00 稀、一般量）",
+          "stool_count": 3,
+          "stool_texture": "soft",
+          "category": "餵養與消化",
+          "notes": "共 5 餐（07:20 150 + 11:30 170 + 15:20 180 + 20:00 130 + 22:00 130 mL）；總換片 5 片（純小便 2 片〔含 22:00 尾餐前後補換 1 片〕＋大便片 3 片，均計入有效濕片評估）；11:30 五滴益生菌；19:30 稱重 6.45 kg。",
+          "wet_diapers": 5,
+          "feeds_count": 5,
+          "feeds_ml": [
+            150,
+            170,
+            180,
+            130,
+            130
+          ],
+          "probiotics": true,
+          "vitamin_d": false,
+          "bath": false,
+          "urine_only_diapers": 2,
+          "stool_diapers": 3
         }
       ],
       "summary": {
-        "latest_assessment_date": "2026-12-08",
-        "latest_day_age": 105,
-        "latest_estimated_net_weight_kg": 6,
+        "latest_assessment_date": "2026-12-15",
+        "latest_day_age": 112,
+        "latest_estimated_net_weight_kg": 6.15,
         "latest_net_weight_range_kg": [
-          5.95,
-          6.05
+          6.1,
+          6.2
         ],
         "daily_milk_target_ml": [
-          720,
-          900
+          738,
+          923
         ],
-        "wet_diaper_minimum_per_day": "5–6 片/日",
-        "digestion_status": "輕度功能性便秘傾向明顯好轉（12/08–12/09 連續兩日順暢排出多、黃、軟大便，持續追蹤至 12/14 D111）",
+        "wet_diaper_minimum_per_day": "5–6 片/日（含純小便片及夾雜小便之大便片）",
+        "digestion_status": "輕度功能性便秘傾向整體改善、處於波動觀察期（12/12 曾現硬粒、12/13 排 3 次成形便、12/14 無排便；12/15 經五滴益生菌後先排微硬前端便，再順暢排出 2 次軟／稀便，續觀察便質是否水樣及確保每日有效濕片 ≥5–6 片）",
         "yuegege_29d_naked_stats": {
           "start_date": "2026-09-01",
           "end_date": "2026-09-29",
@@ -4730,6 +4907,81 @@
     // =========================================================================
     // 5. RENDER KPI CARDS
     // =========================================================================
+    function getDiaperMetrics(log) {
+      if (!log) return { wet: null, urineOnly: null, stoolDiapers: null };
+      const stoolDiapers = log.stool_diapers != null && Number.isFinite(Number(log.stool_diapers))
+        ? Number(log.stool_diapers)
+        : (log.stool_count != null && Number.isFinite(Number(log.stool_count)) ? Number(log.stool_count) : null);
+      const urineOnly = log.urine_only_diapers != null && Number.isFinite(Number(log.urine_only_diapers))
+        ? Number(log.urine_only_diapers)
+        : null;
+      let wet = log.wet_diapers != null && Number.isFinite(Number(log.wet_diapers))
+        ? Number(log.wet_diapers)
+        : null;
+      if (wet == null && urineOnly != null) {
+        wet = urineOnly + (stoolDiapers || 0);
+      }
+      return { wet, urineOnly, stoolDiapers };
+    }
+
+    function formatWetDiaperSummary(wet, urineOnly, stoolDiapers) {
+      if (wet == null) return '';
+      if (urineOnly != null && stoolDiapers != null && stoolDiapers > 0) {
+        return `${wet} 片（小便 ${urineOnly}＋大便夾尿 ${stoolDiapers}）`;
+      }
+      if (urineOnly != null && stoolDiapers === 0) {
+        return `${wet} 片（純小便 ${urineOnly}）`;
+      }
+      return `${wet} 片`;
+    }
+
+    function refreshDynamicSummaryFields() {
+      const latestW = getLatestNetWeightRecord();
+      const sortedLogs = Array.isArray(state.daily_logs)
+        ? [...state.daily_logs].sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+        : [];
+      const milkLogs = sortedLogs.filter(l => l.milk_ml != null && Number.isFinite(Number(l.milk_ml)));
+      const latestMilkLog = milkLogs[milkLogs.length - 1] || null;
+      const latestDateCandidates = [latestW?.date, latestMilkLog?.date, sortedLogs[sortedLogs.length - 1]?.date].filter(Boolean).sort();
+      const latestDate = latestDateCandidates[latestDateCandidates.length - 1] || state.meta?.last_updated;
+
+      if (latestW) {
+        const netKg = Number(latestW.estimated_net_weight_kg);
+        const milkTarget = [Math.round(netKg * 120), Math.round(netKg * 150)];
+        state.summary = state.summary || {};
+        if (latestDate) {
+          state.summary.latest_assessment_date = latestDate;
+          state.summary.latest_day_age = calcDayAge(state.profile.birth_date, latestDate);
+        }
+        state.summary.latest_estimated_net_weight_kg = netKg;
+        state.summary.latest_net_weight_range_kg = Array.isArray(latestW.net_weight_range_kg)
+          ? [...latestW.net_weight_range_kg]
+          : [netKg, netKg];
+        state.summary.daily_milk_target_ml = milkTarget;
+        if (state.nutrition?.daily_intake) {
+          state.nutrition.daily_intake.reference_net_weight_kg = netKg;
+          state.nutrition.daily_intake.reference_at_6kg_net_ml = milkTarget;
+          state.nutrition.daily_intake.target_formula = `120–150 mL/kg/日（依最新推算淨重 ${netKg.toFixed(2)} kg 計算，目標 ${milkTarget[0]}–${milkTarget[1]} mL/日）`;
+        }
+      }
+
+      if (latestMilkLog && state.nutrition?.daily_intake) {
+        const recent7 = milkLogs.slice(-7);
+        const recent21 = milkLogs.slice(-21);
+        const avg7 = Math.round(recent7.reduce((s, l) => s + Number(l.milk_ml), 0) / recent7.length);
+        const avg21 = Math.round(recent21.reduce((s, l) => s + Number(l.milk_ml), 0) / recent21.length);
+        const feedsCount = Array.isArray(latestMilkLog.feeds_ml) && latestMilkLog.feeds_ml.length
+          ? latestMilkLog.feeds_ml.length
+          : (latestMilkLog.feeds_count || state.nutrition.daily_intake.feeds_per_day || 5);
+        const feedsDetail = Array.isArray(latestMilkLog.feeds_ml) && latestMilkLog.feeds_ml.length
+          ? `（${latestMilkLog.feeds_ml.join('+')} mL）`
+          : '';
+        state.nutrition.daily_intake.latest_total_ml = Number(latestMilkLog.milk_ml);
+        state.nutrition.daily_intake.feeds_per_day = feedsCount;
+        state.nutrition.daily_intake.schedule_description = `近 ${recent7.length} 日日均 ${avg7} mL、近 ${recent21.length} 日日均 ${avg21} mL；${latestMilkLog.date.slice(5).replace('-', '/')} 實測 ${latestMilkLog.milk_ml} mL，共 ${feedsCount} 餐${feedsDetail}`;
+      }
+    }
+
     function getLatestNetWeightRecord() {
       const list = state.measurements.filter(m => m.estimated_net_weight_kg != null && !m.exclude_from_trend);
       return list[list.length - 1] || null;
@@ -5824,6 +6076,7 @@
         const dayAge = log.day_age != null ? log.day_age : calcDayAge(state.profile.birth_date, log.date);
         const bandMinExact = netWeightKg ? netWeightKg * 120 : null;
         const bandMaxExact = netWeightKg ? netWeightKg * 150 : null;
+        const dm = getDiaperMetrics(log);
 
         return {
           date: log.date,
@@ -5847,7 +6100,9 @@
           stool: log.stool || '',
           stoolCount: log.stool_count != null ? Number(log.stool_count) : null,
           stoolTexture: log.stool_texture || ((Number(log.stool_count) || 0) === 0 ? 'none' : 'soft'),
-          wetDiapers: log.wet_diapers != null && Number.isFinite(Number(log.wet_diapers)) ? Number(log.wet_diapers) : null,
+          wetDiapers: dm.wet,
+          urineOnlyDiapers: dm.urineOnly,
+          stoolDiapers: dm.stoolDiapers,
           feedsCount: log.feeds_count != null && Number.isFinite(Number(log.feeds_count)) ? Number(log.feeds_count) : null,
           feedsMl: Array.isArray(log.feeds_ml) && log.feeds_ml.length ? log.feeds_ml : null,
           probiotics: Boolean(log.probiotics),
@@ -6114,7 +6369,7 @@
       avgVal.textContent = `${avgMl} mL/日`;
       avgSub.textContent = `近 ${recent7.length} 筆有效紀錄${avgPerKg != null ? `｜日均 ${avgPerKg.toFixed(1)} mL/kg` : ''}`;
 
-      // KPI 4: Wet diapers tracking (red flag < 5-6/day)
+      // KPI 4: Effective wet diapers tracking (red flag < 5-6/day; includes urine-only + stool diapers)
       if (wetCard && wetBadge && wetVal && wetSub) {
         const wetLogs = allSeries.filter(x => x.wetDiapers != null);
         if (wetLogs.length) {
@@ -6126,13 +6381,16 @@
           wetBadge.className = `milk-status-pill ${wetLevel}`;
           wetBadge.textContent = latestWet.wetDiapers >= 5 ? '💧 水分充足' : (latestWet.wetDiapers === 4 ? '⚠️ 略少觀察' : '🚨 少於 5 片警戒');
           wetVal.textContent = `${latestWet.wetDiapers} 片`;
-          wetSub.textContent = `${latestWet.date.slice(5)}（D${latestWet.dayAge}）｜近 ${recentWet7.length} 日均值 ${avgWet.toFixed(1)} 片/日`;
+          const breakdownTag = (latestWet.urineOnlyDiapers != null && latestWet.stoolDiapers != null && latestWet.stoolDiapers > 0)
+            ? `小便 ${latestWet.urineOnlyDiapers}＋大便 ${latestWet.stoolDiapers}`
+            : `D${latestWet.dayAge}`;
+          wetSub.textContent = `${latestWet.date.slice(5)}（${breakdownTag}）｜近 ${recentWet7.length} 日均值 ${avgWet.toFixed(1)} 片/日`;
         } else {
           wetCard.className = 'milk-kpi-card';
           wetBadge.className = 'milk-status-pill neutral';
           wetBadge.textContent = '待記錄';
           wetVal.textContent = '—';
-          wetSub.textContent = '填寫下方濕尿片欄位即自動追蹤';
+          wetSub.textContent = '填寫下方純小便片數即自動併計追蹤';
         }
       }
 
@@ -6253,7 +6511,8 @@
                     lines.push(`餐數：共 ${item.feedsCount} 餐（均 ${Math.round(item.milkMl / item.feedsCount)} mL/餐）`);
                   }
                   if (item.wetDiapers != null) {
-                    lines.push(`重濕尿片：${item.wetDiapers} 片${item.wetDiapers < 5 ? '（⚠️ 低於 5 片留意水分）' : '（✅ 充足）'}`);
+                    const wetSummary = formatWetDiaperSummary(item.wetDiapers, item.urineOnlyDiapers, item.stoolDiapers);
+                    lines.push(`有效濕尿片：${wetSummary}${item.wetDiapers < 5 ? '（⚠️ 低於 5 片留意水分）' : '（✅ 充足）'}`);
                   }
                   const careFlags = [
                     item.probiotics ? '🦠 益生菌' : '',
@@ -6521,7 +6780,12 @@
       const rawH = parseFloat(document.getElementById('addHeight').value);
       const hMethod = document.getElementById('addHeightMethod').value;
       const rawHead = parseFloat(document.getElementById('addHead').value);
-      const wetDiapers = parseInt(document.getElementById('addWetDiapers').value, 10);
+      const urineOnlyRaw = document.getElementById('addWetDiapers').value.trim();
+      const urineOnly = urineOnlyRaw !== '' ? parseInt(urineOnlyRaw, 10) : NaN;
+      const stoolCountRaw = parseInt(document.getElementById('addStoolCount').value, 10);
+      const stoolCount = isNaN(stoolCountRaw) || stoolCountRaw < 0 ? 0 : stoolCountRaw;
+      const stoolHasUrineEl = document.getElementById('addStoolHasUrine');
+      const stoolHasUrine = stoolHasUrineEl ? stoolHasUrineEl.checked : true;
 
       const { netW, rangeW, calH } = computeCalibratedPreview(rawW, cond, rawH, hMethod);
       const parts = [];
@@ -6538,16 +6802,20 @@
         const whoHd = dAge != null ? calcWhoHeadPercentile(Math.max(0, dAge - 1), rawHead) : null;
         parts.push(`🧠 頭圍：<strong>${rawHead.toFixed(1)} cm</strong>${whoHd ? `（WHO P${Math.round(whoHd.pct)}｜同日齡 P50 為 ${whoHd.p50.toFixed(1)} cm）` : ''}`);
       }
-      if (!isNaN(wetDiapers) && wetDiapers >= 0) {
-        if (wetDiapers < 5) {
-          parts.push(`<span style="color:var(--danger);font-weight:700;">🚨 重濕尿片 ${wetDiapers} 片（低於 5–6 片/日基準，請留意補奶與水分！）</span>`);
+      if (!isNaN(urineOnly) && urineOnly >= 0) {
+        const effectiveWet = urineOnly + (stoolHasUrine ? stoolCount : 0);
+        const detailTxt = stoolCount > 0
+          ? (stoolHasUrine ? `純小便 ${urineOnly}＋大便夾尿 ${stoolCount}` : `僅計純小便 ${urineOnly}，未計 ${stoolCount} 次大便片`)
+          : `純小便 ${urineOnly}`;
+        if (effectiveWet < 5) {
+          parts.push(`<span style="color:var(--danger);font-weight:700;">🚨 有效濕尿片 ${effectiveWet} 片（${detailTxt}；低於 5–6 片/日基準，請留意補奶與水分！）</span>`);
         } else {
-          parts.push(`💧 重濕尿片：<strong>${wetDiapers} 片</strong>（達標充足）`);
+          parts.push(`💧 有效濕尿片：<strong>${effectiveWet} 片</strong>（${detailTxt}，達標充足）`);
         }
       }
       document.getElementById('addLivePreview').innerHTML = parts.length
         ? parts.map(p => `<span>${p}</span>`).join('')
-        : '<span>💡 輸入體重、身長、頭圍或濕尿片後，系統會自動套用校準規則並即時預覽。</span>';
+        : '<span>💡 輸入體重、身長、頭圍或小便／大便片數後，系統會自動套用校準規則並即時預覽。</span>';
     }
 
     async function handleQuickAddSubmit(e) {
@@ -6561,8 +6829,10 @@
       const hMethod = document.getElementById('addHeightMethod').value;
       const rawHead = parseFloat(document.getElementById('addHead').value);
       const milk = parseFloat(document.getElementById('addMilk').value);
-      const wetDiapersRaw = document.getElementById('addWetDiapers').value.trim();
-      const wetDiapers = wetDiapersRaw !== '' ? parseInt(wetDiapersRaw, 10) : null;
+      const urineOnlyRaw = document.getElementById('addWetDiapers').value.trim();
+      const urineOnly = urineOnlyRaw !== '' ? parseInt(urineOnlyRaw, 10) : null;
+      const stoolHasUrineEl = document.getElementById('addStoolHasUrine');
+      const stoolHasUrine = stoolHasUrineEl ? stoolHasUrineEl.checked : true;
       const probiotics = document.getElementById('addProbiotics').checked;
       const vitaminD = document.getElementById('addVitD').checked;
       const bath = document.getElementById('addBath').checked;
@@ -6577,7 +6847,9 @@
       const hasHeight = !isNaN(rawH) && rawH > 0;
       const hasHead = !isNaN(rawHead) && rawHead > 0;
       const hasMilk = !isNaN(milk) && milk > 0;
-      const hasWet = wetDiapers != null && !isNaN(wetDiapers) && wetDiapers >= 0;
+      const hasWet = urineOnly != null && !isNaN(urineOnly) && urineOnly >= 0;
+      const stoolDiapers = stoolCount;
+      const effectiveWetDiapers = hasWet ? urineOnly + (stoolHasUrine ? stoolDiapers : 0) : null;
       const hasCare = probiotics || vitaminD || bath;
       const hasStoolInput = stoolCount > 0 || stoolTexture !== 'none' || !!stool;
 
@@ -6629,9 +6901,12 @@
           const feedsMlSnapshot = addFeedsQueue.length && addFeedsQueue.reduce((s, v) => s + v, 0) === milk
             ? [...addFeedsQueue]
             : null;
+          const wetAutoNote = hasWet
+            ? `有效濕片 ${formatWetDiaperSummary(effectiveWetDiapers, urineOnly, stoolHasUrine ? stoolDiapers : 0)}`
+            : '';
           const autoCareNote = [
             feedsMlSnapshot ? `共 ${feedsMlSnapshot.length} 餐（${feedsMlSnapshot.join('+')} mL）` : '',
-            hasWet ? `小便 ${wetDiapers} 片` : '',
+            wetAutoNote,
             probiotics ? '益生菌' : '',
             vitaminD ? '維生素 D' : '',
             bath ? '沖涼' : ''
@@ -6646,7 +6921,16 @@
               existing.feeds_ml = feedsMlSnapshot;
               existing.feeds_count = feedsMlSnapshot.length;
             }
-            if (hasWet) existing.wet_diapers = wetDiapers;
+            if (hasWet) {
+              existing.urine_only_diapers = urineOnly;
+              existing.stool_diapers = stoolDiapers;
+              existing.wet_diapers = effectiveWetDiapers;
+            } else if (hasStoolInput) {
+              existing.stool_diapers = stoolDiapers;
+              if (existing.urine_only_diapers != null && stoolHasUrine) {
+                existing.wet_diapers = Number(existing.urine_only_diapers) + stoolDiapers;
+              }
+            }
             if (probiotics) existing.probiotics = true;
             if (vitaminD) existing.vitamin_d = true;
             if (bath) existing.bath = true;
@@ -6668,6 +6952,8 @@
               stool: stoolText,
               stool_count: stoolCount,
               stool_texture: stoolTexture,
+              urine_only_diapers: hasWet ? urineOnly : null,
+              stool_diapers: stoolDiapers,
               category: hasWeight || hasHeight || hasHead ? '體重與消化' : (hasStoolInput ? '餵養與消化' : '日常紀錄'),
               notes: combinedNote || (hasMilk ? `當日總奶量 ${milk} mL` : stoolText)
             };
@@ -6675,7 +6961,7 @@
               newLog.feeds_ml = feedsMlSnapshot;
               newLog.feeds_count = feedsMlSnapshot.length;
             }
-            if (hasWet) newLog.wet_diapers = wetDiapers;
+            if (hasWet) newLog.wet_diapers = effectiveWetDiapers;
             newLog.probiotics = probiotics;
             newLog.vitamin_d = vitaminD;
             newLog.bath = bath;
@@ -6684,12 +6970,7 @@
           }
         }
 
-        if (hasMilk && state.nutrition?.daily_intake) {
-          state.nutrition.daily_intake.latest_total_ml = milk;
-          if (addFeedsQueue.length && addFeedsQueue.reduce((s, v) => s + v, 0) === milk) {
-            state.nutrition.daily_intake.feeds_per_day = addFeedsQueue.length;
-          }
-        }
+        refreshDynamicSummaryFields();
 
         const result = await persistState(`log D${dayAge} ${date}`);
         if (!result.ok) {
@@ -6707,6 +6988,7 @@
         document.getElementById('addHead').value = '';
         document.getElementById('addMilk').value = '';
         document.getElementById('addWetDiapers').value = '';
+        if (stoolHasUrineEl) stoolHasUrineEl.checked = true;
         document.getElementById('addProbiotics').checked = false;
         document.getElementById('addVitD').checked = false;
         document.getElementById('addBath').checked = false;
@@ -6911,7 +7193,10 @@
         const meta = STOOL_TEXTURE_META[texKey] || STOOL_TEXTURE_META.none;
         const cnt = log.stool_count != null ? `${log.stool_count} 次` : '—';
         const milkPart = log.milk_ml != null ? ` ｜ 奶量 ${log.milk_ml} mL` : '';
-        const wetPart = log.wet_diapers != null ? ` ｜ 💧濕片 ${log.wet_diapers} 片` : '';
+        const dm = getDiaperMetrics(log);
+        const wetPart = dm.wet != null
+          ? ` ｜ 💧有效濕片 ${formatWetDiaperSummary(dm.wet, dm.urineOnly, dm.stoolDiapers)}`
+          : '';
         const careParts = [
           log.probiotics ? '🦠益生菌' : '',
           log.vitamin_d ? '☀️維D' : '',
@@ -7283,7 +7568,7 @@
 
       // Quick Add form
       document.getElementById('addDate').value = formatYMD(new Date());
-      ['addDate', 'addWeight', 'addCondition', 'addHeight', 'addHeightMethod', 'addHead', 'addWetDiapers'].forEach(id => {
+      ['addDate', 'addWeight', 'addCondition', 'addHeight', 'addHeightMethod', 'addHead', 'addWetDiapers', 'addStoolCount', 'addStoolTexture', 'addStoolHasUrine'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener('input', updateAddFormPreview);
