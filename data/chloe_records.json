@@ -1277,7 +1277,7 @@
         6.2
       ],
       "weight_condition": "home_clothed_winter",
-      "weight_condition_zh": "????????",
+      "weight_condition_zh": "家用連衣＋小背心",
       "is_naked": false,
       "is_official_anchor": false,
       "anchor_label": null,
@@ -1285,7 +1285,7 @@
       "calibrated_height_cm": null,
       "height_method": null,
       "exclude_from_trend": false,
-      "notes": "19:30 ?? 6.45 kg???????????????????????????"
+      "notes": "19:30 稱重 6.45 kg；當日下午已排便兩次（含一次量多），屬正常排便後波動。"
     }
   ],
   "nutrition": {
@@ -2089,7 +2089,7 @@
       "stool_count": 0,
       "stool_texture": "none",
       "category": "餵養與消化",
-      "notes": "共 7 餐（含凌晨 30+90+60+120+120+140+150 mL），小便 5 片（17:45 漏填）；下午至晚間胃口明顯回升。?20:15 3 ?????",
+      "notes": "共 7 餐（含凌晨 30+90+60+120+120+140+150 mL），小便 5 片（17:45 漏填）；下午至晚間胃口明顯回升；20:15 3 滴益生菌。",
       "wet_diapers": 5,
       "feeds_count": 7,
       "feeds_ml": [
@@ -2109,11 +2109,11 @@
       "date": "2026-12-15",
       "day_age": 112,
       "milk_ml": 630,
-      "stool": "3 ??11:30 ??????? ? 15:20 ???? ? 20:00 ??????",
+      "stool": "3 次（11:30 一小粒大便微硬 → 15:20 量多、稀 → 20:00 稀、一般量）",
       "stool_count": 3,
       "stool_texture": "soft",
-      "category": "?????",
-      "notes": "? 4 ??150+170+180+130 mL???? 1 ??? 3 ??????11:30 ??????19:30 ?? 6.45 kg?",
+      "category": "餵養與消化",
+      "notes": "共 4 餐（150+170+180+130 mL）；小便 1 片（另 3 次大便片）；11:30 五滴益生菌；19:30 稱重 6.45 kg。",
       "wet_diapers": 1,
       "feeds_count": 4,
       "feeds_ml": [
