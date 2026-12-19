@@ -259,20 +259,93 @@
     .countdown-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin-top: 4px;
+      gap: 8px;
+      margin-top: 6px;
     }
     .countdown-item {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      padding: 5px 8px;
-      background: var(--surface-soft);
-      border-radius: 8px;
+      align-items: flex-start;
       gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--primary);
+      background: var(--surface-soft);
+      font-size: 0.78rem;
+      line-height: 1.38;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
     }
-    .countdown-item strong { color: var(--primary-dark); white-space: nowrap; }
+    .countdown-item.urgency-high {
+      background: var(--danger-light);
+      border-color: #f4c8c8;
+      border-left-color: var(--danger);
+    }
+    .countdown-item.urgency-mid {
+      background: var(--accent-light);
+      border-color: #f4d3bd;
+      border-left-color: var(--accent);
+    }
+    .countdown-item.urgency-low {
+      background: var(--info-light);
+      border-color: #c8def2;
+      border-left-color: var(--info);
+    }
+    .countdown-main {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .countdown-title {
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .countdown-date {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+    .countdown-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .countdown-pill {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-top: 1px;
+    }
+    .countdown-item.urgency-high .countdown-pill {
+      background: rgba(200, 62, 62, 0.14);
+      color: var(--danger);
+    }
+    .countdown-item.urgency-mid .countdown-pill {
+      background: rgba(217, 119, 66, 0.16);
+      color: #a94f1e;
+    }
+    .countdown-item.urgency-low .countdown-pill {
+      background: rgba(45, 106, 159, 0.14);
+      color: var(--info);
+    }
+    .countdown-empty {
+      padding: 12px 10px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.79rem;
+      text-align: center;
+    }
 
     /* Main Sections */
     .section-header {
@@ -4658,6 +4731,39 @@
       return `${y}-${m}-${d}`;
     }
 
+    function getTodayHKYMD(now = new Date()) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Hong_Kong',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(now);
+        const y = parts.find(p => p.type === 'year')?.value;
+        const m = parts.find(p => p.type === 'month')?.value;
+        const d = parts.find(p => p.type === 'day')?.value;
+        if (y && m && d) return `${y}-${m}-${d}`;
+      } catch (_) {}
+      const hk = new Date(now.getTime() + 8 * 3600000);
+      return `${hk.getUTCFullYear()}-${String(hk.getUTCMonth() + 1).padStart(2, '0')}-${String(hk.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function diffDaysUTC(startYMD, endYMD) {
+      const [sy, sm, sd] = String(startYMD || '').split('-').map(Number);
+      const [ey, em, ed] = String(endYMD || '').split('-').map(Number);
+      if (!sy || !sm || !sd || !ey || !em || !ed) return NaN;
+      return Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function diffDays(startYMD, endYMD) {
       const a = parseYMD(startYMD);
       const b = parseYMD(endYMD);
@@ -5269,19 +5375,83 @@
         wlzBox.innerHTML = parts.join('<br />');
       }
 
-      // Countdowns
-      const targets = [
-        { label: '4 個月大檢', date: '2026-12-26' },
-        { label: '5M25D 節點', date: '2027-02-20' },
-        { label: '滿 6M 加固啟動', date: '2027-02-26' },
-        { label: '滿 1 歲大檢', date: '2027-08-26' }
-      ];
+      // Dynamic Auto-Rolling Milestone & Vaccine Radar
+      renderMilestoneRadar();
+    }
+
+    function formatVaccineRadarLabel(v) {
+      const name = String(v?.name || '').trim();
+      const dose = String(v?.dose || '').trim();
+      if (!dose || name.includes('諮詢') || dose.includes('評估')) return name;
+      if (name.endsWith('）') || name.endsWith(')')) return `${name}${dose}`;
+      return `${name}（${dose}）`;
+    }
+
+    function buildMilestoneRadarNodes(todayHKYMD = getTodayHKYMD(), limit = 4) {
+      const excludedIds = new Set(['ms-20270220']);
+      const grouped = new Map();
+
+      const addEntry = (type, item, label) => {
+        if (!item || item.status === 'completed') return;
+        if (item.id && excludedIds.has(item.id)) return;
+        const targetDate = String(item.target_date || '').trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) return;
+        const daysLeft = diffDaysUTC(todayHKYMD, targetDate);
+        if (!Number.isFinite(daysLeft) || daysLeft < 0) return;
+
+        if (!grouped.has(targetDate)) {
+          grouped.set(targetDate, {
+            date: targetDate,
+            daysLeft,
+            milestones: [],
+            vaccines: [],
+          });
+        }
+        const bucket = grouped.get(targetDate);
+        if (type === 'milestone') bucket.milestones.push(label);
+        else bucket.vaccines.push(label);
+      };
+
+      (state?.milestones || []).forEach(m => addEntry('milestone', m, String(m.title || '').trim()));
+      (state?.vaccines || []).forEach(v => addEntry('vaccine', v, formatVaccineRadarLabel(v)));
+
+      return Array.from(grouped.values())
+        .sort((a, b) => a.daysLeft - b.daysLeft || a.date.localeCompare(b.date))
+        .slice(0, limit)
+        .map(group => {
+          const ordered = [...group.milestones, ...group.vaccines].filter(Boolean);
+          const primaryTitle = ordered[0] || '';
+          const syncItems = ordered.slice(1);
+          const urgency = group.daysLeft <= 14 ? 'high' : (group.daysLeft <= 60 ? 'mid' : 'low');
+          const badgeTxt = group.daysLeft === 0 ? '就係今日！' : `仲有 ${group.daysLeft} 日`;
+          return {
+            date: group.date,
+            daysLeft: group.daysLeft,
+            primaryTitle,
+            syncText: syncItems.length ? `同步：${syncItems.join('、')}` : '',
+            urgency,
+            badgeTxt,
+          };
+        });
+    }
+
+    function renderMilestoneRadar() {
       const container = document.getElementById('kpiCountdowns');
-      container.innerHTML = targets.map(t => {
-        const d = diffDays(todayYMD, t.date);
-        let badgeTxt = d > 0 ? `仲有 ${d} 日` : (d === 0 ? '就係今日！' : `已過 ${Math.abs(d)} 日`);
-        return `<div class="countdown-item"><span>${t.label} <span style="color:var(--text-muted);font-size:0.74rem">(${t.date})</span></span><strong>${badgeTxt}</strong></div>`;
-      }).join('');
+      if (!container) return;
+      const nodes = buildMilestoneRadarNodes(getTodayHKYMD(), 4);
+      if (!nodes.length) {
+        container.innerHTML = `<div class="countdown-empty">🎉 暫時未有即將到期嘅待辦節點</div>`;
+        return;
+      }
+      container.innerHTML = nodes.map(node => `
+        <div class="countdown-item urgency-${node.urgency}">
+          <div class="countdown-main">
+            <div class="countdown-title">${escapeHtml(node.primaryTitle)}<span class="countdown-date">(${escapeHtml(node.date)})</span></div>
+            ${node.syncText ? `<div class="countdown-sub">${escapeHtml(node.syncText)}</div>` : ''}
+          </div>
+          <span class="countdown-pill">${escapeHtml(node.badgeTxt)}</span>
+        </div>
+      `).join('');
     }
 
     // =========================================================================
@@ -6827,6 +6997,7 @@
           return;
         }
         renderChecklist();
+        renderMilestoneRadar();
         showToast(
           result.mode === 'cloud'
             ? (checked ? '☁️ 已標記完成並同步全家裝置' : '☁️ 已改回待完成並同步雲端')
