@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "project": "Chloe Growth Hub（駱清嵐成長檔案）",
     "created_at": "2026-12-06",
-    "last_updated": "2026-12-19",
+    "last_updated": "2026-12-20",
     "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
   },
   "profile": {
@@ -1294,6 +1294,26 @@
       "height_method": null,
       "exclude_from_trend": false,
       "notes": "19:30 稱重 6.45 kg；當日下午已排便兩次（含一次量多），屬正常排便後波動。"
+    },
+    {
+      "date": "2026-12-20",
+      "day_age": 117,
+      "raw_weight_kg": 6.65,
+      "estimated_net_weight_kg": 6.25,
+      "net_weight_range_kg": [
+        6.2,
+        6.3
+      ],
+      "weight_condition": "home_clothed_winter",
+      "weight_condition_zh": "家用磅（著咗較多冬裝厚衫＋尿片）",
+      "is_naked": false,
+      "is_official_anchor": false,
+      "anchor_label": null,
+      "raw_height_cm": null,
+      "calibrated_height_cm": null,
+      "height_method": null,
+      "exclude_from_trend": false,
+      "notes": "10:38 稱重 6.65 kg，著咗好多厚衫預扣約 350–450 g，推算淨重約 6.25 kg（正式觸及出生裸重 3.12 kg 兩倍里程碑）；對比 10/28 官方純裸重 5.19 kg 53 日推算淨增約 +1,060 g（約 20.0 g/日，符合 WHO 3–4 個月標準）。"
     }
   ],
   "nutrition": {
@@ -1320,11 +1340,11 @@
       "latest_total_ml": 820,
       "schedule_description": "近 7 日日均 717 mL、近 21 日日均 771 mL；12/18 實測 820 mL，共 6 餐（160+100+150+150+160+100 mL）",
       "feeds_per_day": 6,
-      "target_formula": "120–150 mL/kg/日（依最新推算淨重 6.15 kg 計算，目標 738–923 mL/日）",
-      "reference_net_weight_kg": 6.15,
+      "target_formula": "120–150 mL/kg/日（依最新推算淨重 6.25 kg 計算，目標 750–938 mL/日）",
+      "reference_net_weight_kg": 6.25,
       "reference_at_6kg_net_ml": [
-        738,
-        923
+        750,
+        938
       ],
       "wet_diaper_minimum_per_day": "5–6 片/日（含純小便片及夾雜小便之大便片）"
     },
@@ -2266,16 +2286,16 @@
     }
   ],
   "summary": {
-    "latest_assessment_date": "2026-12-18",
-    "latest_day_age": 115,
-    "latest_estimated_net_weight_kg": 6.15,
+    "latest_assessment_date": "2026-12-20",
+    "latest_day_age": 117,
+    "latest_estimated_net_weight_kg": 6.25,
     "latest_net_weight_range_kg": [
-      6.1,
-      6.2
+      6.2,
+      6.3
     ],
     "daily_milk_target_ml": [
-      738,
-      923
+      750,
+      938
     ],
     "wet_diaper_minimum_per_day": "5–6 片/日（含純小便片及夾雜小便之大便片）",
     "digestion_status": "輕度功能性便秘傾向持續好轉（12/16 及 12/17 連續兩日排出一般稀爛便、未見硬粒；12/18 隔 1 日未排便並已服 5 滴益生菌，續觀察排便軟硬度及確保每日有效濕片 ≥5–6 片）",
