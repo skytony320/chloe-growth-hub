@@ -3,7 +3,7 @@
     "schema_version": "1.0.0",
     "project": "Chloe Growth Hub（駱清嵐成長檔案）",
     "created_at": "2026-12-06",
-    "last_updated": "2026-12-27",
+    "last_updated": "2026-12-29",
     "day_age_convention": "1-indexed（出生日 2026-08-26 為 D1）"
   },
   "profile": {
@@ -1354,6 +1354,26 @@
       "height_method": null,
       "exclude_from_trend": false,
       "notes": "18:00 稱重 6.95 kg（與 12/23 同款三件衫冬裝＋尿片，較 12/23 實測 6.80 kg +150 g）；預扣 400–500 g（中位數 450 g），推算淨重約 6.50 kg（6.45–6.55 kg）；對比 10/28 官方純裸重 5.19 kg 59 日推算淨增約 +1,310 g（約 22.2 g/日，符合 WHO 3–4 個月標準）。"
+    },
+    {
+      "date": "2026-12-29",
+      "day_age": 126,
+      "raw_weight_kg": 6.545,
+      "estimated_net_weight_kg": 6.5,
+      "net_weight_range_kg": [
+        6.5,
+        6.5
+      ],
+      "weight_condition": "mchc_diaper",
+      "weight_condition_zh": "王少清母嬰健康院 TANITA 醫療磅（裸身＋尿片）",
+      "is_naked": false,
+      "is_official_anchor": true,
+      "anchor_label": "官方基準點 C（王少清母嬰健康院 TANITA 醫療磅＋量床）",
+      "raw_height_cm": 62.7,
+      "calibrated_height_cm": 62.7,
+      "height_method": "mchc_board",
+      "exclude_from_trend": false,
+      "notes": "4 個月母嬰健康院大檢，建立官方基準點 C；TANITA 醫療磅實測 6.545 kg（裸身連 M 碼尿片，推算純裸淨重 6.50 kg），官方量床身長 62.7 cm。對比 10/28 基準點 B（5.19 kg）62 日推算淨增 +1,310 g（日均 21.1 g/日，實測計 21.9 g/日），符合 WHO 3–4 個月標準並穩超出生體重（3.12 kg）兩倍。"
     }
   ],
   "nutrition": {
@@ -1402,16 +1422,6 @@
   },
   "vaccines": [
     {
-      "id": "vac-bcg",
-      "name": "卡介苗（BCG）",
-      "dose": "第 1 劑",
-      "provider": "香港中文大學醫院",
-      "target_date": "2026-08-26",
-      "completed_date": "2026-08-26",
-      "status": "completed",
-      "notes": "出生當日接種"
-    },
-    {
       "id": "vac-hepb-1",
       "name": "乙型肝炎疫苗",
       "dose": "第 1 劑",
@@ -1422,14 +1432,24 @@
       "notes": "出生當日接種"
     },
     {
+      "id": "vac-bcg",
+      "name": "卡介苗（BCG）",
+      "dose": "第 1 劑",
+      "provider": "CUHKMC",
+      "target_date": "2026-08-28",
+      "completed_date": "2026-08-28",
+      "status": "completed",
+      "notes": "批號 125006C"
+    },
+    {
       "id": "vac-hepb-2",
       "name": "乙型肝炎疫苗",
       "dose": "第 2 劑",
-      "provider": "大埔王少清母嬰健康院",
-      "target_date": "2026-10-12",
-      "completed_date": "2026-10-12",
+      "provider": "Dr. Thomas Y.L. Tam",
+      "target_date": "2026-10-26",
+      "completed_date": "2026-10-26",
       "status": "completed",
-      "notes": "D48 接種（同步完成母嬰健康院新症登記及基準點 A）"
+      "notes": "六合一疫苗 Infanrix Hexa"
     },
     {
       "id": "vac-6in1-1",
@@ -1463,33 +1483,33 @@
     },
     {
       "id": "vac-combo-2",
-      "name": "六合一／五合一混合疫苗",
+      "name": "六合一混合疫苗（Infanrix Hexa）",
       "dose": "第 2 劑",
-      "provider": "母嬰健康院／私家診所",
+      "provider": "Dr. Thomas Y.L. Tam",
       "target_date": "2026-12-29",
-      "completed_date": null,
-      "status": "pending",
-      "notes": "4 個月大檢同步接種（已預約 2026-12-29／D126）"
+      "completed_date": "2026-12-29",
+      "status": "completed",
+      "notes": "六合一疫苗 Infanrix Hexa"
     },
     {
       "id": "vac-pcv-2",
-      "name": "肺炎球菌疫苗（PCV）",
+      "name": "肺炎球菌疫苗（PCV 15）",
       "dose": "第 2 劑",
-      "provider": "母嬰健康院",
+      "provider": "FHS DH（王少清母嬰健康院）",
       "target_date": "2026-12-29",
-      "completed_date": null,
-      "status": "pending",
-      "notes": "4 個月大檢同步接種（已預約 2026-12-29／D126）"
+      "completed_date": "2026-12-29",
+      "status": "completed",
+      "notes": "PCV 15"
     },
     {
       "id": "vac-rota-2",
-      "name": "口服輪狀病毒疫苗",
+      "name": "口服輪狀病毒疫苗（Rotarix）",
       "dose": "第 2 劑",
-      "provider": "私家診所",
-      "target_date": "2026-12-26",
-      "completed_date": null,
-      "status": "pending",
-      "notes": "4 個月前後於私家診所預約口服（待確認私家診所預約日期）"
+      "provider": "Dr. Thomas Y.L. Tam",
+      "target_date": "2026-12-29",
+      "completed_date": "2026-12-29",
+      "status": "completed",
+      "notes": "口服輪狀病毒疫苗 Rotarix（全數 2 劑完成）"
     },
     {
       "id": "vac-6in1-3",
@@ -1602,9 +1622,9 @@
       "title": "4 個月母嬰健康院大檢（官方純裸重＋量床身長）",
       "category": "大檢",
       "target_date": "2026-12-29",
-      "completed_date": null,
-      "status": "pending",
-      "notes": "已預約 2026-12-29（D126）；建立官方基準點 C，同步接種第 2 劑六合一/五合一及肺炎球菌疫苗，私家診所安排口服輪狀第 2 劑"
+      "completed_date": "2026-12-29",
+      "status": "completed",
+      "notes": "2026-12-29（D126）完成，建立官方基準點 C：TANITA 醫療磅實測 6.545 kg（裸身連 1 片 M 碼乾尿片，推算純裸淨重約 6.50 kg），官方量床身長 62.7 cm；同日完成 3 項疫苗（六合一混合疫苗 Infanrix Hexa 第 2 劑、肺炎球菌疫苗 PCV 15 第 2 劑、口服輪狀病毒疫苗 Rotarix 第 2 劑全數完成）。"
     },
     {
       "id": "ms-diaper-l",
@@ -2554,12 +2574,12 @@
     }
   ],
   "summary": {
-    "latest_assessment_date": "2026-12-27",
-    "latest_day_age": 124,
+    "latest_assessment_date": "2026-12-29",
+    "latest_day_age": 126,
     "latest_estimated_net_weight_kg": 6.5,
     "latest_net_weight_range_kg": [
-      6.45,
-      6.55
+      6.5,
+      6.5
     ],
     "daily_milk_target_ml": [
       780,
